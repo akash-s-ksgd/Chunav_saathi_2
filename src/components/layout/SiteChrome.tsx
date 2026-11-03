@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
+import { ChatWidget } from '@/components/chat/ChatWidget';
 import styles from './SiteChrome.module.css';
 
 const navigation = [
@@ -17,7 +18,7 @@ const navigation = [
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, isAdmin, loading, signOut } = useAuth();
+  const { user, isAdmin, loading, signOut, profile } = useAuth();
 
   async function handleSignOut() {
     await signOut();
@@ -91,6 +92,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       </header>
 
       <div id="main-content" className={styles.content}>{children}</div>
+
+      <ChatWidget initialStateId={profile?.stateId ?? ''} />
 
       <footer className={styles.footer}>
         <div className={styles.footerGrid}>

@@ -1,0 +1,38 @@
+'use client';
+
+import { useState } from 'react';
+import { MessageCircle, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { ChatExperience } from '@/components/chat/ChatExperience';
+import styles from './ChatWidget.module.css';
+
+export function ChatWidget({ initialStateId }: { initialStateId: string }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  if (pathname === '/chat') return null;
+
+  return (
+    <aside className={styles.widget} aria-label="Ask the ChunavSaathi assistant">
+      {open && (
+        <section className={styles.panel} aria-label="Assistant chat">
+          <header className={styles.panelHeader}>
+            <strong>Ask AI</strong>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant"><X size={19} /></button>
+          </header>
+          <ChatExperience states={[]} initialStateId={initialStateId} compact />
+        </section>
+      )}
+      <button
+        className={styles.toggle}
+        type="button"
+        aria-expanded={open}
+        aria-label={open ? 'Close assistant' : 'Open assistant'}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? <X size={22} /> : <MessageCircle size={22} />}
+        <span>{open ? 'Close' : 'Ask AI'}</span>
+      </button>
+    </aside>
+  );
+}
