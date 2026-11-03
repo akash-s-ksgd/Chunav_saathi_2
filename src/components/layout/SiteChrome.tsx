@@ -1,0 +1,130 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useAuth } from '@/lib/auth-context';
+import styles from './SiteChrome.module.css';
+
+const navigation = [
+  { href: '/map', label: 'Map' },
+  { href: '/elections', label: 'Elections' },
+  { href: '/analytics', label: 'Analytics' },
+  { href: '/complaints', label: 'Complaints' },
+  { href: '/news', label: 'Headlines' },
+  { href: '/chat', label: 'Ask AI' },
+];
+
+export function SiteChrome({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user, isAdmin, loading, signOut } = useAuth();
+
+  async function handleSignOut() {
+    await signOut();
+    router.push('/');
+  }
+
+  return (
+    <div className={styles.site}>
+      <a className={styles.skipLink} href="#main-content">Skip to content</a>
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
+          <Link className={styles.brand} href="/" aria-label="ChunavSaathi home">
+            <span className={styles.brandMark} aria-hidden="true">CS</span>
+            <span className={styles.brandText}>
+              <strong>ChunavSaathi</strong>
+              <small>Independent voter information</small>
+            </span>
+          </Link>
+
+          <nav className={styles.desktopNav} aria-label="Main navigation">
+            {navigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className={pathname === item.href ? styles.activeLink : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className={styles.account}>
+            {loading ? (
+              <span className={styles.accountPlaceholder} aria-label="Loading account" />
+            ) : user ? (
+              <details className={styles.userMenu}>
+                <summary aria-label="Open account menu">
+                  <span className={styles.avatar} aria-hidden="true">
+                    {(user.displayName || user.email || 'V').slice(0, 1).toUpperCase()}
+                  </span>
+                  <span className={styles.accountName}>{user.displayName || user.email || 'Account'}</span>
+                </summary>
+                <div className={styles.menuPanel}>
+                  <Link href="/profile">Profile</Link>
+                  <Link href="/complaints">My complaints</Link>
+                  {isAdmin && <Link href="/admin">Admin</Link>}
+                  <button type="button" onClick={handleSignOut}>Sign out</button>
+                </div>
+              </details>
+            ) : (
+              <Link className={styles.signIn} href={`/login?returnTo=${encodeURIComponent(pathname || '/')}`}>
+                Sign in
+              </Link>
+            )}
+          </div>
+        </div>
+
+        <nav className={styles.mobileNav} aria-label="Main navigation">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={pathname === item.href ? 'page' : undefined}
+              className={pathname === item.href ? styles.activeLink : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </header>
+
+      <div id="main-content" className={styles.content}>{children}</div>
+
+      <footer className={styles.footer}>
+        <div className={styles.footerGrid}>
+          <div className={styles.footerBrand}>
+            <strong>ChunavSaathi</strong>
+            <p>Independent civic information for voters. Not affiliated with the Election Commission of India.</p>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <Link href="/map">Map</Link>
+            <Link href="/elections">Elections</Link>
+            <Link href="/analytics">Analytics</Link>
+            <Link href="/news">Headlines</Link>
+            <Link href="/booths">Polling booths</Link>
+          </div>
+          <div>
+            <h2>Account</h2>
+            <Link href="/profile">Profile</Link>
+            <Link href="/complaints">My complaints</Link>
+            <Link href="/guide">Voter guide</Link>
+            <a href="tel:1950">Voter helpline: 1950</a>
+          </div>
+          <div>
+            <h2>About & official sources</h2>
+            <Link href="/about">About and data sources</Link>
+            <a href="https://voters.eci.gov.in/" target="_blank" rel="noreferrer">ECI Voters&apos; Service Portal</a>
+            <a href="https://www.eci.gov.in/" target="_blank" rel="noreferrer">Election Commission of India</a>
+            <a href="https://play.google.com/store/apps/details?id=com.eci.citizen" target="_blank" rel="noreferrer">Voter Helpline app</a>
+          </div>
+        </div>
+        <p className={styles.disclaimer}>
+          Information is provided for civic education. Always verify election details with official ECI sources.
+        </p>
+      </footer>
+    </div>
+  );
+}

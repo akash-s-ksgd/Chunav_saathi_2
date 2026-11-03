@@ -1,0 +1,307 @@
+.site {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 20;
+  top: 0.5rem;
+  left: 0.5rem;
+  transform: translateY(-160%);
+  padding: 0.65rem 1rem;
+  color: #fff;
+  background: #7c2d12;
+  border-radius: var(--radius-md);
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headerInner {
+  min-height: 4.5rem;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.brand {
+  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: max-content;
+}
+
+.brandMark {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid #9a3412;
+  border-radius: 50%;
+  color: #9a3412;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.brandText {
+  display: grid;
+  line-height: 1.15;
+}
+
+.brandText strong {
+  font-size: 1rem;
+}
+
+.brandText small {
+  margin-top: 0.2rem;
+  color: var(--color-text-secondary);
+  font-size: 0.68rem;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.1vw, 1.25rem);
+  flex: 1;
+}
+
+.desktopNav a,
+.mobileNav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.desktopNav a:hover,
+.mobileNav a:hover,
+.activeLink {
+  color: #9a3412 !important;
+}
+
+.account {
+  min-width: max-content;
+}
+
+.accountPlaceholder {
+  display: inline-block;
+  width: 5rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-skeleton);
+}
+
+.signIn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  color: #fff;
+  background: #9a3412;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+}
+
+.signIn:hover {
+  color: #fff;
+  background: #7c2d12;
+}
+
+.userMenu {
+  position: relative;
+}
+
+.userMenu summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.userMenu summary::-webkit-details-marker {
+  display: none;
+}
+
+.avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #9a3412;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.accountName {
+  max-width: 10rem;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+}
+
+.menuPanel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 15;
+  min-width: 12rem;
+  display: grid;
+  padding: 0.35rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.menuPanel a,
+.menuPanel button {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menuPanel a:hover,
+.menuPanel button:hover {
+  background: var(--color-surface-hover);
+}
+
+.mobileNav {
+  display: none;
+}
+
+.content {
+  flex: 1;
+}
+
+.footer {
+  padding: var(--space-10) max(var(--space-6), calc((100% - 84rem) / 2));
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: var(--space-8);
+}
+
+.footerGrid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.footerGrid h2 {
+  margin-bottom: 0.3rem;
+  color: var(--color-text-primary);
+  font-size: 0.9rem;
+}
+
+.footerGrid a,
+.footerGrid p {
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.footerGrid a {
+  min-height: 2rem;
+}
+
+.footerGrid a:hover {
+  color: #7c2d12;
+}
+
+.footerBrand strong {
+  color: var(--color-text-primary);
+}
+
+.disclaimer {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 1020px) {
+  .headerInner {
+    min-height: 4rem;
+    padding: 0 var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .desktopNav {
+    display: none;
+  }
+
+  .account {
+    margin-left: auto;
+  }
+
+  .mobileNav {
+    display: flex;
+    gap: var(--space-5);
+    overflow-x: auto;
+    padding: 0 var(--space-4);
+    border-top: 1px solid var(--color-border);
+    scrollbar-width: thin;
+  }
+
+  .mobileNav a {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .footer {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .footerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+  }
+
+  .footerBrand {
+    grid-column: 1 / -1;
+  }
+
+  .accountName {
+    display: none;
+  }
+}
