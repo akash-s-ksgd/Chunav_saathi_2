@@ -1,0 +1,143 @@
+/* ──────────────────────────────────────────────────────────────
+ * Typed loaders for read-only reference data.
+ * Data is imported at build time — no runtime fetch for these.
+ * ────────────────────────────────────────────────────────────── */
+
+import type { State, Party, Election, ElectionStatus, ElectionWithStatus } from '@/types';
+
+import statesData from '../../demo-data/states.json';
+import partiesData from '../../demo-data/parties.json';
+import electionsData from '../../demo-data/elections.json';
+
+/* ── Typed exports ──────────────────────────────────────────── */
+
+export const states: State[] = statesData as State[];
+export const parties: Party[] = partiesData as Party[];
+export const elections: Election[] = electionsData as Election[];
+
+/* ── Lookup maps ────────────────────────────────────────────── */
+
+const stateMap = new Map<string, State>(states.map((s) => [s.id, s]));
+const partyMap = new Map<string, Party>(parties.map((p) => [p.id, p]));
+
+export function getState(id: string): State | undefined {
+  return stateMap.get(id);
+}
+
+export function getParty(id: string): Party | undefined {
+  return partyMap.get(id);
+}
+
+/* ── Election status logic ──────────────────────────────────── */
+
+/**
+ * Determine election status based on window dates.
+ * - Before windowStart → upcoming
+ * - Between windowStart and windowEnd (inclusive) → ongoing
+ * - After windowEnd → completed
+ *
+ * Accepts an optional `now` parameter for demo-clock support.
+ */
+export function getElectionStatus(
+  election: Election,
+  now: Date = new Date()
+): ElectionStatus {
+  const start = new Date(election.windowStart + 'T00:00:00');
+  const end = new Date(election.windowEnd + 'T23:59:59');
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  if (today < start) return 'upcoming';
+  if (today > end) return 'completed';
+  return 'ongoing';
+}
+
+/**
+ * Returns all elections with their computed status.
+ * The DEMO-ONGOING entry is always labelled "Demo" via its isDemo flag.
+ */
+export function getElectionsWithStatus(now?: Date): ElectionWithStatus[] {
+  return elections.map((e) => ({
+    ...e,
+    status: getElectionStatus(e, now),
+  }));
+}
+
+/**
+ * Get elections for a specific state, sorted by year.
+ */
+export function getElectionsForState(
+  stateId: string,
+  now?: Date
+): ElectionWithStatus[] {
+  return getElectionsWithStatus(now)
+    .filter((e) => e.stateId === stateId)
+    .sort((a, b) => a.year - b.year);
+}
+
+/**
+ * Get elections grouped by status.
+ */
+export function getElectionsByStatus(now?: Date): {
+  ongoing: ElectionWithStatus[];
+  upcoming: ElectionWithStatus[];
+  completed: ElectionWithStatus[];
+} {
+  const all = getElectionsWithStatus(now);
+  return {
+    ongoing: all.filter((e) => e.status === 'ongoing'),
+    upcoming: all
+      .filter((e) => e.status === 'upcoming')
+      .sort(
+        (a, b) =>
+          new Date(a.windowStart).getTime() - new Date(b.windowStart).getTime()
+      ),
+    completed: all
+      .filter((e) => e.status === 'completed')
+      .sort(
+        (a, b) =>
+          new Date(b.windowEnd).getTime() - new Date(a.windowEnd).getTime()
+      ),
+  };
+}
+
+/**
+ * Days until an election starts.
+ */
+export function daysUntil(dateStr: string, now: Date = new Date()): number {
+  const target = new Date(dateStr + 'T00:00:00');
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = target.getTime() - today.getTime();
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+}
+
+/* ── Data integrity check (used at build time) ──────────────── */
+
+/**
+ * Validates all election stateIds reference valid states.
+ * Throws if any are unmatched.
+ */
+export function validateDataIntegrity(): void {
+  const errors: string[] = [];
+
+  for (const election of elections) {
+    if (!stateMap.has(election.stateId)) {
+      errors.push(
+        `Election "${election.id}" references unknown stateId "${election.stateId}"`
+      );
+    }
+  }
+
+  for (const state of states) {
+    if (state.rulingParty && !partyMap.has(state.rulingParty)) {
+      errors.push(
+        `State "${state.id}" references unknown party "${state.rulingParty}"`
+      );
+    }
+  }
+
+  if (errors.length > 0) {
+    throw new Error(
+      `Data integrity check failed:\n${errors.map((e) => `  - ${e}`).join('\n')}`
+    );
+  }
+}

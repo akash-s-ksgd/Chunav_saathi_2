@@ -1,0 +1,243 @@
+[
+  {
+    "id": "as-2026",
+    "stateId": "AS",
+    "type": "assembly",
+    "year": 2026,
+    "windowStart": "2026-03-15",
+    "windowEnd": "2026-05-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "kl-2026",
+    "stateId": "KL",
+    "type": "assembly",
+    "year": 2026,
+    "windowStart": "2026-04-01",
+    "windowEnd": "2026-05-31",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "tn-2026",
+    "stateId": "TN",
+    "type": "assembly",
+    "year": 2026,
+    "windowStart": "2026-04-01",
+    "windowEnd": "2026-05-31",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "wb-2026",
+    "stateId": "WB",
+    "type": "assembly",
+    "year": 2026,
+    "windowStart": "2026-04-01",
+    "windowEnd": "2026-06-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "py-2026",
+    "stateId": "PY",
+    "type": "assembly",
+    "year": 2026,
+    "windowStart": "2026-04-01",
+    "windowEnd": "2026-05-31",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "ga-2027",
+    "stateId": "GA",
+    "type": "assembly",
+    "year": 2027,
+    "windowStart": "2027-02-01",
+    "windowEnd": "2027-03-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "gj-2027",
+    "stateId": "GJ",
+    "type": "assembly",
+    "year": 2027,
+    "windowStart": "2027-11-01",
+    "windowEnd": "2027-12-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "hp-2027",
+    "stateId": "HP",
+    "type": "assembly",
+    "year": 2027,
+    "windowStart": "2027-11-01",
+    "windowEnd": "2027-12-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "mn-2027",
+    "stateId": "MN",
+    "type": "assembly",
+    "year": 2027,
+    "windowStart": "2027-02-01",
+    "windowEnd": "2027-03-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "pb-2027",
+    "stateId": "PB",
+    "type": "assembly",
+    "year": 2027,
+    "windowStart": "2027-02-01",
+    "windowEnd": "2027-03-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "uk-2027",
+    "stateId": "UK",
+    "type": "assembly",
+    "year": 2027,
+    "windowStart": "2027-02-01",
+    "windowEnd": "2027-03-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "up-2027",
+    "stateId": "UP",
+    "type": "assembly",
+    "year": 2027,
+    "windowStart": "2027-02-01",
+    "windowEnd": "2027-04-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "DEMO-ONGOING",
+    "stateId": "KA",
+    "type": "assembly",
+    "year": 2026,
+    "windowStart": "2026-01-01",
+    "windowEnd": "2030-12-31",
+    "officialScheduleAnnounced": false,
+    "verifyNote": "This is a synthetic demo election for testing. It is always in the ongoing state.",
+    "isDemo": true
+  },
+  {
+    "id": "ka-2028",
+    "stateId": "KA",
+    "type": "assembly",
+    "year": 2028,
+    "windowStart": "2028-04-01",
+    "windowEnd": "2028-05-31",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "cg-2028",
+    "stateId": "CG",
+    "type": "assembly",
+    "year": 2028,
+    "windowStart": "2028-11-01",
+    "windowEnd": "2028-12-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "mp-2028",
+    "stateId": "MP",
+    "type": "assembly",
+    "year": 2028,
+    "windowStart": "2028-11-01",
+    "windowEnd": "2028-12-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "rj-2028",
+    "stateId": "RJ",
+    "type": "assembly",
+    "year": 2028,
+    "windowStart": "2028-11-01",
+    "windowEnd": "2028-12-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "ml-2028",
+    "stateId": "ML",
+    "type": "assembly",
+    "year": 2028,
+    "windowStart": "2028-02-01",
+    "windowEnd": "2028-03-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "mz-2028",
+    "stateId": "MZ",
+    "type": "assembly",
+    "year": 2028,
+    "windowStart": "2028-11-01",
+    "windowEnd": "2028-12-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "nl-2028",
+    "stateId": "NL",
+    "type": "assembly",
+    "year": 2028,
+    "windowStart": "2028-02-01",
+    "windowEnd": "2028-03-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "tr-2028",
+    "stateId": "TR",
+    "type": "assembly",
+    "year": 2028,
+    "windowStart": "2028-02-01",
+    "windowEnd": "2028-03-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "ts-2028",
+    "stateId": "TS",
+    "type": "assembly",
+    "year": 2028,
+    "windowStart": "2028-11-01",
+    "windowEnd": "2028-12-15",
+    "officialScheduleAnnounced": false,
+    "verifyNote": null
+  },
+  {
+    "id": "br-2025",
+    "stateId": "BR",
+    "type": "assembly",
+    "year": 2025,
+    "windowStart": "2025-10-01",
+    "windowEnd": "2025-11-30",
+    "officialScheduleAnnounced": true,
+    "verifyNote": null
+  },
+  {
+    "id": "dl-2025",
+    "stateId": "DL",
+    "type": "assembly",
+    "year": 2025,
+    "windowStart": "2025-02-01",
+    "windowEnd": "2025-02-08",
+    "officialScheduleAnnounced": true,
+    "verifyNote": null
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "BJP",
+    "name": "Bharatiya Janata Party",
+    "nameHi": "भारतीय जनता पार्टी",
+    "nameKn": "ಭಾರತೀಯ ಜನತಾ ಪಕ್ಷ",
+    "abbreviation": "BJP",
+    "color": "#FF6B00",
+    "alliance": "NDA",
+    "founded": 1980,
+    "symbol": "Lotus"
+  },
+  {
+    "id": "INC",
+    "name": "Indian National Congress",
+    "nameHi": "भारतीय राष्ट्रीय कांग्रेस",
+    "nameKn": "ಭಾರತೀಯ ರಾಷ್ಟ್ರೀಯ ಕಾಂಗ್ರೆಸ್",
+    "abbreviation": "INC",
+    "color": "#19AAAF",
+    "alliance": "INDIA",
+    "founded": 1885,
+    "symbol": "Hand"
+  },
+  {
+    "id": "AAP",
+    "name": "Aam Aadmi Party",
+    "nameHi": "आम आदमी पार्टी",
+    "nameKn": "ಆಮ್ ಆದ್ಮಿ ಪಕ್ಷ",
+    "abbreviation": "AAP",
+    "color": "#0072B1",
+    "alliance": "INDIA",
+    "founded": 2012,
+    "symbol": "Broom"
+  },
+  {
+    "id": "AITC",
+    "name": "All India Trinamool Congress",
+    "nameHi": "अखिल भारतीय तृणमूल कांग्रेस",
+    "nameKn": "ಅಖಿಲ ಭಾರತ ತೃಣಮೂಲ ಕಾಂಗ್ರೆಸ್",
+    "abbreviation": "AITC",
+    "color": "#20C05C",
+    "alliance": "INDIA",
+    "founded": 1998,
+    "symbol": "Flowers and Grass"
+  },
+  {
+    "id": "DMK",
+    "name": "Dravida Munnetra Kazhagam",
+    "nameHi": "द्रविड़ मुनेत्र कड़गम",
+    "nameKn": "ದ್ರಾವಿಡ ಮುನ್ನೇತ್ರ ಕಳಗಂ",
+    "abbreviation": "DMK",
+    "color": "#E3001B",
+    "alliance": "INDIA",
+    "founded": 1949,
+    "symbol": "Rising Sun"
+  },
+  {
+    "id": "TDP",
+    "name": "Telugu Desam Party",
+    "nameHi": "तेलुगु देशम पार्टी",
+    "nameKn": "ತೆಲುಗು ದೇಶಂ ಪಕ್ಷ",
+    "abbreviation": "TDP",
+    "color": "#FFCF20",
+    "alliance": "NDA",
+    "founded": 1982,
+    "symbol": "Bicycle"
+  },
+  {
+    "id": "JDU",
+    "name": "Janata Dal (United)",
+    "nameHi": "जनता दल (यूनाइटेड)",
+    "nameKn": "ಜನತಾ ದಳ (ಯುನೈಟೆಡ್)",
+    "abbreviation": "JD(U)",
+    "color": "#006B3F",
+    "alliance": "NDA",
+    "founded": 1999,
+    "symbol": "Arrow"
+  },
+  {
+    "id": "CPIM",
+    "name": "Communist Party of India (Marxist)",
+    "nameHi": "भारतीय कम्युनिस्ट पार्टी (मार्क्सवादी)",
+    "nameKn": "ಭಾರತೀಯ ಕಮ್ಯುನಿಸ್ಟ್ ಪಕ್ಷ (ಮಾರ್ಕ್ಸ್‌ವಾದಿ)",
+    "abbreviation": "CPI(M)",
+    "color": "#CC0000",
+    "alliance": "Other",
+    "founded": 1964,
+    "symbol": "Hammer Sickle and Star"
+  },
+  {
+    "id": "JMM",
+    "name": "Jharkhand Mukti Morcha",
+    "nameHi": "झारखंड मुक्ति मोर्चा",
+    "nameKn": "ಜಾರ್ಖಂಡ್ ಮುಕ್ತಿ ಮೋರ್ಚಾ",
+    "abbreviation": "JMM",
+    "color": "#2E8B57",
+    "alliance": "INDIA",
+    "founded": 1972,
+    "symbol": "Bow and Arrow"
+  },
+  {
+    "id": "JKNC",
+    "name": "Jammu and Kashmir National Conference",
+    "nameHi": "जम्मू और कश्मीर नेशनल कॉन्फ्रेंस",
+    "nameKn": "ಜಮ್ಮು ಮತ್ತು ಕಾಶ್ಮೀರ ನ್ಯಾಷನಲ್ ಕಾನ್ಫರೆನ್ಸ್",
+    "abbreviation": "JKNC",
+    "color": "#C84B31",
+    "alliance": "INDIA",
+    "founded": 1932,
+    "symbol": "Plough"
+  },
+  {
+    "id": "NPP",
+    "name": "National People's Party",
+    "nameHi": "नेशनल पीपल्स पार्टी",
+    "nameKn": "ನ್ಯಾಷನಲ್ ಪೀಪಲ್ಸ್ ಪಾರ್ಟಿ",
+    "abbreviation": "NPP",
+    "color": "#8B4513",
+    "alliance": "NDA",
+    "founded": 2013,
+    "symbol": "Book"
+  },
+  {
+    "id": "NDPP",
+    "name": "Nationalist Democratic Progressive Party",
+    "nameHi": "नेशनलिस्ट डेमोक्रेटिक प्रोग्रेसिव पार्टी",
+    "nameKn": "ನ್ಯಾಷನಲಿಸ್ಟ್ ಡೆಮೋಕ್ರಾಟಿಕ್ ಪ್ರೋಗ್ರೆಸಿವ್ ಪಾರ್ಟಿ",
+    "abbreviation": "NDPP",
+    "color": "#4682B4",
+    "alliance": "NDA",
+    "founded": 2017,
+    "symbol": "Globe"
+  },
+  {
+    "id": "ZPM",
+    "name": "Zoram People's Movement",
+    "nameHi": "ज़ोरम पीपल्स मूवमेंट",
+    "nameKn": "ಜೋರಂ ಪೀಪಲ್ಸ್ ಮೂವ್‌ಮೆಂಟ್",
+    "abbreviation": "ZPM",
+    "color": "#556B2F",
+    "alliance": "Other",
+    "founded": 2017,
+    "symbol": "Star"
+  },
+  {
+    "id": "SKM",
+    "name": "Sikkim Krantikari Morcha",
+    "nameHi": "सिक्किम क्रांतिकारी मोर्चा",
+    "nameKn": "ಸಿಕ್ಕಿಂ ಕ್ರಾಂತಿಕಾರಿ ಮೋರ್ಚಾ",
+    "abbreviation": "SKM",
+    "color": "#B8860B",
+    "alliance": "NDA",
+    "founded": 2013,
+    "symbol": "Table"
+  },
+  {
+    "id": "AINRC",
+    "name": "All India N.R. Congress",
+    "nameHi": "अखिल भारतीय एन.आर. कांग्रेस",
+    "nameKn": "ಅಖಿಲ ಭಾರತ ಎನ್.ಆರ್. ಕಾಂಗ್ರೆಸ್",
+    "abbreviation": "AINRC",
+    "color": "#9370DB",
+    "alliance": "NDA",
+    "founded": 2011,
+    "symbol": "Jug"
+  }
+]
