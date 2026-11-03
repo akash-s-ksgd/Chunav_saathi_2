@@ -46,9 +46,9 @@ export default function AboutPage() {
 
       <section className={styles.panel}>
         <h2>Privacy and stored information</h2>
-        <p>If you create a verified account, the app may store your profile name, state, constituency, language preference, and EPIC number if you choose to provide it. EPIC values are masked in app responses and are not displayed in full after saving.</p>
+        <p>If you create a verified account, the app may store your profile name, state, constituency, language preference, and optional EPIC number. EPIC is masked by default, can be revealed only in your profile, and can be changed or removed. We do not verify it against the official electoral roll or send it to the assistant, analytics, or exports. Messages containing an EPIC-like number are rejected before reaching the assistant.</p>
         <p>Complaint records include your chosen category, state, district, description, status, and timestamps. They are accessible to you and authorized administrators. Avoid putting unnecessary personal or sensitive details in a complaint.</p>
-        <p>The profile page can delete your saved profile and associated complaints. This does not delete your Firebase sign-in account; signing in again may create a new blank profile.</p>
+        <p>The profile page can delete your saved profile, EPIC, associated complaints, and Firebase sign-in account after you reauthenticate.</p>
         <p>No news-provider account or live voter-segment dataset is connected. Sample booth and complaint records, when present, are marked as sample data.</p>
       </section>
 

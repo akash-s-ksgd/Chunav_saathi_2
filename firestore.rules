@@ -3,9 +3,41 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // User data is accessed only through validated server routes.
     match /users/{userId} {
-      allow read, write: if false;
+      allow read: if request.auth != null
+        && request.auth.uid == userId
+        && (request.auth.token.get('email_verified', false) == true
+          || request.auth.token.get('phone_number', null) != null);
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && (request.auth.token.get('email_verified', false) == true
+          || request.auth.token.get('phone_number', null) != null)
+        && request.resource.data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'stateId', 'constituency', 'language',
+          'epicNumber', 'role', 'createdAt', 'updatedAt', 'onboardingComplete',
+          'onboardingChecklist'
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.role == 'citizen'
+        && (request.resource.data.get('epicNumber', null) == null
+          || request.resource.data.epicNumber.matches('^[A-Z]{3}[0-9]{7}$'));
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && (request.auth.token.get('email_verified', false) == true
+          || request.auth.token.get('phone_number', null) != null)
+        && request.resource.data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'stateId', 'constituency', 'language',
+          'epicNumber', 'role', 'createdAt', 'updatedAt', 'onboardingComplete',
+          'onboardingChecklist'
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.role == resource.data.role
+        && (request.resource.data.get('epicNumber', null) == null
+          || request.resource.data.epicNumber.matches('^[A-Z]{3}[0-9]{7}$'));
+      allow delete: if request.auth != null
+        && request.auth.uid == userId
+        && (request.auth.token.get('email_verified', false) == true
+          || request.auth.token.get('phone_number', null) != null);
     }
 
     // Owner checks and pending-only mutation rules are enforced by the API.

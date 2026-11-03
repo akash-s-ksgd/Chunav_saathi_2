@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import Groq from 'groq-sdk';
 import { requireUser } from '@/lib/auth-server';
+import { containsEpicLikeNumber } from '@/lib/epic-validation';
 import { chatRateLimiter } from '@/lib/rate-limiter';
 import { elections, getParty, getState, states } from '@/lib/data';
 
@@ -77,6 +78,12 @@ export async function POST(request: Request) {
   const totalCharacters = messages.reduce((total, message) => total + message.content.length, 0);
   if (totalCharacters > 8000 || messages[messages.length - 1].role !== 'user') {
     return NextResponse.json({ error: 'Please shorten the conversation and send a new question.' }, { status: 400 });
+  }
+  if (messages.some((message) => containsEpicLikeNumber(message.content))) {
+    return NextResponse.json({
+      error: 'Please do not share EPIC numbers in chat. This message was not processed or saved.',
+      code: 'EPIC_NOT_ALLOWED',
+    }, { status: 400 });
   }
 
   const apiKey = process.env.GROQ_API_KEY;

@@ -51,7 +51,7 @@ function OnboardingTracker() {
   useEffect(() => {
     if (pathname !== '/map' || !user || !profile || profile.onboardingChecklist.mapExplored || attempted.current) return;
     attempted.current = true;
-    updateProfile({ mapExplored: true }).catch((error: unknown) => {
+    updateProfile({ mapExplored: true }, crypto.randomUUID()).catch((error: unknown) => {
       console.error('Could not update map onboarding progress:', error);
     });
   }, [pathname, profile, updateProfile, user]);

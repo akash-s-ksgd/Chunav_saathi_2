@@ -28,6 +28,10 @@ import {
   RecaptchaVerifier,
   ConfirmationResult,
   getIdToken,
+  EmailAuthProvider,
+  PhoneAuthProvider,
+  reauthenticateWithCredential,
+  reauthenticateWithPopup,
 } from 'firebase/auth';
 import { auth, googleProvider } from '@/lib/firebase-client';
 import type { UserProfile } from '@/types';
@@ -71,7 +75,11 @@ interface AuthContextType {
   sendPhoneOtp: (phoneNumber: string, verifier: RecaptchaVerifier) => Promise<ConfirmationResult>;
   verifyPhoneOtp: (confirmationResult: ConfirmationResult, code: string) => Promise<{ success: boolean; error?: string }>;
   signOut: () => Promise<void>;
-  updateProfile: (data: ProfileUpdateInput) => Promise<void>;
+  updateProfile: (data: ProfileUpdateInput, idempotencyKey: string) => Promise<void>;
+  reauthenticateWithPassword: (password: string) => Promise<void>;
+  reauthenticateWithGoogle: () => Promise<void>;
+  sendPhoneReauthenticationCode: (verifier: RecaptchaVerifier) => Promise<string>;
+  confirmPhoneReauthentication: (verificationId: string, code: string) => Promise<void>;
   refreshToken: () => Promise<string | null>;
 }
 
@@ -98,6 +106,27 @@ export function getGoogleSignInErrorMessage(code: string): string {
       return 'This email is already linked to another sign-in method. Sign in with that method instead.';
     default:
       return 'Google sign-in could not be completed. Please try again or use email and password.';
+  }
+}
+
+export function getReauthenticationErrorMessage(code: string): string {
+  switch (code) {
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential':
+    case 'auth/invalid-verification-code':
+      return 'Those sign-in details could not be verified. Check them and try again.';
+    case 'auth/code-expired':
+      return 'That verification code expired. Request a new code and try again.';
+    case 'auth/popup-closed-by-user':
+      return 'The sign-in confirmation was cancelled.';
+    case 'auth/popup-blocked':
+      return 'Your browser blocked the confirmation window. Allow pop-ups and try again.';
+    case 'auth/network-request-failed':
+      return 'A network error interrupted confirmation. Check your connection and try again.';
+    case 'auth/too-many-requests':
+      return 'There have been too many attempts. Wait a little while and try again.';
+    default:
+      return 'Your sign-in could not be confirmed. Please try again.';
   }
 }
 
@@ -308,11 +337,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     document.cookie = 'cs_token=; path=/; max-age=0; SameSite=Lax';
   };
 
-  const updateProfile = async (data: ProfileUpdateInput) => {
+  const updateProfile = async (data: ProfileUpdateInput, idempotencyKey: string) => {
     if (!user) throw new Error('Please sign in to update your profile.');
     const response = await fetch('/api/profile', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
       body: JSON.stringify(data),
     });
     const result = await response.json() as { profile?: UserProfile; error?: string };
@@ -320,6 +349,39 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       throw new Error(result.error ?? 'Could not update your profile.');
     }
     setProfile(result.profile);
+  };
+
+  const reauthenticateWithPassword = async (password: string) => {
+    const currentUser = auth.currentUser;
+    if (!currentUser?.email) throw new Error('This account does not have an email sign-in method.');
+    await reauthenticateWithCredential(
+      currentUser,
+      EmailAuthProvider.credential(currentUser.email, password)
+    );
+    await refreshToken();
+  };
+
+  const reauthenticateWithGoogle = async () => {
+    const currentUser = auth.currentUser;
+    if (!currentUser) throw new Error('Please sign in again before deleting your account.');
+    await reauthenticateWithPopup(currentUser, googleProvider);
+    await refreshToken();
+  };
+
+  const sendPhoneReauthenticationCode = async (verifier: RecaptchaVerifier) => {
+    const currentUser = auth.currentUser;
+    if (!currentUser?.phoneNumber) throw new Error('This account does not have a phone sign-in method.');
+    return new PhoneAuthProvider(auth).verifyPhoneNumber(currentUser.phoneNumber, verifier);
+  };
+
+  const confirmPhoneReauthentication = async (verificationId: string, code: string) => {
+    const currentUser = auth.currentUser;
+    if (!currentUser) throw new Error('Please sign in again before deleting your account.');
+    await reauthenticateWithCredential(
+      currentUser,
+      PhoneAuthProvider.credential(verificationId, code.trim())
+    );
+    await refreshToken();
   };
 
   const isVerified = Boolean(user?.emailVerified || user?.phoneNumber);
@@ -347,6 +409,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         verifyPhoneOtp,
         signOut,
         updateProfile,
+        reauthenticateWithPassword,
+        reauthenticateWithGoogle,
+        sendPhoneReauthenticationCode,
+        confirmPhoneReauthentication,
         refreshToken,
       }}
     >

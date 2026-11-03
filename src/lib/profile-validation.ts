@@ -1,4 +1,5 @@
 import { states } from '@/lib/data';
+import { isValidEpic, normalizeEpic } from '@/lib/epic-validation';
 import type { UserProfile } from '@/types';
 
 type ProfileLanguage = UserProfile['language'];
@@ -51,10 +52,14 @@ export function parseProfileUpdate(value: unknown): { data: ProfileUpdateInput; 
     data.language = body.language;
   }
   if ('epicNumber' in body) {
-    if (body.epicNumber !== null && (typeof body.epicNumber !== 'string' || !/^[A-Z]{3}[0-9]{7}$/.test(body.epicNumber))) {
+    if (body.epicNumber !== null && typeof body.epicNumber !== 'string') {
       return { data: null, error: 'EPIC must use the 3-letter and 7-digit format.' };
     }
-    data.epicNumber = typeof body.epicNumber === 'string' ? body.epicNumber : null;
+    const epicNumber = typeof body.epicNumber === 'string' ? normalizeEpic(body.epicNumber) : null;
+    if (epicNumber !== null && !isValidEpic(epicNumber)) {
+      return { data: null, error: 'EPIC must use the 3-letter and 7-digit format.' };
+    }
+    data.epicNumber = epicNumber;
   }
   if ('mapExplored' in body) {
     if (typeof body.mapExplored !== 'boolean') return { data: null, error: 'Map checklist value must be boolean.' };

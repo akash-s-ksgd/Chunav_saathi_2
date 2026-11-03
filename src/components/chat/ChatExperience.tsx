@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUp, Bot, RotateCcw } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
+import { containsEpicLikeNumber } from '@/lib/epic-validation';
 import type { State } from '@/types';
 import styles from './ChatExperience.module.css';
 
@@ -40,6 +41,11 @@ export function ChatExperience({ states, initialStateId, compact = false }: Chat
       setError('Please keep your question under 1,000 characters.');
       return;
     }
+    if (containsEpicLikeNumber(question)) {
+      setInput('');
+      setError('Please do not share EPIC numbers in chat. This message was not sent or saved.');
+      return;
+    }
 
     const userMessage: Message = { id: crypto.randomUUID(), role: 'user', content: question };
     const assistantMessage: Message = { id: crypto.randomUUID(), role: 'assistant', content: '' };
@@ -60,7 +66,15 @@ export function ChatExperience({ states, initialStateId, compact = false }: Chat
       });
 
       if (!response.ok) {
-        const body = await response.json() as { error?: string };
+        const body = await response.json() as { error?: string; code?: string };
+        if (body.code === 'EPIC_NOT_ALLOWED') {
+          setMessages((current) => current.filter((entry) => (
+            entry.id !== assistantMessage.id && !containsEpicLikeNumber(entry.content)
+          )));
+          setInput('');
+          setError(body.error ?? 'Please do not share EPIC numbers in chat. This message was not processed or saved.');
+          return;
+        }
         throw new Error(body.error || 'The assistant could not answer right now.');
       }
       if (!response.body) throw new Error('The assistant response stream is unavailable.');
@@ -102,7 +116,7 @@ export function ChatExperience({ states, initialStateId, compact = false }: Chat
       }
       if (!responseText) throw new Error('The assistant returned an empty answer. Please try again.');
       if (!profile?.onboardingChecklist.assistantUsed) {
-        updateProfile({ assistantUsed: true }).catch((error: unknown) => {
+        updateProfile({ assistantUsed: true }, crypto.randomUUID()).catch((error: unknown) => {
           console.error('Could not update assistant onboarding progress:', error);
         });
       }

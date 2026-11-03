@@ -20,11 +20,12 @@ import {
   validateDataIntegrity,
 } from '../src/lib/data';
 import type { Election } from '../src/types';
-import { getGoogleSignInErrorMessage, validateEmail, validatePassword } from '../src/lib/auth-context';
+import { getGoogleSignInErrorMessage, getReauthenticationErrorMessage, validateEmail, validatePassword } from '../src/lib/auth-context';
 import { InMemoryRateLimiter } from '../src/lib/rate-limiter';
 import { requireUser } from '../src/lib/auth-server';
 import { parseComplaintInput } from '../src/lib/complaint-validation';
 import { parseProfileUpdate } from '../src/lib/profile-validation';
+import { containsEpicLikeNumber, isValidEpic, maskEpic, normalizeEpic } from '../src/lib/epic-validation';
 
 let passed = 0;
 let failed = 0;
@@ -137,16 +138,17 @@ assert(remaining === 11, `daysUntil calculated 11 days (got ${remaining})`);
 
 // ── Test 3: EPIC Regex Validation ─────────────────────────────
 console.log('\n[Test Group 3: EPIC Number Validation]');
-// Standard Indian EPIC format: 3 uppercase letters followed by 7 digits (e.g. ABC1234567)
-const EPIC_REGEX = /^[A-Z]{3}[0-9]{7}$/;
-
-assert(EPIC_REGEX.test('ABC1234567'), 'Valid EPIC ABC1234567 passes');
-assert(EPIC_REGEX.test('XYZ9876543'), 'Valid EPIC XYZ9876543 passes');
-assert(!EPIC_REGEX.test('abc1234567'), 'Lowercase EPIC abc1234567 fails');
-assert(!EPIC_REGEX.test('AB1234567'), 'Short prefix AB1234567 fails');
-assert(!EPIC_REGEX.test('ABCD123456'), 'Long prefix ABCD123456 fails');
-assert(!EPIC_REGEX.test('ABC123456'), 'Short digits ABC123456 fails');
-assert(!EPIC_REGEX.test('ABC12345678'), 'Excess digits ABC12345678 fails');
+assert(isValidEpic('ABC1234567'), 'Valid uppercase EPIC passes shared validation');
+assert(!isValidEpic('abc1234567'), 'Lowercase EPIC is not considered normalized');
+assert(!isValidEpic('AB1234567'), 'Short EPIC prefix fails shared validation');
+assert(!isValidEpic('ABCD123456'), 'Long EPIC prefix fails shared validation');
+assert(!isValidEpic('ABC123456'), 'Short EPIC digits fail shared validation');
+assert(!isValidEpic('ABC12345678'), 'Excess EPIC digits fail shared validation');
+assert(normalizeEpic(' abc1234567 ') === 'ABC1234567', 'EPIC input is trimmed and uppercased');
+assert(maskEpic('ABC1234567') === 'ABC*******', 'EPIC masking keeps only the first three characters');
+assert(containsEpicLikeNumber('My identifier is abc1234567.'), 'Chat detects lower-case EPIC-like input');
+assert(containsEpicLikeNumber('My identifier is ABC-1234567.'), 'Chat detects a separator in EPIC-like input');
+assert(!containsEpicLikeNumber('My question is about 1234567.'), 'Chat does not flag an unrelated seven-digit number');
 
 // ── Test 4: Privacy & Anonymization Check ─────────────────────
 console.log('\n[Test Group 4: Privacy & Aggregate Anonymization]');
@@ -198,6 +200,7 @@ assert(getGoogleSignInErrorMessage('auth/popup-closed-by-user').includes('cancel
 assert(getGoogleSignInErrorMessage('auth/operation-not-allowed').includes('not enabled'), 'Google operation-not-allowed has a friendly explanation');
 assert(getGoogleSignInErrorMessage('auth/network-request-failed').includes('network error'), 'Google network failure has a friendly explanation');
 assert(getGoogleSignInErrorMessage('auth/account-exists-with-different-credential').includes('another sign-in method'), 'Google account conflict has a friendly explanation');
+assert(getReauthenticationErrorMessage('auth/wrong-password').includes('could not be verified'), 'Reauthentication failures have a friendly explanation');
 
 // Rate limiter test
 const limiter = new InMemoryRateLimiter(3, 1000);
@@ -234,7 +237,8 @@ console.log('\n[Test Group 7: Profile Update Validation]');
 assert(parseProfileUpdate({ displayName: 'Voter', stateId: 'KA', language: 'en', epicNumber: 'ABC1234567' }).error === null, 'Valid profile update is accepted');
 assert(parseProfileUpdate({ stateId: 'XX' }).error !== null, 'Unknown profile state is rejected');
 assert(parseProfileUpdate({ language: 'xx' }).error !== null, 'Unsupported profile language is rejected');
-assert(parseProfileUpdate({ epicNumber: 'abc1234567' }).error !== null, 'Malformed EPIC is rejected');
+assert(parseProfileUpdate({ epicNumber: 'abc1234567' }).data?.epicNumber === 'ABC1234567', 'EPIC input is normalized by shared server validation');
+assert(parseProfileUpdate({ epicNumber: 'AB1234567' }).error !== null, 'Malformed EPIC is rejected by shared server validation');
 assert(parseProfileUpdate({ role: 'admin' }).error !== null, 'Client cannot change profile role');
 assert(parseProfileUpdate({ mapExplored: true }).error === null, 'Map onboarding event is accepted');
 assert(parseProfileUpdate({ assistantUsed: 'yes' }).error !== null, 'Invalid assistant onboarding event is rejected');

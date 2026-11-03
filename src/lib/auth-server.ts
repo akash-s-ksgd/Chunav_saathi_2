@@ -18,6 +18,7 @@ export interface AuthenticatedUser {
   role: 'citizen' | 'admin';
   emailVerified: boolean;
   phoneVerified: boolean;
+  authTime: number;
 }
 
 export type AuthResult =
@@ -100,6 +101,7 @@ export async function requireUser(request: Request): Promise<AuthResult> {
       role,
       emailVerified,
       phoneVerified,
+      authTime: decoded.auth_time,
     };
 
     return { user, errorResponse: null };
