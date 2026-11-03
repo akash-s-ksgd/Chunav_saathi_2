@@ -13,6 +13,7 @@ import { getAdminAuth } from '@/lib/firebase-admin';
 export interface AuthenticatedUser {
   uid: string;
   email: string | null;
+  displayName: string | null;
   phoneNumber: string | null;
   role: 'citizen' | 'admin';
   emailVerified: boolean;
@@ -94,6 +95,7 @@ export async function requireUser(request: Request): Promise<AuthResult> {
     const user: AuthenticatedUser = {
       uid: decoded.uid,
       email: decoded.email || null,
+      displayName: typeof decoded.name === 'string' ? decoded.name : null,
       phoneNumber: decoded.phone_number || null,
       role,
       emailVerified,

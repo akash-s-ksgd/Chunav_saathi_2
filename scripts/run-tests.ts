@@ -24,6 +24,7 @@ import { validateEmail, validatePassword } from '../src/lib/auth-context';
 import { InMemoryRateLimiter } from '../src/lib/rate-limiter';
 import { requireUser } from '../src/lib/auth-server';
 import { parseComplaintInput } from '../src/lib/complaint-validation';
+import { parseProfileUpdate } from '../src/lib/profile-validation';
 
 let passed = 0;
 let failed = 0;
@@ -201,6 +202,14 @@ assert(parseComplaintInput({ category: 'other', stateId: 'XX', district: 'Town',
 assert(parseComplaintInput({ category: 'other', stateId: 'KA', district: '', description: 'A sufficiently long issue description.' }).error !== null, 'Empty district is rejected');
 assert(parseComplaintInput({ category: 'other', stateId: 'KA', district: 'Town', description: 'short' }).error !== null, 'Short description is rejected');
 assert(parseComplaintInput({ category: 'other', stateId: 'KA', district: 'Town', description: 'A sufficiently long issue description.', userId: 'attacker' }).error !== null, 'Client-supplied ownership fields are rejected');
+
+// ── Test 7: Profile Update Validation ────────────────────────
+console.log('\n[Test Group 7: Profile Update Validation]');
+assert(parseProfileUpdate({ displayName: 'Voter', stateId: 'KA', language: 'en', epicNumber: 'ABC1234567' }).error === null, 'Valid profile update is accepted');
+assert(parseProfileUpdate({ stateId: 'XX' }).error !== null, 'Unknown profile state is rejected');
+assert(parseProfileUpdate({ language: 'xx' }).error !== null, 'Unsupported profile language is rejected');
+assert(parseProfileUpdate({ epicNumber: 'abc1234567' }).error !== null, 'Malformed EPIC is rejected');
+assert(parseProfileUpdate({ role: 'admin' }).error !== null, 'Client cannot change profile role');
 
   // ── Test Summary ──────────────────────────────────────────────
   console.log(`\n========================================`);

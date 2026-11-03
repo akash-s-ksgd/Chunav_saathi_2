@@ -27,9 +27,9 @@ import {
   ConfirmationResult,
   getIdToken,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc, onSnapshot } from 'firebase/firestore';
-import { auth, googleProvider, db } from '@/lib/firebase-client';
+import { auth, googleProvider } from '@/lib/firebase-client';
 import type { UserProfile } from '@/types';
+import type { ProfileUpdateInput } from '@/lib/profile-validation';
 
 // Validation helpers
 export function validateEmail(email: string): string | null {
@@ -66,7 +66,7 @@ interface AuthContextType {
   sendPhoneOtp: (phoneNumber: string, verifier: RecaptchaVerifier) => Promise<ConfirmationResult>;
   verifyPhoneOtp: (confirmationResult: ConfirmationResult, code: string) => Promise<{ success: boolean; error?: string }>;
   signOut: () => Promise<void>;
-  updateProfile: (data: Partial<UserProfile>) => Promise<void>;
+  updateProfile: (data: ProfileUpdateInput) => Promise<void>;
   refreshToken: () => Promise<string | null>;
 }
 
@@ -90,44 +90,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
 
+    setProfile(null);
     try {
       const idToken = await getIdToken(firebaseUser, false);
       setToken(idToken);
       // Set short-lived session cookie for server components/routes
       document.cookie = `cs_token=${encodeURIComponent(idToken)}; path=/; max-age=3600; SameSite=Lax`;
 
-      // Fetch or initialize Firestore profile
-      const userRef = doc(db, 'users', firebaseUser.uid);
-      const userSnap = await getDoc(userRef);
-
-      if (userSnap.exists()) {
-        setProfile(userSnap.data() as UserProfile);
+      if (firebaseUser.emailVerified || firebaseUser.phoneNumber) {
+        const response = await fetch('/api/profile', { cache: 'no-store' });
+        const result = await response.json() as { profile?: UserProfile; error?: string };
+        if (!response.ok || !result.profile) {
+          throw new Error(result.error ?? 'Could not load your profile.');
+        }
+        setProfile(result.profile);
       } else {
-        // Create initial profile
-        const newProfile: UserProfile = {
-          uid: firebaseUser.uid,
-          email: firebaseUser.email,
-          displayName: firebaseUser.displayName,
-          stateId: null,
-          constituency: null,
-          language: 'en',
-          epicNumber: null,
-          role: 'citizen',
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          onboardingComplete: false,
-          onboardingChecklist: {
-            emailVerified: Boolean(firebaseUser.emailVerified),
-            stateSet: false,
-            mapExplored: false,
-            assistantUsed: false,
-          },
-        };
-        await setDoc(userRef, newProfile);
-        setProfile(newProfile);
+        setProfile(null);
       }
     } catch (err) {
       console.error('Error synchronizing user data:', err);
+      setProfile(null);
     } finally {
       setUser(firebaseUser);
       setLoading(false);
@@ -140,18 +122,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
     return () => unsubscribe();
   }, [syncUserData]);
-
-  // Listen to Firestore profile updates for realtime changes (e.g., admin promotion)
-  useEffect(() => {
-    if (!user) return;
-    const userRef = doc(db, 'users', user.uid);
-    const unsubscribe = onSnapshot(userRef, (snap) => {
-      if (snap.exists()) {
-        setProfile(snap.data() as UserProfile);
-      }
-    });
-    return () => unsubscribe();
-  }, [user]);
 
   const refreshToken = async (): Promise<string | null> => {
     if (!auth.currentUser) return null;
@@ -267,15 +237,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     document.cookie = 'cs_token=; path=/; max-age=0; SameSite=Lax';
   };
 
-  const updateProfile = async (data: Partial<UserProfile>) => {
-    if (!user) return;
-    const userRef = doc(db, 'users', user.uid);
-    const updated = {
-      ...data,
-      updatedAt: new Date().toISOString(),
-    };
-    await setDoc(userRef, updated, { merge: true });
-    setProfile((prev) => (prev ? { ...prev, ...updated } : null));
+  const updateProfile = async (data: ProfileUpdateInput) => {
+    if (!user) throw new Error('Please sign in to update your profile.');
+    const response = await fetch('/api/profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const result = await response.json() as { profile?: UserProfile; error?: string };
+    if (!response.ok || !result.profile) {
+      throw new Error(result.error ?? 'Could not update your profile.');
+    }
+    setProfile(result.profile);
   };
 
   const isVerified = Boolean(user?.emailVerified || user?.phoneNumber);

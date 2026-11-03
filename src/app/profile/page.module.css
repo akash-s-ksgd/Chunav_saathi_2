@@ -1,0 +1,5 @@
+.page { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 4rem; }
+.skeleton { height: 7rem; border-radius: .8rem; background: #e8ebef; animation: pulse 1.2s ease-in-out infinite alternate; }
+.errorPage { max-width: 40rem; margin: 4rem auto; padding: 2rem; text-align: center; border: 1px solid #d8dce2; border-radius: 1rem; }
+.errorPage button { min-height: 44px; padding: .5rem 1rem; border: 0; border-radius: .5rem; background: #a84700; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes pulse { to { opacity: .55; } }
