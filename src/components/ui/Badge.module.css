@@ -1,0 +1,71 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: inherit;
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-sm);
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.sm {
+  font-size: var(--text-xs); /* 12px min (Q6) */
+  padding: 0.2rem 0.4rem;
+}
+
+.md {
+  font-size: var(--text-xs);
+  padding: 0.3rem 0.55rem;
+}
+
+/* ── Variants using design tokens (Q12) ──────────────────────── */
+.demo {
+  background-color: var(--color-badge-demo-bg);
+  color: var(--color-badge-demo);
+  border: 1px solid var(--color-badge-demo);
+}
+
+.unverified {
+  background-color: var(--color-badge-unverified-bg);
+  color: var(--color-badge-unverified);
+  border: 1px solid var(--color-badge-unverified);
+}
+
+.sample {
+  background-color: var(--color-badge-sample-bg);
+  color: var(--color-badge-sample);
+  border: 1px solid var(--color-border);
+}
+
+.success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
+}
+
+.error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+}
+
+.info {
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+  border: 1px solid var(--color-info);
+}
+
+.neutral {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}

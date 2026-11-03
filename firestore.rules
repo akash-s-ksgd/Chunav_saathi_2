@@ -1,0 +1,68 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isVerified() {
+      return isAuthenticated() && (request.auth.token.email_verified == true || request.auth.token.phone_number != null);
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.role == 'admin';
+    }
+
+    // ── User Profiles ─────────────────────────────────────────
+    // Users can read and write only their own profile (2.4)
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.role == 'citizen';
+      allow update: if isOwner(userId) && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']) || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // ── Complaints ───────────────────────────────────────────
+    // Readable by owner or admin; editable/deletable by owner only while pending (4.5)
+    match /complaints/{complaintId} {
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && request.resource.data.userId == request.auth.uid;
+      allow update: if (isOwner(resource.data.userId) && resource.data.status == 'pending') || isAdmin();
+      allow delete: if isOwner(resource.data.userId) && resource.data.status == 'pending';
+    }
+
+    // ── Booths & Reference Data ──────────────────────────────
+    // Public read; strictly no client writes to reference data (2.4)
+    match /booths/{boothId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /states/{stateId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /parties/{partyId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /elections/{electionId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Deny all other unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

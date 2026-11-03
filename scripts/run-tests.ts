@@ -20,6 +20,9 @@ import {
   validateDataIntegrity,
 } from '../src/lib/data';
 import type { Election } from '../src/types';
+import { validateEmail, validatePassword } from '../src/lib/auth-context';
+import { InMemoryRateLimiter } from '../src/lib/rate-limiter';
+import { requireUser } from '../src/lib/auth-server';
 
 let passed = 0;
 let failed = 0;
@@ -34,10 +37,11 @@ function assert(condition: boolean, message: string) {
   }
 }
 
-console.log('--- Running ChunavSaathi Test Suite ---\n');
+async function main() {
+  console.log('--- Running ChunavSaathi Test Suite ---\n');
 
-// ── Test 1: Data Integrity ───────────────────────────────────
-console.log('[Test Group 1: Data Integrity]');
+  // ── Test 1: Data Integrity ───────────────────────────────────
+  console.log('[Test Group 1: Data Integrity]');
 try {
   validateDataIntegrity();
   assert(true, 'validateDataIntegrity() passed with zero errors');
@@ -153,13 +157,48 @@ assert(!serialized.includes('citizen@example.com'), 'Aggregate does NOT leak use
 assert(!serialized.includes('+919876543210'), 'Aggregate does NOT leak user phone');
 assert(!serialized.includes('user-xyz'), 'Aggregate does NOT leak userId');
 
-// ── Test Summary ──────────────────────────────────────────────
-console.log(`\n========================================`);
-console.log(`Tests Finished: ${passed} passed, ${failed} failed`);
-console.log(`========================================\n`);
+// ── Test 5: Auth Validation & Rate Limiter ───────────────────
+console.log('\n[Test Group 5: Auth Validation & Rate Limiting]');
 
-if (failed > 0) {
-  process.exit(1);
-} else {
-  process.exit(0);
+// Email validation
+assert(validateEmail('test@example.com') === null, 'Valid email passes');
+assert(validateEmail('invalid-email') !== null, 'Invalid email fails');
+assert(validateEmail('') !== null, 'Empty email fails');
+
+// Password validation (>= 8 chars, letter + number)
+assert(validatePassword('StrongPass1') === null, 'Valid password passes');
+assert(validatePassword('short1') !== null, 'Short password fails');
+assert(validatePassword('12345678') !== null, 'Password without letters fails');
+assert(validatePassword('onlyletters') !== null, 'Password without numbers fails');
+
+// Rate limiter test
+const limiter = new InMemoryRateLimiter(3, 1000);
+assert(limiter.check('ip-1').isAllowed === true, 'Rate limiter permits request 1');
+assert(limiter.check('ip-1').isAllowed === true, 'Rate limiter permits request 2');
+assert(limiter.check('ip-1').isAllowed === true, 'Rate limiter permits request 3');
+assert(limiter.check('ip-1').isAllowed === false, 'Rate limiter blocks request 4 (exceeded 3)');
+assert(limiter.check('ip-2').isAllowed === true, 'Rate limiter allows request from different key');
+
+// Server requireUser test: unauthenticated returns 401
+const mockUnauthRequest = new Request('http://localhost/api/test');
+const unauthResult = await requireUser(mockUnauthRequest);
+assert(unauthResult.user === null, 'Unauthenticated request has user = null');
+assert(unauthResult.errorResponse !== null, 'Unauthenticated request produces error response');
+assert(unauthResult.errorResponse?.status === 401, 'Unauthenticated request returns 401 status code');
+
+  // ── Test Summary ──────────────────────────────────────────────
+  console.log(`\n========================================`);
+  console.log(`Tests Finished: ${passed} passed, ${failed} failed`);
+  console.log(`========================================\n`);
+
+  if (failed > 0) {
+    process.exit(1);
+  } else {
+    process.exit(0);
+  }
 }
+
+main().catch((err) => {
+  console.error('Test runner failed:', err);
+  process.exit(1);
+});

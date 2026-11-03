@@ -1,0 +1,62 @@
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.flat {
+  box-shadow: none;
+  background-color: var(--color-bg-secondary);
+}
+
+.bordered {
+  border-width: 2px;
+  border-color: var(--color-border-strong);
+}
+
+/* Q2: 16px on mobile, at most 24px on desktop */
+.pad-normal .body {
+  padding: var(--space-4); /* 16px */
+}
+
+@media (min-width: 768px) {
+  .pad-normal .body {
+    padding: var(--space-6); /* 24px */
+  }
+}
+
+.pad-tight .body {
+  padding: var(--space-3); /* 12px */
+}
+
+.pad-none .body {
+  padding: 0;
+}
+
+.header {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+}
+
+@media (min-width: 768px) {
+  .header {
+    padding: var(--space-4) var(--space-6);
+  }
+}
+
+.footer {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding: var(--space-3) var(--space-6);
+  }
+}
