@@ -1,0 +1,68 @@
+import type { Metadata } from 'next';
+import { ExternalLink } from 'lucide-react';
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import styles from './page.module.css';
+
+export const metadata: Metadata = {
+  title: 'About and data sources | ChunavSaathi',
+  description: 'Learn about ChunavSaathi, its reference data, privacy, and limitations.',
+};
+
+const sources = [
+  { title: 'States and union territories', detail: 'Compiled from publicly available state assembly, capital, and Chief Minister references. These bundled records are not a live feed.', href: 'https://www.eci.gov.in/' },
+  { title: 'Political parties', detail: 'Bundled reference list of parties and alliance tags for map visualization only; tags are not an endorsement or ranking.', href: 'https://www.eci.gov.in/' },
+  { title: 'Election windows', detail: 'Historical and expected windows from bundled reference records. Unannounced dates are labelled as expected and must not be treated as an ECI schedule.', href: 'https://www.eci.gov.in/' },
+  { title: 'State boundary GeoJSON', detail: 'India state and UT boundary file attributed in the project notes to adarshbiradar/maps-geojson. See the repository data-source notes for processing and the recorded licence description.', href: 'https://github.com/adarshbiradar/maps-geojson' },
+  { title: 'News', detail: 'No third-party news provider is currently configured. This app does not publish or fabricate headlines.', href: 'https://www.eci.gov.in/' },
+];
+
+export default function AboutPage() {
+  return (
+    <main className={styles.page}>
+      <Breadcrumbs items={[{ label: 'About' }]} />
+      <header className={styles.header}>
+        <p className={styles.eyebrow}>Independent student project</p>
+        <h1>About ChunavSaathi</h1>
+        <p>ChunavSaathi is an independent civic-information project. It is not affiliated with the Election Commission of India or any government authority.</p>
+      </header>
+
+      <section className={styles.panel}>
+        <h2>Data sources and limitations</h2>
+        <div className={styles.sourceList}>
+          {sources.map((source) => (
+            <article key={source.title}>
+              <h3>{source.title}</h3><p>{source.detail}</p>
+              <a href={source.href} target="_blank" rel="noreferrer">Check official or source information <ExternalLink size={14} /></a>
+            </article>
+          ))}
+        </div>
+        <p className={styles.note}>Reference data is bundled with the app and has no automated freshness guarantee. Check official ECI or state CEO sources before acting on election information.</p>
+      </section>
+
+      <section className={styles.panel}>
+        <h2>How election status is computed</h2>
+        <p>Status is derived from each record&apos;s start and end dates: before the window is upcoming, within the inclusive window is ongoing, and after it is completed. This date calculation does not confirm that ECI has announced a schedule.</p>
+      </section>
+
+      <section className={styles.panel}>
+        <h2>Privacy and stored information</h2>
+        <p>If you create a verified account, the app may store your profile name, state, constituency, language preference, and EPIC number if you choose to provide it. EPIC values are masked in app responses and are not displayed in full after saving.</p>
+        <p>Complaint records include your chosen category, state, district, description, status, and timestamps. They are accessible to you and authorized administrators. Avoid putting unnecessary personal or sensitive details in a complaint.</p>
+        <p>The profile page can delete your saved profile and associated complaints. This does not delete your Firebase sign-in account; signing in again may create a new blank profile.</p>
+        <p>No news-provider account or live voter-segment dataset is connected. Sample booth and complaint records, when present, are marked as sample data.</p>
+      </section>
+
+      <section className={styles.panel}>
+        <h2>Credits and official sources</h2>
+        <p>Project implementation and reference data are maintained as an independent educational effort. Official voter services remain the authoritative source:</p>
+        <ul>
+          <li><a href="https://voters.eci.gov.in/" target="_blank" rel="noreferrer">ECI Voters&apos; Service Portal</a></li>
+          <li><a href="https://electoralsearch.eci.gov.in/" target="_blank" rel="noreferrer">Electoral roll search</a></li>
+          <li><a href="https://affidavit.eci.gov.in/" target="_blank" rel="noreferrer">Candidate affidavits</a></li>
+          <li><a href="https://www.eci.gov.in/" target="_blank" rel="noreferrer">Election Commission of India</a></li>
+          <li><a href="tel:1950">Voter helpline: 1950</a></li>
+        </ul>
+      </section>
+    </main>
+  );
+}
