@@ -163,5 +163,16 @@
     "alliance": "NDA",
     "founded": 2011,
     "symbol": "Jug"
+  },
+  {
+    "id": "TVK",
+    "name": "Tamilaga Vettri Kazhagam",
+    "nameHi": "तमिलगा वेत्री कड़गम",
+    "nameKn": "ತಮಿಳಗ ವೆಟ್ರಿ ಕಳಗಂ",
+    "abbreviation": "TVK",
+    "color": "#9B1C31",
+    "alliance": "INDIA",
+    "founded": 2024,
+    "symbol": "Whistle"
   }
 ]

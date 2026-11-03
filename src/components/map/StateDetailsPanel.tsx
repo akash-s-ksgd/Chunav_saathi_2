@@ -15,7 +15,8 @@ import {
   daysUntil,
 } from '@/lib/data';
 import {
-  DISPLAY_PARTY_COLORS,
+  getPartyColor,
+  DEFAULT_PARTY_COLOR,
   ELECTION_STATUS_COLORS,
 } from './map-utils';
 import { BottomSheet } from '@/components/ui/BottomSheet';
@@ -68,9 +69,8 @@ export default function StateDetailsPanel({
   }, [elections]);
 
   const partyDisplayColor = useMemo(() => {
-    if (!state?.rulingParty) return DISPLAY_PARTY_COLORS.DEFAULT;
-    return DISPLAY_PARTY_COLORS[state.rulingParty] || party?.color || DISPLAY_PARTY_COLORS.DEFAULT;
-  }, [state, party]);
+    return state?.rulingParty ? getPartyColor(state.rulingParty) : DEFAULT_PARTY_COLOR;
+  }, [state]);
 
   if (!state) return null;
 

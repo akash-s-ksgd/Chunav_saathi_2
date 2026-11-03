@@ -112,6 +112,15 @@ export function daysUntil(dateStr: string, now: Date = new Date()): number {
   return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }
 
+function hasValidElectionWindow(election: Election): boolean {
+  const start = new Date(`${election.windowStart}T00:00:00`);
+  const end = new Date(`${election.windowEnd}T00:00:00`);
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end < start) return false;
+  const latestEnd = new Date(start);
+  latestEnd.setFullYear(latestEnd.getFullYear() + 1);
+  return end <= latestEnd;
+}
+
 /* ── Data integrity check (used at build time) ──────────────── */
 
 /**
@@ -167,6 +176,9 @@ export function validateDataIntegrity(): void {
       errors.push(
         `Election "${election.id}" references unknown stateId "${election.stateId}"`
       );
+    }
+    if (!hasValidElectionWindow(election)) {
+      errors.push(`Election "${election.id}" has an invalid or longer-than-one-year date window`);
     }
   }
 

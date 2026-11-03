@@ -415,6 +415,19 @@
   padding-top: 0.5rem;
 }
 
+.mapAttribution {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.mapAttribution a {
+  color: var(--color-primary);
+  text-underline-offset: 0.15em;
+}
+
 .segmentNotice {
   display: flex;
   flex-wrap: wrap;

@@ -78,7 +78,7 @@ export default async function HomePage({
         <div><strong>{states.length}</strong><span>States &amp; UTs</span></div>
         <div><strong>{elections.length}</strong><span>Election records</span></div>
         <div><strong>{parties.length}</strong><span>Political parties</span></div>
-        <p>Reference data; not a live ECI feed.</p>
+        <p>Bundled reference data; includes {elections.filter((election) => election.isDemo).length} Demo election. Not a live ECI feed.</p>
       </section>
 
       <section className={styles.mapSection} aria-labelledby="map-heading">

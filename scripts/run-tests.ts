@@ -53,6 +53,7 @@ try {
 
 assert(states.length === 36, `All 36 states and UTs are loaded (got ${states.length})`);
 assert(parties.length >= 10, `Loaded ${parties.length} political parties`);
+assert(parties.some((party) => party.id === 'TVK'), 'TVK is present in the bundled party data');
 assert(elections.length >= 20, `Loaded ${elections.length} elections`);
 assert(getElectionsWithStatus().length === elections.length, 'getElectionsWithStatus() computes status for all elections');
 
@@ -60,9 +61,28 @@ const demoOngoing = elections.find((e) => e.id === 'DEMO-ONGOING');
 assert(Boolean(demoOngoing), 'DEMO-ONGOING election entry exists');
 assert(demoOngoing?.isDemo === true, 'DEMO-ONGOING has isDemo: true');
 assert(typeof demoOngoing?.verifyNote === 'string', 'DEMO-ONGOING has a verifyNote');
+assert(
+  demoOngoing !== undefined
+    && new Date(demoOngoing.windowEnd) <= new Date(new Date(demoOngoing.windowStart).setFullYear(
+      new Date(demoOngoing.windowStart).getFullYear() + 1
+    )),
+  'DEMO-ONGOING has a window no longer than one calendar year'
+);
+assert(validateDataIntegrity() === undefined, 'All bundled election windows are valid and no longer than one year');
 
 // ── Test 2: Election Status Logic with Fixed Dates ────────────
 console.log('\n[Test Group 2: Election Status Logic with Fixed Dates]');
+const fixedDate = new Date('2026-11-03T12:00:00');
+const fixedDateElections = getElectionsWithStatus(fixedDate);
+const expectedCompletedStates = ['WB', 'TN', 'KL', 'AS', 'PY'];
+assert(expectedCompletedStates.every((stateId) => (
+  fixedDateElections.some((election) => election.stateId === stateId && election.status === 'completed')
+)), 'WB, TN, KL, AS, and PY elections are completed on 2026-11-03');
+const upcoming2027Elections = fixedDateElections.filter((election) => election.year === 2027 && election.status === 'upcoming');
+assert(upcoming2027Elections.length === 7, `All seven 2027 elections are upcoming (got ${upcoming2027Elections.length})`);
+const ongoingOnFixedDate = fixedDateElections.filter((election) => election.status === 'ongoing');
+assert(ongoingOnFixedDate.length === 1 && ongoingOnFixedDate[0].id === 'DEMO-ONGOING', 'Only DEMO-ONGOING is ongoing on 2026-11-03');
+
 const mockElection: Election = {
   id: 'test-election-2026',
   stateId: 'KA',

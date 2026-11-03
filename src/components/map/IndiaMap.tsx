@@ -4,7 +4,7 @@
  * IndiaMap.tsx — Interactive SVG India Map rendered with d3-geo.
  * Features:
  * - 3 view modes: "Ruling Party", "Alliance", "Elections"
- * - Official Survey of India boundary depiction (J&K, Ladakh, AP)
+ * - Reference state boundaries, attributed to the bundled GeoJSON source
  * - Clickable circle markers for tiny UTs with >= 44x44 touch targets
  * - State code labels (colour is never the only signal)
  * - Desktop hover tooltips + Keyboard accessible (Enter/Space/Esc)
@@ -20,7 +20,7 @@ import {
   MapViewMode,
   getStateFill,
   getElectionStrokeProps,
-  DISPLAY_PARTY_COLORS,
+  DEFAULT_PARTY_COLOR,
   ALLIANCE_COLORS,
   ELECTION_STATUS_COLORS,
   TINY_UT_IDS,
@@ -458,7 +458,7 @@ export default function IndiaMap({
         {viewMode === 'ruling-party' && (
           <div className={styles.legendGrid}>
             {parties.map((p) => {
-              const displayColor = DISPLAY_PARTY_COLORS[p.id] || p.color;
+              const displayColor = p.color;
               return (
                 <div key={p.id} className={styles.legendItem}>
                   <span className={styles.legendColorBox} style={{ backgroundColor: displayColor }} />
@@ -471,7 +471,7 @@ export default function IndiaMap({
             <div className={styles.legendItem}>
               <span
                 className={styles.legendColorBox}
-                style={{ backgroundColor: DISPLAY_PARTY_COLORS.DEFAULT }}
+                style={{ backgroundColor: DEFAULT_PARTY_COLOR }}
               />
               <span>Other / President&apos;s Rule</span>
             </div>
@@ -569,6 +569,13 @@ export default function IndiaMap({
           coalition, or candidate.
         </div>
       </div>
+      <p className={styles.mapAttribution}>
+        Boundary source:{' '}
+        <a href="https://github.com/adarshbiradar/maps-geojson" target="_blank" rel="noopener noreferrer">
+          adarshbiradar/maps-geojson
+        </a>
+        . The project attribution notes describe its licence as open-source / public-domain educational use (MIT-compatible); verify the upstream licence before reuse.
+      </p>
     </div>
   );
 }

@@ -125,9 +125,9 @@
     "type": "assembly",
     "year": 2026,
     "windowStart": "2026-01-01",
-    "windowEnd": "2030-12-31",
+    "windowEnd": "2026-12-31",
     "officialScheduleAnnounced": false,
-    "verifyNote": "This is a synthetic demo election for testing. It is always in the ongoing state.",
+    "verifyNote": "Synthetic demo election for interface testing; status is computed from its date window.",
     "isDemo": true
   },
   {

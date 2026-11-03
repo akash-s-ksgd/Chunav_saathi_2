@@ -10,26 +10,11 @@ import { getParty } from '@/lib/data';
 
 export type MapViewMode = 'ruling-party' | 'alliance' | 'elections' | 'voter-segments';
 
-/* ── Adjusted display colors for visual distinction (Item 3.8) ─ */
-/* Checked for near-duplicates (e.g. DMK vs CPIM vs JKNC reds, JDU vs JMM greens) */
-export const DISPLAY_PARTY_COLORS: Record<string, string> = {
-  BJP: '#FF6B00', // Saffron
-  INC: '#0284C7', // Sky blue (accessible contrast)
-  AAP: '#0369A1', // Deep blue
-  AITC: '#16A34A', // Vibrant green
-  DMK: '#DC2626', // Bright red
-  TDP: '#EAB308', // Amber yellow
-  JDU: '#047857', // Forest green
-  CPIM: '#991B1B', // Dark crimson / maroon (distinct from DMK red)
-  JMM: '#0D9488', // Teal-emerald (distinct from JDU/AITC)
-  JKNC: '#C2410C', // Rust / terracotta (distinct from DMK/CPIM)
-  NPP: '#854D0E', // Bronze / dark golden
-  NDPP: '#475569', // Slate steel blue
-  ZPM: '#65A30D', // Lime / olive green
-  SKM: '#D97706', // Warm amber / ochre
-  AINRC: '#7C3AED', // Purple / violet
-  DEFAULT: '#9CA3AF', // Neutral gray (President's rule / vacant)
-};
+export const DEFAULT_PARTY_COLOR = '#9CA3AF';
+
+export function getPartyColor(partyId: string | null | undefined): string {
+  return partyId ? getParty(partyId)?.color ?? DEFAULT_PARTY_COLOR : DEFAULT_PARTY_COLOR;
+}
 
 export const ALLIANCE_COLORS: Record<string, string> = {
   NDA: '#FF6B00',
@@ -76,11 +61,9 @@ export function getStateFill(
   }
 
   if (view === 'ruling-party') {
-    if (!state.rulingParty) {
-      return isDark ? '#334155' : '#D1D5DB';
-    }
-    const party = getParty(state.rulingParty);
-    return DISPLAY_PARTY_COLORS[state.rulingParty] || party?.color || DISPLAY_PARTY_COLORS.DEFAULT;
+    return state.rulingParty
+      ? getPartyColor(state.rulingParty)
+      : isDark ? '#334155' : '#D1D5DB';
   }
 
   if (view === 'alliance') {

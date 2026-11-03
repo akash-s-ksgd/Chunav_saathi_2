@@ -33,7 +33,11 @@ export default function MapSection({
 }) {
   const [viewMode, setViewMode] = useState<MapViewMode>(initialViewMode);
   const [selectedStateId, setSelectedStateId] = useState<string | null>(initialStateId);
-  const [currentDate, setCurrentDate] = useState<Date>(() => initialDate);
+  const [currentDate, setCurrentDate] = useState<Date>(() => (
+    process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
+      ? new Date('2026-11-03T12:00:00')
+      : initialDate
+  ));
   const [sideTab, setSideTab] = useState<'details' | 'timeline'>(initialStateId ? 'details' : 'timeline');
   const [isMobile, setIsMobile] = useState<boolean>(false);
 

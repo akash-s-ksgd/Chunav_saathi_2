@@ -14,7 +14,7 @@ import {
   daysUntil,
 } from '@/lib/data';
 import type { ElectionWithStatus } from '@/types';
-import { ELECTION_STATUS_COLORS, DISPLAY_PARTY_COLORS } from './map-utils';
+import { DEFAULT_PARTY_COLOR, ELECTION_STATUS_COLORS, getPartyColor } from './map-utils';
 import { Badge } from '@/components/ui/Badge';
 import { Search, Calendar, Clock, Vote, CheckCircle2 } from 'lucide-react';
 import styles from './SynchronizedElectionsList.module.css';
@@ -154,8 +154,8 @@ export default function SynchronizedElectionsList({
             const party = state?.rulingParty ? getParty(state.rulingParty) : null;
             const isSelected = selectedStateId === election.stateId;
             const partyColor = state?.rulingParty
-              ? DISPLAY_PARTY_COLORS[state.rulingParty] || party?.color || DISPLAY_PARTY_COLORS.DEFAULT
-              : DISPLAY_PARTY_COLORS.DEFAULT;
+              ? getPartyColor(state.rulingParty)
+              : DEFAULT_PARTY_COLOR;
             const statusConfig = ELECTION_STATUS_COLORS[election.status];
             const countdown = election.status === 'upcoming'
               ? daysUntil(election.windowStart, currentDate)
