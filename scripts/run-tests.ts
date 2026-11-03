@@ -23,6 +23,7 @@ import type { Election } from '../src/types';
 import { validateEmail, validatePassword } from '../src/lib/auth-context';
 import { InMemoryRateLimiter } from '../src/lib/rate-limiter';
 import { requireUser } from '../src/lib/auth-server';
+import { parseComplaintInput } from '../src/lib/complaint-validation';
 
 let passed = 0;
 let failed = 0;
@@ -185,6 +186,21 @@ const unauthResult = await requireUser(mockUnauthRequest);
 assert(unauthResult.user === null, 'Unauthenticated request has user = null');
 assert(unauthResult.errorResponse !== null, 'Unauthenticated request produces error response');
 assert(unauthResult.errorResponse?.status === 401, 'Unauthenticated request returns 401 status code');
+
+// ── Test 6: Complaint Input Validation ───────────────────────
+console.log('\n[Test Group 6: Complaint Input Validation]');
+const validComplaint = parseComplaintInput({
+  category: 'booth-issue',
+  stateId: 'KA',
+  district: 'Bengaluru Urban',
+  description: 'The polling location was not accessible.',
+});
+assert(validComplaint.error === null, 'Valid complaint input is accepted');
+assert(parseComplaintInput({ category: 'unknown', stateId: 'KA', district: 'Town', description: 'A sufficiently long issue description.' }).error !== null, 'Unknown complaint category is rejected');
+assert(parseComplaintInput({ category: 'other', stateId: 'XX', district: 'Town', description: 'A sufficiently long issue description.' }).error !== null, 'Unknown state is rejected');
+assert(parseComplaintInput({ category: 'other', stateId: 'KA', district: '', description: 'A sufficiently long issue description.' }).error !== null, 'Empty district is rejected');
+assert(parseComplaintInput({ category: 'other', stateId: 'KA', district: 'Town', description: 'short' }).error !== null, 'Short description is rejected');
+assert(parseComplaintInput({ category: 'other', stateId: 'KA', district: 'Town', description: 'A sufficiently long issue description.', userId: 'attacker' }).error !== null, 'Client-supplied ownership fields are rejected');
 
   // ── Test Summary ──────────────────────────────────────────────
   console.log(`\n========================================`);

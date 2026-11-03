@@ -1,0 +1,13 @@
+.list { display: grid; gap: .8rem; }
+.count { color: var(--color-text-secondary, #4b5563); margin: 0 0 .2rem; font-size: .9rem; }
+.card { padding: 1rem 1.1rem; border: 1px solid var(--color-border, #d8dce2); border-radius: .85rem; background: var(--color-surface, #fff); }
+.cardHeading { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.category { margin: 0 0 .25rem; text-transform: capitalize; color: #934000; font-size: .78rem; font-weight: 700; }
+.card h2 { font-size: 1.15rem; margin: 0; }
+.card h2 a { color: inherit; text-decoration-color: #b7bbc1; }
+.description { margin: .8rem 0; color: var(--color-text-secondary, #4b5563); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.card time { color: var(--color-text-secondary, #4b5563); font-size: .8rem; }
+.action { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .85rem; border-radius: .55rem; background: #a84700; color: #fff; font-weight: 700; text-decoration: none; }
+.skeleton { min-height: 8rem; display: grid; place-items: center; background: #f0f2f4; border-radius: .85rem; color: #4b5563; }
+.error { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border: 1px solid #b42318; color: #8e1c14; border-radius: .7rem; }
+@media (max-width: 600px) { .cardHeading { align-items: flex-start; } .error { align-items: flex-start; flex-direction: column; } }
