@@ -2,13 +2,19 @@
 
 import { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { ChatExperience } from '@/components/chat/ChatExperience';
+import { states } from '@/lib/data';
 import styles from './ChatWidget.module.css';
 
 export function ChatWidget({ initialStateId }: { initialStateId: string }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
+  const routeSegments = pathname.split('/').filter(Boolean);
+  const routeStateId = pathname.startsWith('/states/') ? routeSegments[routeSegments.length - 1] : null;
+  const mapStateId = pathname === '/map' ? searchParams.get('state') : null;
+  const selectedStateId = routeStateId || mapStateId || initialStateId;
 
   if (pathname === '/chat') return null;
 
@@ -20,7 +26,7 @@ export function ChatWidget({ initialStateId }: { initialStateId: string }) {
             <strong>Ask AI</strong>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant"><X size={19} /></button>
           </header>
-          <ChatExperience states={[]} initialStateId={initialStateId} compact />
+          <ChatExperience key={selectedStateId} states={states} initialStateId={selectedStateId} compact />
         </section>
       )}
       <button

@@ -7,6 +7,21 @@ import { initializeApp, getApps, getApp, cert, type App } from 'firebase-admin/a
 import { getAuth, type Auth } from 'firebase-admin/auth';
 import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 
+export function isAdminFirebaseConfigured(): boolean {
+  const projectId = process.env.FIREBASE_ADMIN_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+  const hasServiceAccount = Boolean(
+    projectId && process.env.FIREBASE_ADMIN_CLIENT_EMAIL && process.env.FIREBASE_ADMIN_PRIVATE_KEY
+  );
+  const hasApplicationCredentials = Boolean(
+    process.env.GOOGLE_APPLICATION_CREDENTIALS
+    || process.env.K_SERVICE
+    || process.env.GOOGLE_CLOUD_PROJECT
+    || process.env.GCP_PROJECT
+    || process.env.FIRESTORE_EMULATOR_HOST
+  );
+  return hasServiceAccount || hasApplicationCredentials;
+}
+
 function getAdminApp(): App {
   const existingApps = getApps();
   if (existingApps.length > 0) {

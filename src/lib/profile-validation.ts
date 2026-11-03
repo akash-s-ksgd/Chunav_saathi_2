@@ -9,9 +9,11 @@ export interface ProfileUpdateInput {
   constituency?: string | null;
   language?: ProfileLanguage;
   epicNumber?: string | null;
+  mapExplored?: boolean;
+  assistantUsed?: boolean;
 }
 
-const allowedFields = ['displayName', 'stateId', 'constituency', 'language', 'epicNumber'];
+const allowedFields = ['displayName', 'stateId', 'constituency', 'language', 'epicNumber', 'mapExplored', 'assistantUsed'];
 
 export function parseProfileUpdate(value: unknown): { data: ProfileUpdateInput; error: null } | { data: null; error: string } {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
@@ -53,6 +55,14 @@ export function parseProfileUpdate(value: unknown): { data: ProfileUpdateInput; 
       return { data: null, error: 'EPIC must use the 3-letter and 7-digit format.' };
     }
     data.epicNumber = typeof body.epicNumber === 'string' ? body.epicNumber : null;
+  }
+  if ('mapExplored' in body) {
+    if (typeof body.mapExplored !== 'boolean') return { data: null, error: 'Map checklist value must be boolean.' };
+    data.mapExplored = body.mapExplored;
+  }
+  if ('assistantUsed' in body) {
+    if (typeof body.assistantUsed !== 'boolean') return { data: null, error: 'Assistant checklist value must be boolean.' };
+    data.assistantUsed = body.assistantUsed;
   }
   return { data, error: null };
 }

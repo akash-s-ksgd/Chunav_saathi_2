@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getAdminFirestore } from '@/lib/firebase-admin';
+import { getAdminFirestore, isAdminFirebaseConfigured } from '@/lib/firebase-admin';
 import { states } from '@/lib/data';
 
 export async function GET(request: Request) {
@@ -18,6 +18,13 @@ export async function GET(request: Request) {
     || limit < 1
     || limit > 100) {
     return NextResponse.json({ error: 'One or more booth search filters are invalid.' }, { status: 400 });
+  }
+
+  if (!isAdminFirebaseConfigured()) {
+    return NextResponse.json(
+      { error: 'Booth records are unavailable because Firebase Admin is not configured.' },
+      { status: 503, headers: { 'Cache-Control': 'no-store' } }
+    );
   }
 
   try {

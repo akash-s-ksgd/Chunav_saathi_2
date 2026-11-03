@@ -138,6 +138,8 @@ export async function PUT(request: Request) {
           ...priorProfile.onboardingChecklist,
           emailVerified: auth.user.emailVerified || auth.user.phoneVerified,
           stateSet: Boolean(stateId),
+          mapExplored: priorProfile.onboardingChecklist.mapExplored || parsed.data.mapExplored === true,
+          assistantUsed: priorProfile.onboardingChecklist.assistantUsed || parsed.data.assistantUsed === true,
         },
       };
       transaction.set(documentRef, updated);

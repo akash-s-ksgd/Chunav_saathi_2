@@ -20,7 +20,7 @@ interface ChatExperienceProps {
 }
 
 export function ChatExperience({ states, initialStateId, compact = false }: ChatExperienceProps) {
-  const { user, loading: authLoading } = useAuth();
+  const { user, profile, updateProfile, loading: authLoading } = useAuth();
   const [selectedState, setSelectedState] = useState(initialStateId);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -101,6 +101,11 @@ export function ChatExperience({ states, initialStateId, compact = false }: Chat
         }
       }
       if (!responseText) throw new Error('The assistant returned an empty answer. Please try again.');
+      if (!profile?.onboardingChecklist.assistantUsed) {
+        updateProfile({ assistantUsed: true }).catch((error: unknown) => {
+          console.error('Could not update assistant onboarding progress:', error);
+        });
+      }
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : 'The assistant could not answer right now.';
       setMessages((current) => current.filter((entry) => entry.id !== assistantMessage.id));

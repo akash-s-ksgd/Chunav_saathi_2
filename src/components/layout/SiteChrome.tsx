@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
@@ -41,6 +41,22 @@ function SignInLink() {
       Sign in
     </Link>
   );
+}
+
+function OnboardingTracker() {
+  const pathname = usePathname();
+  const { user, profile, updateProfile } = useAuth();
+  const attempted = useRef(false);
+
+  useEffect(() => {
+    if (pathname !== '/map' || !user || !profile || profile.onboardingChecklist.mapExplored || attempted.current) return;
+    attempted.current = true;
+    updateProfile({ mapExplored: true }).catch((error: unknown) => {
+      console.error('Could not update map onboarding progress:', error);
+    });
+  }, [pathname, profile, updateProfile, user]);
+
+  return null;
 }
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
@@ -104,6 +120,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
       <Suspense fallback={null}>
         <ChatWidget initialStateId={profile?.stateId ?? ''} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <OnboardingTracker />
       </Suspense>
 
       <footer className={styles.footer}>

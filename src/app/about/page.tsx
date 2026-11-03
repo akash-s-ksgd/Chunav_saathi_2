@@ -12,7 +12,7 @@ const sources = [
   { title: 'States and union territories', detail: 'Compiled from publicly available state assembly, capital, and Chief Minister references. These bundled records are not a live feed.', href: 'https://www.eci.gov.in/' },
   { title: 'Political parties', detail: 'Bundled reference list of parties and alliance tags for map visualization only; tags are not an endorsement or ranking.', href: 'https://www.eci.gov.in/' },
   { title: 'Election windows', detail: 'Historical and expected windows from bundled reference records. Unannounced dates are labelled as expected and must not be treated as an ECI schedule.', href: 'https://www.eci.gov.in/' },
-  { title: 'State boundary GeoJSON', detail: 'India state and UT boundary file attributed in the project notes to adarshbiradar/maps-geojson. See the repository data-source notes for processing and the recorded licence description.', href: 'https://github.com/adarshbiradar/maps-geojson' },
+  { title: 'State boundary GeoJSON', detail: 'Attributed in the project notes to adarshbiradar/maps-geojson. Those notes describe the licence as open source / public domain educational use (MIT-compatible); verify the current upstream licence before reuse.', href: 'https://github.com/adarshbiradar/maps-geojson' },
   { title: 'News', detail: 'No third-party news provider is currently configured. This app does not publish or fabricate headlines.', href: 'https://www.eci.gov.in/' },
 ];
 

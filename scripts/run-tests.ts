@@ -210,6 +210,8 @@ assert(parseProfileUpdate({ stateId: 'XX' }).error !== null, 'Unknown profile st
 assert(parseProfileUpdate({ language: 'xx' }).error !== null, 'Unsupported profile language is rejected');
 assert(parseProfileUpdate({ epicNumber: 'abc1234567' }).error !== null, 'Malformed EPIC is rejected');
 assert(parseProfileUpdate({ role: 'admin' }).error !== null, 'Client cannot change profile role');
+assert(parseProfileUpdate({ mapExplored: true }).error === null, 'Map onboarding event is accepted');
+assert(parseProfileUpdate({ assistantUsed: 'yes' }).error !== null, 'Invalid assistant onboarding event is rejected');
 
   // ── Test Summary ──────────────────────────────────────────────
   console.log(`\n========================================`);
