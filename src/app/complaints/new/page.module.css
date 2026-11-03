@@ -1,0 +1,9 @@
+.page { width: min(100% - 2rem, 860px); margin: 2rem auto 4rem; display: grid; gap: 1.25rem; }
+.header h1 { margin: .25rem 0 .4rem; font-size: clamp(2rem, 4vw, 2.8rem); }
+.header p:last-child { color: var(--color-text-secondary, #4b5563); line-height: 1.55; margin: 0; }
+.eyebrow { color: #934000; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+.skeleton { height: 28rem; background: #e8ebef; border-radius: .9rem; animation: pulse 1.2s ease-in-out infinite alternate; }
+.errorPage { max-width: 40rem; margin: 4rem auto; padding: 2rem; text-align: center; border: 1px solid #d8dce2; border-radius: 1rem; }
+.errorPage button { min-height: 44px; padding: .5rem 1rem; border: 0; border-radius: .5rem; background: #a84700; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes pulse { to { opacity: .55; } }
+@media (max-width: 600px) { .page { width: min(100% - 1rem, 860px); margin-top: 1rem; } }
