@@ -1,0 +1,38 @@
+.page {
+  width: min(100% - 2rem, 48rem);
+  margin: 4rem auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.code {
+  color: #7c2d12;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.page h1 {
+  margin: 0.5rem 0;
+}
+
+.page > p:not(.code) {
+  color: var(--color-text-secondary);
+}
+
+.page nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.page nav a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
