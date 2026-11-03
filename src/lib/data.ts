@@ -8,12 +8,14 @@ import type { State, Party, Election, ElectionStatus, ElectionWithStatus } from 
 import statesData from '../../demo-data/states.json';
 import partiesData from '../../demo-data/parties.json';
 import electionsData from '../../demo-data/elections.json';
+import geoJsonData from '../../demo-data/india-states.json';
 
 /* ── Typed exports ──────────────────────────────────────────── */
 
 export const states: State[] = statesData as State[];
 export const parties: Party[] = partiesData as Party[];
 export const elections: Election[] = electionsData as Election[];
+export const indiaGeoJson = geoJsonData;
 
 /* ── Lookup maps ────────────────────────────────────────────── */
 
@@ -113,6 +115,47 @@ export function daysUntil(dateStr: string, now: Date = new Date()): number {
 /* ── Data integrity check (used at build time) ──────────────── */
 
 /**
+ * Validates GeoJSON features match reference state IDs 1:1.
+ * Fails if any feature is unmatched or missing.
+ */
+export function validateGeoJsonIntegrity(): void {
+  interface GeoFeature {
+    id?: string;
+    properties?: { id?: string; name?: string; st_nm?: string };
+  }
+  const features: GeoFeature[] = (geoJsonData as { features?: GeoFeature[] }).features || [];
+  const featureIds = new Set<string>();
+  const errors: string[] = [];
+
+  for (const f of features) {
+    const id = f.id || f.properties?.id;
+    if (!id) {
+      errors.push(`Feature missing ID: ${JSON.stringify(f.properties)}`);
+      continue;
+    }
+    if (!stateMap.has(id)) {
+      errors.push(`GeoJSON feature "${id}" (${f.properties?.name || f.properties?.st_nm}) is not in states reference data`);
+    }
+    if (featureIds.has(id)) {
+      errors.push(`Duplicate GeoJSON feature ID: "${id}"`);
+    }
+    featureIds.add(id);
+  }
+
+  for (const s of states) {
+    if (!featureIds.has(s.id)) {
+      errors.push(`State "${s.id}" (${s.name}) is missing from GeoJSON`);
+    }
+  }
+
+  if (errors.length > 0) {
+    throw new Error(
+      `GeoJSON integrity check failed:\n${errors.map((e) => `  - ${e}`).join('\n')}`
+    );
+  }
+}
+
+/**
  * Validates all election stateIds reference valid states.
  * Throws if any are unmatched.
  */
@@ -140,4 +183,6 @@ export function validateDataIntegrity(): void {
       `Data integrity check failed:\n${errors.map((e) => `  - ${e}`).join('\n')}`
     );
   }
+
+  validateGeoJsonIntegrity();
 }

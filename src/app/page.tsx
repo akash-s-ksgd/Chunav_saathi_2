@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import Link from 'next/link';
 import { ArrowRight, BookOpenCheck, MessageCircle, Newspaper, Search, ShieldCheck } from 'lucide-react';
 import MapSection from '@/components/map/MapSection';
@@ -44,7 +45,20 @@ const featureLinks = [
   { title: 'Voter guide', description: 'Find practical steps and official links for voter services.', href: '/guide', icon: ShieldCheck },
 ];
 
-export default function HomePage() {
+const mapViews = ['ruling-party', 'alliance', 'elections', 'voter-segments'] as const;
+
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string | string[]; state?: string | string[] }>;
+}) {
+  await connection();
+  const params = await searchParams;
+  const viewParam = Array.isArray(params.view) ? params.view[0] : params.view;
+  const stateParam = Array.isArray(params.state) ? params.state[0] : params.state;
+  const initialViewMode = mapViews.find((view) => view === viewParam) ?? 'ruling-party';
+  const initialStateId = stateParam && states.some((state) => state.id === stateParam) ? stateParam : null;
+
   return (
     <main className={styles.page}>
       <section className={styles.intro}>
@@ -75,7 +89,7 @@ export default function HomePage() {
           </div>
           <Link href="/map">Map details <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
-        <MapSection />
+        <MapSection initialDate={new Date()} initialViewMode={initialViewMode} initialStateId={initialStateId} />
       </section>
 
       <section className={styles.teasers}>

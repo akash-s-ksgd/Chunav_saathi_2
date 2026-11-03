@@ -1,0 +1,27 @@
+.page {
+  width: min(100% - 1rem, 96rem);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) 0 3rem;
+}
+
+.heading {
+  margin-bottom: 1rem;
+}
+
+.heading > p {
+  color: #7c2d12;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading h1 {
+  margin: 0.2rem 0;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.heading span {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
