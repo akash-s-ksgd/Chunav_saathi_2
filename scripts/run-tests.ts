@@ -20,7 +20,7 @@ import {
   validateDataIntegrity,
 } from '../src/lib/data';
 import type { Election } from '../src/types';
-import { validateEmail, validatePassword } from '../src/lib/auth-context';
+import { getGoogleSignInErrorMessage, validateEmail, validatePassword } from '../src/lib/auth-context';
 import { InMemoryRateLimiter } from '../src/lib/rate-limiter';
 import { requireUser } from '../src/lib/auth-server';
 import { parseComplaintInput } from '../src/lib/complaint-validation';
@@ -192,6 +192,12 @@ assert(validatePassword('StrongPass1') === null, 'Valid password passes');
 assert(validatePassword('short1') !== null, 'Short password fails');
 assert(validatePassword('12345678') !== null, 'Password without letters fails');
 assert(validatePassword('onlyletters') !== null, 'Password without numbers fails');
+assert(getGoogleSignInErrorMessage('auth/unauthorized-domain').includes('not authorized'), 'Google unauthorized-domain has a friendly explanation');
+assert(getGoogleSignInErrorMessage('auth/popup-blocked').includes('blocked'), 'Google popup-blocked has a friendly explanation');
+assert(getGoogleSignInErrorMessage('auth/popup-closed-by-user').includes('cancelled'), 'Google popup-closed has a friendly explanation');
+assert(getGoogleSignInErrorMessage('auth/operation-not-allowed').includes('not enabled'), 'Google operation-not-allowed has a friendly explanation');
+assert(getGoogleSignInErrorMessage('auth/network-request-failed').includes('network error'), 'Google network failure has a friendly explanation');
+assert(getGoogleSignInErrorMessage('auth/account-exists-with-different-credential').includes('another sign-in method'), 'Google account conflict has a friendly explanation');
 
 // Rate limiter test
 const limiter = new InMemoryRateLimiter(3, 1000);

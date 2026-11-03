@@ -17,6 +17,8 @@ import {
   User,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendEmailVerification,
@@ -55,6 +57,9 @@ interface AuthContextType {
   token: string | null;
   isVerified: boolean;
   isAdmin: boolean;
+  googleSignInError: string | null;
+  googleSignInRedirectCompleted: boolean;
+  clearGoogleSignInError: () => void;
 
   // Actions
   signInWithGoogle: () => Promise<void>;
@@ -70,6 +75,32 @@ interface AuthContextType {
   refreshToken: () => Promise<string | null>;
 }
 
+function getFirebaseErrorCode(error: unknown): string {
+  if (typeof error === 'object' && error !== null && 'code' in error && typeof error.code === 'string') {
+    return error.code;
+  }
+  return 'auth/unknown';
+}
+
+export function getGoogleSignInErrorMessage(code: string): string {
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return 'This site is not authorized for Google sign-in. Please contact the site administrator.';
+    case 'auth/popup-blocked':
+      return 'Your browser blocked sign-in. Allow pop-ups for this site and try again.';
+    case 'auth/popup-closed-by-user':
+      return 'Google sign-in was cancelled before it finished.';
+    case 'auth/operation-not-allowed':
+      return 'Google sign-in is not enabled for this project. Please contact the site administrator.';
+    case 'auth/network-request-failed':
+      return 'A network error interrupted Google sign-in. Check your connection and try again.';
+    case 'auth/account-exists-with-different-credential':
+      return 'This email is already linked to another sign-in method. Sign in with that method instead.';
+    default:
+      return 'Google sign-in could not be completed. Please try again or use email and password.';
+  }
+}
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -77,6 +108,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [token, setToken] = useState<string | null>(null);
+  const [googleSignInError, setGoogleSignInError] = useState<string | null>(null);
+  const [googleSignInRedirectCompleted, setGoogleSignInRedirectCompleted] = useState(false);
 
   // Sync token and profile
   const syncUserData = useCallback(async (firebaseUser: User | null) => {
@@ -98,7 +131,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       document.cookie = `cs_token=${encodeURIComponent(idToken)}; path=/; max-age=3600; SameSite=Lax`;
 
       if (firebaseUser.emailVerified || firebaseUser.phoneNumber) {
-        const response = await fetch('/api/profile', { cache: 'no-store' });
+        const response = await fetch('/api/profile', {
+          cache: 'no-store',
+          headers: { Authorization: `Bearer ${idToken}` },
+        });
         const result = await response.json() as { profile?: UserProfile; error?: string };
         if (!response.ok || !result.profile) {
           throw new Error(result.error ?? 'Could not load your profile.');
@@ -120,7 +156,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       syncUserData(firebaseUser);
     });
-    return () => unsubscribe();
+    let active = true;
+    getRedirectResult(auth).then((result) => {
+      if (active && result) setGoogleSignInRedirectCompleted(true);
+    }).catch((error: unknown) => {
+      if (!active) return;
+      const code = getFirebaseErrorCode(error);
+      if (process.env.NODE_ENV !== 'production') {
+        console.error('Google redirect sign-in failed:', code);
+      }
+      setGoogleSignInError(getGoogleSignInErrorMessage(code));
+    });
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, [syncUserData]);
 
   const refreshToken = async (): Promise<string | null> => {
@@ -132,12 +182,33 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signInWithGoogle = async () => {
+    setGoogleSignInError(null);
+    setGoogleSignInRedirectCompleted(false);
     try {
       const result = await signInWithPopup(auth, googleProvider);
       await syncUserData(result.user);
     } catch (error: unknown) {
-      console.error('Google sign-in error:', error);
-      throw error;
+      const code = getFirebaseErrorCode(error);
+      if (process.env.NODE_ENV !== 'production') {
+        console.error('Google sign-in failed:', code);
+      }
+      if (code === 'auth/popup-blocked') {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectError: unknown) {
+          const redirectCode = getFirebaseErrorCode(redirectError);
+          if (process.env.NODE_ENV !== 'production') {
+            console.error('Google redirect fallback failed:', redirectCode);
+          }
+          const message = getGoogleSignInErrorMessage(redirectCode);
+          setGoogleSignInError(message);
+          throw new Error(message);
+        }
+      }
+      const message = getGoogleSignInErrorMessage(code);
+      setGoogleSignInError(message);
+      throw new Error(message);
     }
   };
 
@@ -263,6 +334,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         token,
         isVerified,
         isAdmin,
+        googleSignInError,
+        googleSignInRedirectCompleted,
+        clearGoogleSignInError: () => setGoogleSignInError(null),
         signInWithGoogle,
         signInWithEmail,
         signUpWithEmail,

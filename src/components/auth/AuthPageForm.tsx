@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, Mail, Lock } from 'lucide-react';
@@ -18,6 +18,9 @@ export function AuthPageForm({ mode, returnTo = '/' }: { mode: AuthMode; returnT
   const { success } = useToast();
   const {
     user,
+    googleSignInError,
+    googleSignInRedirectCompleted,
+    clearGoogleSignInError,
     signInWithGoogle,
     signInWithEmail,
     signUpWithEmail,
@@ -33,11 +36,19 @@ export function AuthPageForm({ mode, returnTo = '/' }: { mode: AuthMode; returnT
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const handledRedirect = useRef(false);
 
-  function finishSignIn() {
+  const finishSignIn = useCallback(() => {
     router.replace(returnPath);
     router.refresh();
-  }
+  }, [returnPath, router]);
+
+  useEffect(() => {
+    if (!googleSignInRedirectCompleted || !user || handledRedirect.current) return;
+    handledRedirect.current = true;
+    success('You are signed in.');
+    finishSignIn();
+  }, [finishSignIn, googleSignInRedirectCompleted, success, user]);
 
   async function handleGoogleSignIn() {
     if (busy) return;
@@ -47,8 +58,10 @@ export function AuthPageForm({ mode, returnTo = '/' }: { mode: AuthMode; returnT
       await signInWithGoogle();
       success('You are signed in.');
       finishSignIn();
-    } catch {
-      setFormError('Google sign-in could not be completed. Please try again or use email and password.');
+    } catch (error: unknown) {
+      setFormError(error instanceof Error
+        ? error.message
+        : 'Google sign-in could not be completed. Please try again or use email and password.');
     } finally {
       setBusy(false);
     }
@@ -57,6 +70,7 @@ export function AuthPageForm({ mode, returnTo = '/' }: { mode: AuthMode; returnT
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
+    clearGoogleSignInError();
     const nextEmailError = validateEmail(email);
     const nextPasswordError = mode === 'register' || view === 'credentials' && mode === 'login'
       ? validatePassword(password)
@@ -165,7 +179,9 @@ export function AuthPageForm({ mode, returnTo = '/' }: { mode: AuthMode; returnT
         </p>
       </div>
 
-      {formError && <div className={styles.error} role="alert">{formError}</div>}
+      {(formError ?? googleSignInError) && (
+        <div className={styles.error} role="alert">{formError ?? googleSignInError}</div>
+      )}
 
       {view === 'verify-email' ? (
         <div className={styles.verifyActions}>
