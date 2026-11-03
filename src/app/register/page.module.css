@@ -1,0 +1,22 @@
+.loading,
+.fallback {
+  width: min(100% - 2rem, 31rem);
+  min-height: 24rem;
+  margin: 3rem auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.fallback h1 {
+  margin: 0;
+}
+
+.fallback p {
+  color: var(--color-text-secondary);
+}
