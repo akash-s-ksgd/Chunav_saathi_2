@@ -58,7 +58,7 @@ interface AuthContextType {
 
   // Actions
   signInWithGoogle: () => Promise<void>;
-  signInWithEmail: (email: string, pass: string) => Promise<{ success: boolean; error?: string }>;
+  signInWithEmail: (email: string, pass: string) => Promise<{ success: boolean; verified?: boolean; error?: string }>;
   signUpWithEmail: (email: string, pass: string) => Promise<{ success: boolean; error?: string }>;
   resendVerificationEmail: () => Promise<{ success: boolean; error?: string }>;
   sendPasswordReset: (email: string) => Promise<{ success: boolean; error?: string }>;
@@ -175,7 +175,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const result = await signInWithEmailAndPassword(auth, email.trim(), pass);
       await syncUserData(result.user);
-      return { success: true };
+      return { success: true, verified: result.user.emailVerified || Boolean(result.user.phoneNumber) };
     } catch {
       // 2.1: One generic message for a failed login
       return {
