@@ -167,6 +167,15 @@ export async function DELETE(request: Request) {
       deletedComplaints += snapshot.size;
       if (snapshot.size < 400) break;
     }
+    const auditEntries = firestore.collection('complaint_audit');
+    while (true) {
+      const snapshot = await auditEntries.where('userId', '==', auth.user.uid).limit(400).get();
+      if (snapshot.empty) break;
+      const batch = firestore.batch();
+      for (const document of snapshot.docs) batch.delete(document.ref);
+      await batch.commit();
+      if (snapshot.size < 400) break;
+    }
     await firestore.collection('users').doc(auth.user.uid).delete();
     return json({ deletedComplaints });
   } catch (error) {
