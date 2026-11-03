@@ -1,0 +1,288 @@
+.page {
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding: 0 0 4rem;
+}
+
+.stateHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 1.25rem 0;
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.kicker {
+  color: #7c2d12;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stateHeader h1 {
+  margin: 0.35rem 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.location,
+.politics,
+.partyChip,
+.allianceChip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.location {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.politics {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.partyChip,
+.allianceChip {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.facts article,
+.dataCard,
+.nextElection,
+.askCard,
+.official {
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.facts article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.facts span {
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.facts strong {
+  font-size: 1.3rem;
+}
+
+.section {
+  margin-top: 2rem;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.sectionHeading h2,
+.dataCard h2 {
+  margin-top: 0.15rem;
+  font-size: 1.25rem;
+}
+
+.sectionHeading > a,
+.inlineLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #7c2d12;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.nextElection {
+  margin-bottom: 0.75rem;
+  background: var(--color-primary-bg);
+}
+
+.nextTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.nextElection > p {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+}
+
+.notice {
+  color: #713f12;
+  font-size: 0.82rem !important;
+}
+
+.electionList {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.electionList li {
+  min-height: 3.25rem;
+  display: grid;
+  grid-template-columns: 4rem 1fr 1.3fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+}
+
+.electionYear {
+  font-weight: 800;
+}
+
+.empty {
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+}
+
+.secondaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.dataCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.inlineLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.askCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.askCard h2 {
+  margin-top: 0.2rem;
+  font-size: 1.25rem;
+}
+
+.askCard p:last-child,
+.official p {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.askLink {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.9rem;
+  color: #fff;
+  background: #9a3412;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.askLink:hover {
+  color: #fff;
+  background: #7c2d12;
+}
+
+.official {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.official p {
+  flex: 1;
+}
+
+.official a {
+  color: #7c2d12;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .stateHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .politics {
+    justify-content: flex-start;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .electionList li {
+    grid-template-columns: 3.5rem 1fr auto;
+  }
+
+  .electionList li > span:nth-child(3) {
+    grid-column: 2 / -1;
+  }
+
+  .secondaryGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .page {
+    width: min(100% - 1rem, 76rem);
+  }
+
+  .askCard {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .official p {
+    flex-basis: 100%;
+  }
+}
