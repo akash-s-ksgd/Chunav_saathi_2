@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
-import type { ComplaintCategory, State } from '@/types';
+import type { Complaint, ComplaintCategory, State } from '@/types';
 import styles from './ComplaintForm.module.css';
 
 const categories: Array<{ value: ComplaintCategory; label: string }> = [
@@ -15,13 +15,20 @@ const categories: Array<{ value: ComplaintCategory; label: string }> = [
   { value: 'other', label: 'Other' },
 ];
 
-export function ComplaintForm({ states }: { states: State[] }) {
+interface ComplaintFormProps {
+  states: State[];
+  complaintId?: string;
+  initialComplaint?: Pick<Complaint, 'category' | 'stateId' | 'district' | 'description'>;
+  onSaved?: (complaint: Complaint) => void;
+}
+
+export function ComplaintForm({ states, complaintId, initialComplaint, onSaved }: ComplaintFormProps) {
   const router = useRouter();
-  const idempotencyKey = useRef(crypto.randomUUID());
-  const [category, setCategory] = useState<ComplaintCategory>('other');
-  const [stateId, setStateId] = useState('');
-  const [district, setDistrict] = useState('');
-  const [description, setDescription] = useState('');
+  const submission = useRef<{ fingerprint: string; key: string } | null>(null);
+  const [category, setCategory] = useState<ComplaintCategory>(initialComplaint?.category ?? 'other');
+  const [stateId, setStateId] = useState(initialComplaint?.stateId ?? '');
+  const [district, setDistrict] = useState(initialComplaint?.district ?? '');
+  const [description, setDescription] = useState(initialComplaint?.description ?? '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -30,16 +37,25 @@ export function ComplaintForm({ states }: { states: State[] }) {
     setSaving(true);
     setError('');
     try {
-      const response = await fetch('/api/complaints', {
-        method: 'POST',
+      const fields = { category, stateId, district, description };
+      const fingerprint = JSON.stringify(fields);
+      if (!complaintId && submission.current?.fingerprint !== fingerprint) {
+        submission.current = { fingerprint, key: crypto.randomUUID() };
+      }
+      const response = await fetch(complaintId ? `/api/complaints/${encodeURIComponent(complaintId)}` : '/api/complaints', {
+        method: complaintId ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ category, stateId, district, description, idempotencyKey: idempotencyKey.current }),
+        body: JSON.stringify({
+          ...fields,
+          ...(!complaintId ? { idempotencyKey: submission.current?.key } : {}),
+        }),
       });
-      const body = await response.json() as { complaint?: { id: string }; error?: string };
+      const body = await response.json() as { complaint?: Complaint; error?: string };
       if (!response.ok || !body.complaint?.id) {
         throw new Error(body.error ?? 'Your complaint could not be submitted. Please try again.');
       }
-      router.push(`/complaints/${encodeURIComponent(body.complaint.id)}`);
+      if (onSaved) onSaved(body.complaint);
+      else router.push(`/complaints/${encodeURIComponent(body.complaint.id)}`);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Your complaint could not be submitted. Please try again.');
     } finally {
@@ -49,6 +65,7 @@ export function ComplaintForm({ states }: { states: State[] }) {
 
   return (
     <form className={styles.form} onSubmit={submit}>
+      {complaintId && <h2 className={styles.formTitle}>Edit pending complaint</h2>}
       <label className={styles.field}>Category
         <select required value={category} onChange={(event) => setCategory(event.target.value as ComplaintCategory)}>
           {categories.map((item) => <option value={item.value} key={item.value}>{item.label}</option>)}
@@ -68,7 +85,7 @@ export function ComplaintForm({ states }: { states: State[] }) {
         <span className={styles.hint}>{description.length}/5000 characters (minimum 10)</span>
       </label>
       {error && <p className={styles.error} role="alert">{error}</p>}
-      <Button type="submit" size="lg" isLoading={saving} disabled={!stateId || !district.trim() || description.trim().length < 10}>Submit complaint</Button>
+      <Button type="submit" size="lg" isLoading={saving} disabled={!stateId || !district.trim() || description.trim().length < 10}>{complaintId ? 'Save changes' : 'Submit complaint'}</Button>
       <p className={styles.note}>Submissions are visible to you and authorized administrators. A complaint is not an official ECI filing.</p>
     </form>
   );

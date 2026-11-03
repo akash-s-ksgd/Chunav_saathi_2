@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
@@ -15,8 +16,34 @@ const navigation = [
   { href: '/chat', label: 'Ask AI' },
 ];
 
-export function SiteChrome({ children }: { children: React.ReactNode }) {
+function SiteNavigation({ mobile = false }: { mobile?: boolean }) {
   const pathname = usePathname();
+  return (
+    <nav className={mobile ? styles.mobileNav : styles.desktopNav} aria-label="Main navigation">
+      {navigation.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          aria-current={pathname === item.href ? 'page' : undefined}
+          className={pathname === item.href ? styles.activeLink : undefined}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+function SignInLink() {
+  const pathname = usePathname();
+  return (
+    <Link className={styles.signIn} href={`/login?returnTo=${encodeURIComponent(pathname || '/')}`}>
+      Sign in
+    </Link>
+  );
+}
+
+export function SiteChrome({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { user, isAdmin, loading, signOut, profile } = useAuth();
 
@@ -38,18 +65,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
 
-          <nav className={styles.desktopNav} aria-label="Main navigation">
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={pathname === item.href ? 'page' : undefined}
-                className={pathname === item.href ? styles.activeLink : undefined}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <Suspense fallback={<nav className={styles.desktopNav} aria-label="Main navigation">{navigation.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>}>
+            <SiteNavigation />
+          </Suspense>
 
           <div className={styles.account}>
             {loading ? (
@@ -70,30 +88,23 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                 </div>
               </details>
             ) : (
-              <Link className={styles.signIn} href={`/login?returnTo=${encodeURIComponent(pathname || '/')}`}>
-                Sign in
-              </Link>
+              <Suspense fallback={<Link className={styles.signIn} href="/login">Sign in</Link>}>
+                <SignInLink />
+              </Suspense>
             )}
           </div>
         </div>
 
-        <nav className={styles.mobileNav} aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? 'page' : undefined}
-              className={pathname === item.href ? styles.activeLink : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <Suspense fallback={<nav className={styles.mobileNav} aria-label="Main navigation">{navigation.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>}>
+          <SiteNavigation mobile />
+        </Suspense>
       </header>
 
       <div id="main-content" className={styles.content}>{children}</div>
 
-      <ChatWidget initialStateId={profile?.stateId ?? ''} />
+      <Suspense fallback={null}>
+        <ChatWidget initialStateId={profile?.stateId ?? ''} />
+      </Suspense>
 
       <footer className={styles.footer}>
         <div className={styles.footerGrid}>

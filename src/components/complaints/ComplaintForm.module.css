@@ -1,4 +1,5 @@
 .form { display: grid; gap: 1rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--color-border, #d8dce2); border-radius: .9rem; background: var(--color-surface, #fff); }
+.formTitle { margin: 0; font-size: 1.2rem; }
 .field { display: grid; gap: .4rem; font-size: .9rem; font-weight: 700; }
 .field select, .field input, .field textarea { width: 100%; min-height: 44px; border: 1px solid var(--color-border, #cbd0d8); border-radius: .55rem; background: var(--color-surface, #fff); color: var(--color-text, #1f2937); padding: .65rem .75rem; font: inherit; font-weight: 400; }
 .field textarea { resize: vertical; line-height: 1.5; }
