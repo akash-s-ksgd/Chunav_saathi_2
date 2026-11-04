@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, MapPin, MessageCircle, Vote } from 'lucide-react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { NewsFeed } from '@/components/news/NewsFeed';
 import { Badge } from '@/components/ui/Badge';
 import { getElectionsForState, getParty, getState, states } from '@/lib/data';
 import styles from './page.module.css';
@@ -111,7 +112,8 @@ export default async function StatePage({ params }: { params: Promise<{ id: stri
           <div className={styles.sectionHeading}>
             <div><p className={styles.kicker}>Local information</p><h2>Polling booths &amp; headlines</h2></div>
           </div>
-          <p className={styles.empty}>Verified booth counts and a state-specific news feed are not connected yet.</p>
+          <p className={styles.empty}>Verified booth counts are not connected. Headlines come from public feeds and are not endorsed by ChunavSaathi.</p>
+          <NewsFeed states={states} initialStateId={state.id} compact />
           <div className={styles.inlineLinks}>
             <Link href="/booths">Booth information <ArrowRight size={14} aria-hidden="true" /></Link>
             <Link href="/news">News sources <ArrowRight size={14} aria-hidden="true" /></Link>

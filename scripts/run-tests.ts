@@ -36,6 +36,7 @@ import {
   voterSegmentStates,
   type VoterSegmentFilters,
 } from '../src/lib/voter-segments';
+import { normalizeNewsItems, parseRssNews } from '../src/lib/news-feed';
 
 let passed = 0;
 let failed = 0;
@@ -306,6 +307,42 @@ assert(
   quantileClasses.size === 36 && [...quantileClasses.values()].every((value) => value >= 0 && value <= 4),
   'Map values are assigned to five deterministic quantile bins'
 );
+
+// ── Test 9: Election Headlines ────────────────────────────────
+console.log('\n[Test Group 9: Election Headlines]');
+const parsedHeadlines = parseRssNews(`<?xml version="1.0" encoding="UTF-8"?>
+  <rss version="2.0"><channel>
+    <item><title>Election update</title><link>https://news.example/old</link><pubDate>Mon, 02 Nov 2026 10:00:00 GMT</pubDate><source url="https://news.example">Example News</source></item>
+    <item><title>Other election update</title><link>https://news.example/new</link><pubDate>Tue, 03 Nov 2026 10:00:00 GMT</pubDate><source url="https://news.example">Example News</source></item>
+    <item><title>Election update</title><link>https://news.example/latest</link><pubDate>Wed, 04 Nov 2026 10:00:00 GMT</pubDate><source url="https://news.example">Example News</source></item>
+    <item><title>Unsafe link</title><link>javascript:alert(1)</link><pubDate>Wed, 04 Nov 2026 10:00:00 GMT</pubDate><source>Example News</source></item>
+  </channel></rss>`);
+assert(parsedHeadlines.length === 2, 'RSS parsing deduplicates titles and drops non-HTTP links');
+assert(
+  parsedHeadlines[0]?.title === 'Election update'
+    && parsedHeadlines[0]?.link === 'https://news.example/latest'
+    && parsedHeadlines[0]?.sourceName === 'Example News',
+  'RSS duplicate keeps the newest timestamp and source metadata'
+);
+assert(
+  parsedHeadlines.every((item) => Number.isFinite(Date.parse(item.publishedAt)))
+    && Date.parse(parsedHeadlines[0]?.publishedAt ?? '') > Date.parse(parsedHeadlines[1]?.publishedAt ?? ''),
+  'RSS headlines are normalized to ISO times and sorted newest first'
+);
+const cappedHeadlines = normalizeNewsItems(Array.from({ length: 18 }, (_, index) => ({
+  title: `Headline ${index}`,
+  sourceName: 'Example News',
+  publishedAt: new Date(Date.UTC(2026, 0, index + 1)).toISOString(),
+  link: `https://news.example/${index}`,
+})));
+assert(cappedHeadlines.length === 15, 'Normalized headline results are capped at 15');
+let malformedFeedRejected = false;
+try {
+  parseRssNews('<rss><channel><item>');
+} catch {
+  malformedFeedRejected = true;
+}
+assert(malformedFeedRejected, 'Malformed RSS XML is rejected');
 
   // ── Test Summary ──────────────────────────────────────────────
   console.log(`\n========================================`);

@@ -1,0 +1,148 @@
+'use client';
+
+import useSWR from 'swr';
+import { useState } from 'react';
+import { ExternalLink, RotateCw } from 'lucide-react';
+import type { State } from '@/types';
+import type { NewsItem } from '@/lib/news-feed';
+import styles from './NewsFeed.module.css';
+
+interface NewsResponse {
+  items: NewsItem[];
+  fetchedAt: string;
+  stale: boolean;
+  provider: string;
+}
+
+interface NewsFeedProps {
+  states: Pick<State, 'id' | 'name'>[];
+  initialStateId?: string | null;
+  compact?: boolean;
+}
+
+async function fetchNews(url: string): Promise<NewsResponse> {
+  const response = await fetch(url);
+  const body: unknown = await response.json();
+  if (!response.ok) {
+    const error = body && typeof body === 'object' && 'error' in body
+      && typeof body.error === 'string'
+      ? body.error
+      : 'Headlines are temporarily unavailable. Please try again.';
+    throw new Error(error);
+  }
+  if (!body || typeof body !== 'object' || !Array.isArray((body as NewsResponse).items)) {
+    throw new Error('The headlines response could not be read. Please try again.');
+  }
+  return body as NewsResponse;
+}
+
+function relativeTime(value: string): string {
+  const timestamp = Date.parse(value);
+  if (!Number.isFinite(timestamp)) return 'Time unavailable';
+  const seconds = Math.round((timestamp - Date.now()) / 1000);
+  const formatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  if (Math.abs(seconds) < 60) return formatter.format(seconds, 'second');
+  const minutes = Math.round(seconds / 60);
+  if (Math.abs(minutes) < 60) return formatter.format(minutes, 'minute');
+  const hours = Math.round(minutes / 60);
+  if (Math.abs(hours) < 24) return formatter.format(hours, 'hour');
+  return formatter.format(Math.round(hours / 24), 'day');
+}
+
+export function NewsFeed({ states, initialStateId = null, compact = false }: NewsFeedProps) {
+  const [scope, setScope] = useState<'india' | 'state'>(initialStateId ? 'state' : 'india');
+  const [stateId, setStateId] = useState(initialStateId ?? '');
+  const [expanded, setExpanded] = useState(false);
+  const requestUrl = scope === 'state' && stateId
+    ? `/api/news?state=${encodeURIComponent(stateId)}`
+    : scope === 'india'
+      ? '/api/news'
+      : null;
+  const { data, error, isLoading, mutate } = useSWR<NewsResponse, Error>(requestUrl, fetchNews, {
+    revalidateOnFocus: true,
+    keepPreviousData: false,
+  });
+  const selectedState = states.find((state) => state.id === stateId);
+
+  const content = (
+    <>
+      <div className={styles.controls}>
+        <div className={styles.tabs} role="group" aria-label="Headline region">
+          <button type="button" aria-pressed={scope === 'india'} onClick={() => setScope('india')}>
+            All India
+          </button>
+          <button
+            type="button"
+            aria-pressed={scope === 'state'}
+            onClick={() => setScope('state')}
+            disabled={!stateId}
+          >
+            Selected state
+          </button>
+        </div>
+        <label className={styles.stateSelect}>
+          <span>State or Union Territory</span>
+          <select
+            value={stateId}
+            onChange={(event) => {
+              setStateId(event.target.value);
+              if (event.target.value) setScope('state');
+            }}
+          >
+            <option value="">Choose a state</option>
+            {states.map((state) => <option key={state.id} value={state.id}>{state.name}</option>)}
+          </select>
+        </label>
+      </div>
+
+      {scope === 'state' && !stateId ? (
+        <p className={styles.message}>Choose a state to see state-specific headlines.</p>
+      ) : isLoading ? (
+        <div className={styles.skeletonList} role="status" aria-label="Loading headlines">
+          {Array.from({ length: 3 }, (_, index) => <div className={styles.skeleton} key={index} />)}
+        </div>
+      ) : error ? (
+        <div className={styles.message} role="alert">
+          <p>{error.message}</p>
+          <button type="button" className={styles.retry} onClick={() => void mutate()}>
+            <RotateCw size={16} aria-hidden="true" /> Try again
+          </button>
+        </div>
+      ) : !data?.items.length ? (
+        <p className={styles.message}>No headlines are available right now. Please try again later.</p>
+      ) : (
+        <>
+          {data.stale && <p className={styles.staleNotice}>Showing previously cached headlines; refresh failed.</p>}
+          <ul className={styles.items}>
+            {data.items.map((item) => (
+              <li key={`${item.link}-${item.publishedAt}`}>
+                <a href={item.link} target="_blank" rel="noopener noreferrer">
+                  <span>{item.title}</span><ExternalLink size={15} aria-hidden="true" />
+                </a>
+                <p><strong>{item.sourceName}</strong><time dateTime={item.publishedAt}>{relativeTime(item.publishedAt)}</time></p>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.feedMeta}>
+            {selectedState && scope === 'state' ? `Headlines for ${selectedState.name}` : 'All India headlines'}
+            {data.fetchedAt && ` · Updated ${relativeTime(data.fetchedAt)}`}
+          </p>
+        </>
+      )}
+      <p className={styles.disclaimer}>
+        Headlines from public news feeds; not endorsed by ChunavSaathi.
+      </p>
+    </>
+  );
+
+  if (compact) {
+    return (
+      <details className={styles.compact} open={expanded} onToggle={(event) => setExpanded(event.currentTarget.open)}>
+        <summary>Latest election headlines</summary>
+        <div className={styles.compactContent}>{content}</div>
+      </details>
+    );
+  }
+
+  return <section className={styles.feed} aria-label="Latest election headlines">{content}</section>;
+}

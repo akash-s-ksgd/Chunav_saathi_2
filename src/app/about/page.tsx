@@ -13,7 +13,7 @@ const sources = [
   { title: 'Political parties', detail: 'Bundled reference list of parties and alliance tags for map visualization only; tags are not an endorsement or ranking.', href: 'https://www.eci.gov.in/' },
   { title: 'Election windows', detail: 'Historical and expected windows from bundled reference records. Unannounced dates are labelled as expected and must not be treated as an ECI schedule.', href: 'https://www.eci.gov.in/' },
   { title: 'State boundary GeoJSON', detail: 'Attributed in the project notes to adarshbiradar/maps-geojson. Those notes describe the licence as open source / public domain educational use (MIT-compatible); verify the current upstream licence before reuse.', href: 'https://github.com/adarshbiradar/maps-geojson' },
-  { title: 'News', detail: 'No third-party news provider is currently configured. This app does not publish or fabricate headlines.', href: 'https://www.eci.gov.in/' },
+  { title: 'Election headlines', detail: 'Headlines are fetched from Google News RSS by default, or NewsAPI.org when a server-side NEWS_API_KEY is configured. ChunavSaathi stores and displays only headline title, source name, publication time, and link; it does not republish article text or rank parties. Provider terms apply. NewsAPI.org’s free Developer plan is for development/testing only; production use requires an eligible paid plan.', href: 'https://newsapi.org/terms' },
 ];
 
 export default function AboutPage() {
@@ -49,7 +49,7 @@ export default function AboutPage() {
         <p>If you create a verified account, the app may store your profile name, state, constituency, language preference, and optional EPIC number. EPIC is masked by default, can be revealed only in your profile, and can be changed or removed. We do not verify it against the official electoral roll or send it to the assistant, analytics, or exports. Messages containing an EPIC-like number are rejected before reaching the assistant.</p>
         <p>Complaint records include your chosen category, state, district, description, status, and timestamps. They are accessible to you and authorized administrators. Avoid putting unnecessary personal or sensitive details in a complaint.</p>
         <p>The profile page can delete your saved profile, EPIC, associated complaints, and Firebase sign-in account after you reauthenticate.</p>
-        <p>No news-provider account or live voter-segment dataset is connected. Sample booth and complaint records, when present, are marked as sample data.</p>
+        <p>News feeds contain only headline metadata and source links; provider terms apply. The optional NewsAPI.org integration requires a production-eligible plan for production use. Synthetic voter-segment, sample booth, and complaint records are labelled where shown.</p>
       </section>
 
       <section className={styles.panel}>

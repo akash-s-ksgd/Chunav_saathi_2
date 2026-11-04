@@ -2,12 +2,21 @@
 
 ## Automated validation
 
-Latest results after the Phase D segment implementation:
+Latest results after the Phase E headlines implementation:
 
-- `npm test` — **77 passed, 0 failed**.
+- `npm test` — **82 passed, 0 failed**.
 - `npm run lint -- --max-warnings=0` — passed with no warnings.
 - `npx tsc --noEmit` — passed.
 - `npm run build` — passed; Next.js generated all configured pages, including the 36 state paths, and the API routes.
+
+## Phase E: latest election headlines
+
+- Added a server-side public Google News RSS integration, with optional NewsAPI.org support when the server-only `NEWS_API_KEY` is configured. The route validates state codes, bounds RSS response size, applies a 7-second timeout, normalizes and deduplicates results, caps output at 15, caches per region for about 10 minutes, and serves the last successful cache entry if a refresh fails.
+- The client displays only headline title, source, publication time, and link, with All India/Selected state controls, relative times, loading/error/empty states, retry, and the required non-endorsement disclaimer. Headlines are not ranked by party or sentiment.
+- Browser smoke check on `/news`: confirmed 15 All India results and switched to Karnataka; confirmed the Selected state tab and 15 state results rendered. External headlines opened with `noopener noreferrer`. This verifies the live public RSS path at the time of the check, not NewsAPI credentials or production deployment.
+- Invalid state `ZZ` returned HTTP 400 with a friendly validation message. Mobile collapse behavior, 360px/768px/1280px layouts, offline behavior, and stale-cache failure simulation were not tested for this phase.
+- Unit tests cover RSS parsing, title deduplication (newest retained), sorting, HTTP(S)-only links, malformed XML rejection, and the 15-item cap. No NewsAPI key is committed or logged.
+- Production build initially identified that an explicit route `runtime` config conflicts with this repository's Next.js Cache Components setting; removed the unnecessary declaration and reran the build successfully.
 
 ## Phase D: synthetic voter segments
 
@@ -25,7 +34,7 @@ Ran against the local production build on port 3001:
 - **200:** `/`, `/map`, `/elections`, `/analytics`, `/chat`, `/about`, `/news`, `/booths`, `/guide`, `/login`, `/register`, and `/states/KA`.
 - **Protected-page behavior:** `/profile`, `/complaints`, `/complaints/new`, and `/admin` returned their server-rendered login redirect marker. The HTTP status was 200 because the redirect is streamed with the protected page.
 - **401:** unsigned GET requests to `/api/profile`, `/api/complaints`, `/api/analytics`, and `/api/admin/complaints`, and an unsigned POST to `/api/chat`.
-- **503:** `/api/news` because no news provider is configured; `/api/booths` because Firebase Admin is not configured in this environment. The booth endpoint now reports unavailability instead of waiting on an unconfigured Firestore request.
+- **503:** `/api/booths` because Firebase Admin is not configured in this environment. The booth endpoint now reports unavailability instead of waiting on an unconfigured Firestore request.
 - **404:** `/not-a-route`.
 
 These are route and access-control smoke checks, not an interactive user walkthrough.
@@ -36,7 +45,7 @@ This checkout has no `.env.local` and no Firebase Admin or Groq runtime credenti
 
 - Creating a Firebase account, verifying email, signing in with Google, or resetting a password.
 - Saving a profile/EPIC to Firestore; creating, editing, or deleting a complaint; or confirming admin status changes across accounts.
-- Receiving a live assistant response from Groq, searching configured booth sample records, or retrieving provider-backed headlines.
+- Receiving a live assistant response from Groq, searching configured booth sample records, using NewsAPI.org credentials, simulating a stale-cache provider failure, or deploying live to Antideploy.
 - A live Antideploy deployment.
 
 Use the documented environment setup and real provider configuration before running those walkthroughs. No real voter, booth, or news data is fabricated to fill missing provider data.

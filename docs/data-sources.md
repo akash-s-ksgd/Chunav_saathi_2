@@ -48,3 +48,11 @@ ChunavSaathi is an **independent student project** developed for academic purpos
 * **Counts:** All cell counts and state totals are deterministic synthetic values generated from a fixed seed. They are not sourced from the Census, electoral rolls, surveys, or administrative records and must not be interpreted as voter, population, or preference statistics.
 * **Allowed dimensions:** age band, sex category, income band, language group, and urban/rural. Income bands and age/sex cross-tabs are also synthetic. The data contains no caste, religion, community, or voting-preference dimensions.
 * **Required display label:** “Illustrative synthetic data, not real voter statistics.” The map, analytics, state panel, CSV export, and assistant context identify these values as synthetic.
+
+## 5. Election Headlines
+
+* **Default provider:** Google News public RSS search for “India election”, with the selected state name appended for state-specific results. The feed is parsed server-side, deduplicated by title, sorted by publication time, and capped at 15 items.
+* **Fields displayed:** Headline title, source name, publication time, and source link only. Article text is not retained or displayed. Headlines are not ranked by party or sentiment.
+* **Optional provider:** Set `NEWS_API_KEY` on the server to use NewsAPI.org instead. Keep the key server-side and out of client bundles. Follow [NewsAPI.org’s terms](https://newsapi.org/terms): its free Developer plan is for development/testing only; production use requires an eligible paid plan.
+* **Caching and failures:** The server caches per-region results for about 10 minutes, times out provider requests, and uses the last successful response as a stale fallback when available. No stale content is invented when a first fetch fails.
+* **Disclaimer:** “Headlines from public news feeds; not endorsed by ChunavSaathi.” Use official ECI and state CEO portals to verify election announcements.

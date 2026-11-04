@@ -3,6 +3,7 @@ import { connection } from 'next/server';
 import Link from 'next/link';
 import { ArrowRight, BookOpenCheck, MessageCircle, Newspaper, Search, ShieldCheck } from 'lucide-react';
 import MapSection from '@/components/map/MapSection';
+import { NewsFeed } from '@/components/news/NewsFeed';
 import { states, parties, elections } from '@/lib/data';
 import styles from './page.module.css';
 
@@ -40,7 +41,7 @@ const actionLinks = [
 
 const featureLinks = [
   { title: 'Election calendar', description: 'Filter expected election windows by state, year, and status.', href: '/elections', icon: BookOpenCheck },
-  { title: 'Headlines', description: 'See the news-source status and links to official election updates.', href: '/news', icon: Newspaper },
+  { title: 'Headlines', description: 'Read recent election headlines from public news feeds.', href: '/news', icon: Newspaper },
   { title: 'Ask AI', description: 'Ask a question grounded in the platform’s reference data.', href: '/chat', icon: MessageCircle },
   { title: 'Voter guide', description: 'Find practical steps and official links for voter services.', href: '/guide', icon: ShieldCheck },
 ];
@@ -95,8 +96,8 @@ export default async function HomePage({
       <section className={styles.teasers}>
         <article className={styles.teaserCard}>
           <div className={styles.teaserTitle}><Newspaper size={19} aria-hidden="true" /><h2>Headlines</h2></div>
-          <p>A verified news provider is not connected yet. Check official ECI announcements and data sources.</p>
-          <Link href="/news">View news sources <ArrowRight size={15} aria-hidden="true" /></Link>
+          <NewsFeed states={states} compact />
+          <Link href="/news">View all headlines <ArrowRight size={15} aria-hidden="true" /></Link>
         </article>
         <article className={styles.teaserCard}>
           <div className={styles.teaserTitle}><MessageCircle size={19} aria-hidden="true" /><h2>Ask about elections</h2></div>
