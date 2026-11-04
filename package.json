@@ -9,6 +9,7 @@
     "lint": "eslint",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "segments:generate": "tsx scripts/generate-voter-segments.ts",
+    "test:chat": "tsx scripts/test-chat.ts",
     "make-admin": "tsx scripts/make-admin.ts",
     "test": "tsx scripts/run-tests.ts"
   },

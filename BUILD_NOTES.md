@@ -2,12 +2,20 @@
 
 ## Automated validation
 
-Latest results after the Phase E headlines implementation:
+Latest results after the Phase F chatbot implementation:
 
-- `npm test` — **82 passed, 0 failed**.
+- `npm test` — **86 passed, 0 failed**.
 - `npm run lint -- --max-warnings=0` — passed with no warnings.
 - `npx tsc --noEmit` — passed.
 - `npm run build` — passed; Next.js generated all configured pages, including the 36 state paths, and the API routes.
+
+## Phase F: grounded AI chatbot
+
+- Added curated Form 6, Form 8, electoral-roll/polling-station, and polling-day ID guidance in `knowledge/voter-services.md`, each with an official ECI source link. The server includes matching guidance in the prompt and streams matching source chips before answer text.
+- The chat request validates English/Hindi/Kannada language selection; responses are prompted to use that language. The system prompt includes date-derived election statuses, selected synthetic voter-segment aggregates, selected-state context, and bounded Firestore booth/complaint aggregates. Aggregate queries select only sample/status/category fields, never descriptions, addresses, user IDs, or EPIC data; sample records are identified as synthetic. Aggregate results cache for five minutes in process and can fall back to stale data if Firestore refresh fails.
+- Added versioned, per-account local chat history with EPIC-like content excluded, a clear/new-chat action, copy and local thumbs feedback, data-source chips, and reduced-motion/keyboard-responsive styling. No chat history is sent to a storage API.
+- Added `npm run test:chat` with five runtime cases: Form 6 process, election status, synthetic segment, unknown data, and EPIC-like input. It requires `CHAT_TEST_ID_TOKEN` for a verified Firebase account and a configured Groq key for the four answer checks. This environment has no such token, so the script reported all five live checks skipped; no live assistant answer is claimed as verified.
+- Unit tests cover curated official source matching and unknown process fallback. An unauthenticated POST to `/api/chat` returned HTTP 401. Production build, type-check, tests, and lint passed.
 
 ## Phase E: latest election headlines
 
@@ -46,6 +54,7 @@ This checkout has no `.env.local` and no Firebase Admin or Groq runtime credenti
 - Creating a Firebase account, verifying email, signing in with Google, or resetting a password.
 - Saving a profile/EPIC to Firestore; creating, editing, or deleting a complaint; or confirming admin status changes across accounts.
 - Receiving a live assistant response from Groq, searching configured booth sample records, using NewsAPI.org credentials, simulating a stale-cache provider failure, or deploying live to Antideploy.
+- Authenticated chat streaming, Hindi/Kannada model responses, local-history behavior in a signed-in browser, and Firestore-backed complaint/booth aggregates remain unverified without Firebase/Groq credentials.
 - A live Antideploy deployment.
 
 Use the documented environment setup and real provider configuration before running those walkthroughs. No real voter, booth, or news data is fabricated to fill missing provider data.

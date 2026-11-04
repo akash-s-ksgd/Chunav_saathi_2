@@ -37,6 +37,7 @@ import {
   type VoterSegmentFilters,
 } from '../src/lib/voter-segments';
 import { normalizeNewsItems, parseRssNews } from '../src/lib/news-feed';
+import { getChatSources, getCuratedKnowledge } from '../src/lib/chat-knowledge';
 
 let passed = 0;
 let failed = 0;
@@ -343,6 +344,28 @@ try {
   malformedFeedRejected = true;
 }
 assert(malformedFeedRejected, 'Malformed RSS XML is rejected');
+
+// ── Test 10: Chat Knowledge and Sources ───────────────────────
+console.log('\n[Test Group 10: Chat Knowledge and Sources]');
+const formSixKnowledge = getCuratedKnowledge('How do I register using Form 6?');
+assert(
+  formSixKnowledge.includes('https://voters.eci.gov.in/form6'),
+  'Form 6 process guidance includes the official ECI form source'
+);
+const boothKnowledge = getCuratedKnowledge('How can I find my polling station?');
+assert(
+  boothKnowledge.includes('electoralsearch.eci.gov.in'),
+  'Polling-station guidance includes the official Electoral Search source'
+);
+assert(
+  getCuratedKnowledge('What was voter turnout on Mars Colony?').includes("Do not infer process instructions"),
+  'Unknown questions without a process match do not receive invented guidance'
+);
+const chatSources = getChatSources('How do I apply with Form 6?');
+assert(
+  chatSources.some((source) => source.href === 'https://voters.eci.gov.in/form6'),
+  'Chat source chips include the relevant curated official source'
+);
 
   // ── Test Summary ──────────────────────────────────────────────
   console.log(`\n========================================`);

@@ -2,8 +2,9 @@
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, Bot, RotateCcw } from 'lucide-react';
+import { ArrowUp, Bot, Check, Copy, Plus, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
+import type { ChatSource } from '@/lib/chat-knowledge';
 import { containsEpicLikeNumber } from '@/lib/epic-validation';
 import type { VoterSegmentFilters } from '@/lib/voter-segments';
 import type { State } from '@/types';
@@ -13,13 +14,66 @@ interface Message {
   id: string;
   role: 'user' | 'assistant';
   content: string;
+  sources?: ChatSource[];
+  feedback?: 'up' | 'down';
 }
+
+type StreamEvent = {
+  text?: string;
+  error?: string;
+  sources?: ChatSource[];
+  done?: boolean;
+};
 
 interface ChatExperienceProps {
   states: State[];
   initialStateId: string;
   segmentFilters?: VoterSegmentFilters;
   compact?: boolean;
+}
+
+const CHAT_STORAGE_VERSION = 'chunavsaathi.chat.v1';
+
+function isSafeSourceHref(href: string): boolean {
+  if (href.startsWith('/') && !href.startsWith('//')) return true;
+  try {
+    const url = new URL(href);
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function parseStoredMessages(value: string): Message[] {
+  const parsed: unknown = JSON.parse(value);
+  if (!Array.isArray(parsed)) return [];
+  return parsed.flatMap((entry): Message[] => {
+    if (!entry || typeof entry !== 'object') return [];
+    const message = entry as Record<string, unknown>;
+    if ((message.role !== 'user' && message.role !== 'assistant')
+      || typeof message.id !== 'string'
+      || typeof message.content !== 'string'
+      || !message.content
+      || containsEpicLikeNumber(message.content)) return [];
+    const sources = Array.isArray(message.sources)
+      ? message.sources.flatMap((source): ChatSource[] => {
+        if (!source || typeof source !== 'object') return [];
+        const item = source as Record<string, unknown>;
+        return typeof item.label === 'string'
+          && typeof item.href === 'string'
+          && isSafeSourceHref(item.href)
+          ? [{ label: item.label.slice(0, 100), href: item.href }]
+          : [];
+      })
+      : [];
+    return [{
+      id: message.id,
+      role: message.role,
+      content: message.content.slice(0, 10_000),
+      sources,
+      ...(message.feedback === 'up' || message.feedback === 'down' ? { feedback: message.feedback } : {}),
+    }];
+  }).slice(-20);
 }
 
 export function ChatExperience({
@@ -34,11 +88,59 @@ export function ChatExperience({
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const [storageNotice, setStorageNotice] = useState('');
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
+  const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const storageKey = user ? `${CHAT_STORAGE_VERSION}:${user.uid}` : null;
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages]);
+
+  useEffect(() => {
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (!active) return;
+      if (!user?.uid || !storageKey) {
+        setMessages([]);
+        setLoadedUserId(null);
+        return;
+      }
+
+      try {
+        const saved = window.localStorage.getItem(storageKey);
+        setMessages(saved ? parseStoredMessages(saved) : []);
+        setStorageNotice('');
+      } catch (cause) {
+        setMessages([]);
+        setStorageNotice('This device could not load its saved conversation.');
+        console.error('Could not load local chat history:', cause instanceof Error ? cause.name : 'unknown-error');
+      }
+      setLoadedUserId(user.uid);
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [storageKey, user?.uid]);
+
+  useEffect(() => {
+    if (!user?.uid || loadedUserId !== user.uid || !storageKey) return;
+    const timer = window.setTimeout(() => {
+      const safeMessages = messages
+        .filter((message) => !containsEpicLikeNumber(message.content))
+        .slice(-20);
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(safeMessages));
+        setStorageNotice('');
+      } catch (cause) {
+        setStorageNotice('This device could not save the conversation. You can still clear it here.');
+        console.error('Could not save local chat history:', cause instanceof Error ? cause.name : 'unknown-error');
+      }
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [loadedUserId, messages, storageKey, user?.uid]);
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -70,6 +172,7 @@ export function ChatExperience({
           messages: conversation.slice(-20).map(({ role, content }) => ({ role, content })),
           stateId: selectedState || null,
           segmentFilters,
+          language: profile?.language ?? 'en',
         }),
       });
 
@@ -92,6 +195,26 @@ export function ChatExperience({
       let pending = '';
       let responseText = '';
 
+      function handleEvent(item: StreamEvent) {
+        if (item.error) throw new Error(item.error);
+        if (Array.isArray(item.sources)) {
+          const safeSources = item.sources.filter((source) => (
+            source && typeof source.label === 'string'
+            && typeof source.href === 'string'
+            && isSafeSourceHref(source.href)
+          ));
+          setMessages((current) => current.map((message) => (
+            message.id === assistantMessage.id ? { ...message, sources: safeSources } : message
+          )));
+        }
+        if (item.text) {
+          responseText += item.text;
+          setMessages((current) => current.map((message) => (
+            message.id === assistantMessage.id ? { ...message, content: responseText } : message
+          )));
+        }
+      }
+
       while (true) {
         const { value, done } = await reader.read();
         if (done) break;
@@ -101,31 +224,20 @@ export function ChatExperience({
 
         for (const line of lines) {
           if (!line) continue;
-          const item = JSON.parse(line) as { text?: string; error?: string };
-          if (item.error) throw new Error(item.error);
-          if (item.text) {
-            responseText += item.text;
-            setMessages((current) => current.map((message) => (
-              message.id === assistantMessage.id ? { ...message, content: responseText } : message
-            )));
-          }
+          handleEvent(JSON.parse(line) as StreamEvent);
         }
       }
       pending += decoder.decode();
       if (pending.trim()) {
-        const finalItem = JSON.parse(pending) as { text?: string; error?: string };
-        if (finalItem.error) throw new Error(finalItem.error);
-        if (finalItem.text) {
-          responseText += finalItem.text;
-          setMessages((current) => current.map((message) => (
-            message.id === assistantMessage.id ? { ...message, content: responseText } : message
-          )));
-        }
+        handleEvent(JSON.parse(pending) as StreamEvent);
       }
       if (!responseText) throw new Error('The assistant returned an empty answer. Please try again.');
       if (!profile?.onboardingChecklist.assistantUsed) {
         updateProfile({ assistantUsed: true }, crypto.randomUUID()).catch((error: unknown) => {
-          console.error('Could not update assistant onboarding progress:', error);
+          console.error(
+            'Could not update assistant onboarding progress:',
+            error instanceof Error ? error.name : 'unknown-error'
+          );
         });
       }
     } catch (cause) {
@@ -140,6 +252,23 @@ export function ChatExperience({
   function clearConversation() {
     setMessages([]);
     setError('');
+    setCopiedMessageId(null);
+  }
+
+  async function copyAnswer(message: Message) {
+    try {
+      await navigator.clipboard.writeText(message.content);
+      setCopiedMessageId(message.id);
+      window.setTimeout(() => setCopiedMessageId(null), 1800);
+    } catch {
+      setError('Could not copy this answer. You can select and copy its text instead.');
+    }
+  }
+
+  function setFeedback(messageId: string, feedback: 'up' | 'down') {
+    setMessages((current) => current.map((message) => (
+      message.id === messageId ? { ...message, feedback } : message
+    )));
   }
 
   if (authLoading) return <div className={styles.signInCard} role="status">Checking your sign-in…</div>;
@@ -166,8 +295,8 @@ export function ChatExperience({
             {states.map((state) => <option value={state.id} key={state.id}>{state.name}</option>)}
           </select>
         </label>
-        <button type="button" onClick={clearConversation} disabled={!messages.length && !error} aria-label="Clear conversation">
-          <RotateCcw size={16} /> Clear
+        <button type="button" onClick={clearConversation} disabled={!messages.length && !error} aria-label="Clear chat and start a new chat">
+          <Plus size={16} /> New chat
         </button>
       </div>
       <div className={styles.messages} ref={scrollRef} aria-live="polite">
@@ -176,7 +305,7 @@ export function ChatExperience({
           <h2>What would you like to know?</h2>
           <p>Ask about election reference data or voter services. Check official ECI sources for current announcements.</p>
           <div className={styles.prompts}>
-            {['What voter services can I use?', 'How are election windows labelled?', 'What information is available for my state?'].map((prompt) => (
+            {['How do I register with Form 6?', 'What is the next election window for my state?', 'What does the synthetic age-segment data show?'].map((prompt) => (
               <button type="button" key={prompt} onClick={() => setInput(prompt)}>{prompt}</button>
             ))}
           </div>
@@ -185,6 +314,40 @@ export function ChatExperience({
           <article className={message.role === 'user' ? styles.userMessage : styles.assistantMessage} key={message.id}>
             <span>{message.role === 'user' ? 'You' : 'ChunavSaathi assistant'}</span>
             <p>{message.content || (sending && message.role === 'assistant' ? 'Thinking…' : '')}</p>
+            {message.role === 'assistant' && message.content && (
+              <>
+                {message.sources && message.sources.length > 0 && (
+                  <div className={styles.sources}>
+                    <strong>Sources</strong>
+                    {message.sources.map((source) => (
+                      isSafeSourceHref(source.href) && source.href.startsWith('/')
+                        ? <Link href={source.href} key={source.href}>{source.label}</Link>
+                        : isSafeSourceHref(source.href)
+                          ? <a href={source.href} target="_blank" rel="noopener noreferrer" key={source.href}>{source.label}</a>
+                          : null
+                    ))}
+                  </div>
+                )}
+                <div className={styles.messageActions} role="group" aria-label="Answer actions">
+                  <button type="button" onClick={() => void copyAnswer(message)} aria-label="Copy answer">
+                    {copiedMessageId === message.id ? <Check size={16} /> : <Copy size={16} />}
+                    <span>{copiedMessageId === message.id ? 'Copied' : 'Copy'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFeedback(message.id, 'up')}
+                    aria-label="Helpful answer"
+                    aria-pressed={message.feedback === 'up'}
+                  ><ThumbsUp size={16} /></button>
+                  <button
+                    type="button"
+                    onClick={() => setFeedback(message.id, 'down')}
+                    aria-label="Not helpful answer"
+                    aria-pressed={message.feedback === 'down'}
+                  ><ThumbsDown size={16} /></button>
+                </div>
+              </>
+            )}
           </article>
         ))}
         {error && <p className={styles.error} role="alert">{error}</p>}
@@ -213,6 +376,8 @@ export function ChatExperience({
           </button>
         </div>
       </form>
+      {storageNotice && <p className={styles.storageNotice} role="status">{storageNotice}</p>}
+      {user && <p className={styles.storageNote}>This conversation is saved on this device only. Use New chat to clear it.</p>}
       <p className={styles.disclaimer}>AI-generated information can be incomplete. This independent service is not affiliated with ECI; verify important information with official sources.</p>
     </section>
   );
