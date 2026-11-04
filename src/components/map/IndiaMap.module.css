@@ -260,6 +260,10 @@
   stroke-width: 2px;
 }
 
+.utLabelSelected {
+  display: inline;
+}
+
 /* ── Quick UT Pill Strip ────────────────────────────────────── */
 
 .utQuickStrip {
@@ -426,6 +430,24 @@
 .mapAttribution a {
   color: var(--color-primary);
   text-underline-offset: 0.15em;
+}
+
+@media (max-width: 640px) {
+  .stateLabel {
+    display: none;
+  }
+
+  .stateLabelSelected {
+    display: inline;
+  }
+
+  .utLabel {
+    display: none;
+  }
+
+  .utLabelSelected {
+    display: inline;
+  }
 }
 
 .segmentNotice {

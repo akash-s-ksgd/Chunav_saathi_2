@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AnalyticsDashboard, type AnalyticsFilters } from '@/components/analytics/AnalyticsDashboard';
 import { states } from '@/lib/data';
+import { parseVoterSegmentFilters } from '@/lib/voter-segments';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -23,15 +24,24 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Se
     from: single(params.from),
     to: single(params.to),
   };
+  const initialSegmentFilters = parseVoterSegmentFilters({
+    get(key) {
+      return single(params[key]) || null;
+    },
+  });
 
   return (
     <main className={styles.page}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>Your activity</p>
         <h1>Analytics</h1>
-        <p>Review your complaint activity. Population-level voter segments are not shown because verified aggregate data is not available.</p>
+        <p>Explore clearly labelled synthetic segment examples and, when signed in, review your private complaint activity.</p>
       </header>
-      <AnalyticsDashboard initialFilters={initialFilters} states={states} />
+      <AnalyticsDashboard
+        initialFilters={initialFilters}
+        initialSegmentFilters={initialSegmentFilters}
+        states={states}
+      />
     </main>
   );
 }

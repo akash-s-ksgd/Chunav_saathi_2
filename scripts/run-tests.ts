@@ -26,6 +26,16 @@ import { requireUser } from '../src/lib/auth-server';
 import { parseComplaintInput } from '../src/lib/complaint-validation';
 import { parseProfileUpdate } from '../src/lib/profile-validation';
 import { containsEpicLikeNumber, isValidEpic, maskEpic, normalizeEpic } from '../src/lib/epic-validation';
+import {
+  getSegmentBreakdown,
+  getSegmentQuantileClasses,
+  getStateSegmentMetrics,
+  parseVoterSegmentFilters,
+  validateVoterSegmentData,
+  voterSegmentFilterReducer,
+  voterSegmentStates,
+  type VoterSegmentFilters,
+} from '../src/lib/voter-segments';
 
 let passed = 0;
 let failed = 0;
@@ -242,6 +252,60 @@ assert(parseProfileUpdate({ epicNumber: 'AB1234567' }).error !== null, 'Malforme
 assert(parseProfileUpdate({ role: 'admin' }).error !== null, 'Client cannot change profile role');
 assert(parseProfileUpdate({ mapExplored: true }).error === null, 'Map onboarding event is accepted');
 assert(parseProfileUpdate({ assistantUsed: 'yes' }).error !== null, 'Invalid assistant onboarding event is rejected');
+
+// ── Test 8: Synthetic Voter Segments ────────────────────────────
+console.log('\n[Test Group 8: Synthetic Voter Segments]');
+assert(validateVoterSegmentData().length === 0, 'Generated segment data has 36 valid synthetic state aggregates');
+assert(
+  states.length === voterSegmentStates.length
+    && states.every((state) => voterSegmentStates.some((segment) => segment.stateId === state.id)),
+  'Generated segment state IDs match reference data without omissions'
+);
+assert(voterSegmentStates.every((state) => state.records.every((record) => (
+  record.synthetic === true
+    && Number.isInteger(record.count)
+    && Object.keys(record).every((key) => (
+      ['synthetic', 'ageBand', 'gender', 'incomeBand', 'languageGroup', 'areaType', 'count'].includes(key)
+    ))
+    && ['18-19', '20-29', '30-39', '40-49', '50-59', '60+'].includes(record.ageBand)
+    && ['female', 'male'].includes(record.gender)
+    && ['low', 'lower-middle', 'middle', 'upper'].includes(record.incomeBand)
+    && ['urban', 'rural'].includes(record.areaType)
+))), 'Every synthetic cell uses only the allowed segment dimensions');
+const parsedSegmentFilters = parseVoterSegmentFilters(new URLSearchParams(
+  'age=20-29&income=middle&language=Kannada&area=urban&metric=share'
+));
+assert(
+  parsedSegmentFilters.ageBand === '20-29'
+    && parsedSegmentFilters.incomeBand === 'middle'
+    && parsedSegmentFilters.languageGroup === 'Kannada'
+    && parsedSegmentFilters.areaType === 'urban'
+    && parsedSegmentFilters.metric === 'share',
+  'Shareable URL filters parse into the reducer model'
+);
+const normalizedSegmentFilters = voterSegmentFilterReducer(
+  parsedSegmentFilters,
+  { type: 'set', key: 'ageBand', value: 'not-an-age-band' }
+);
+assert(normalizedSegmentFilters.ageBand === '', 'Invalid segment filters are normalized to the unfiltered choice');
+const kaSegmentFilters: VoterSegmentFilters = {
+  ageBand: '',
+  incomeBand: '',
+  languageGroup: '',
+  areaType: '',
+  metric: 'count',
+};
+const kaMetric = getStateSegmentMetrics(kaSegmentFilters).find((metric) => metric.stateId === 'KA');
+const kaAgeBreakdown = getSegmentBreakdown('ageBand', kaSegmentFilters, 'KA');
+assert(
+  Boolean(kaMetric) && kaAgeBreakdown.reduce((sum, item) => sum + item.count, 0) === kaMetric?.count,
+  'Dimension breakdowns aggregate to the state synthetic total'
+);
+const quantileClasses = getSegmentQuantileClasses(kaSegmentFilters);
+assert(
+  quantileClasses.size === 36 && [...quantileClasses.values()].every((value) => value >= 0 && value <= 4),
+  'Map values are assigned to five deterministic quantile bins'
+);
 
   // ── Test Summary ──────────────────────────────────────────────
   console.log(`\n========================================`);

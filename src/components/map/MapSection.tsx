@@ -10,13 +10,18 @@
  * - URL query parameter synchronization & localStorage persistence (Q15)
  * ────────────────────────────────────────────────────────────── */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useReducer } from 'react';
 import MapView from './MapView';
 import StateDetailsPanel from './StateDetailsPanel';
 import SynchronizedElectionsList from './SynchronizedElectionsList';
 import DemoClockControl from './DemoClockControl';
 import type { MapViewMode } from './map-utils';
 import { Info, Vote } from 'lucide-react';
+import {
+  DEFAULT_SEGMENT_FILTERS,
+  voterSegmentFilterReducer,
+  type VoterSegmentFilters,
+} from '@/lib/voter-segments';
 import styles from './MapSection.module.css';
 
 const VIEW_STORAGE_KEY = 'chunav_map_view_v1';
@@ -26,10 +31,12 @@ export default function MapSection({
   initialDate = new Date(),
   initialViewMode = 'ruling-party',
   initialStateId = null,
+  initialSegmentFilters = DEFAULT_SEGMENT_FILTERS,
 }: {
   initialDate?: Date;
   initialViewMode?: MapViewMode;
   initialStateId?: string | null;
+  initialSegmentFilters?: VoterSegmentFilters;
 }) {
   const [viewMode, setViewMode] = useState<MapViewMode>(initialViewMode);
   const [selectedStateId, setSelectedStateId] = useState<string | null>(initialStateId);
@@ -40,6 +47,7 @@ export default function MapSection({
   ));
   const [sideTab, setSideTab] = useState<'details' | 'timeline'>(initialStateId ? 'details' : 'timeline');
   const [isMobile, setIsMobile] = useState<boolean>(false);
+  const [segmentFilters, dispatchSegmentFilters] = useReducer(voterSegmentFilterReducer, initialSegmentFilters);
 
   // Detect mobile viewport (< 1024px)
   useEffect(() => {
@@ -50,6 +58,23 @@ export default function MapSection({
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  // Filters are shareable and also supply the same context to the assistant.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const params: Array<[string, string]> = [
+      ['age', segmentFilters.ageBand],
+      ['income', segmentFilters.incomeBand],
+      ['language', segmentFilters.languageGroup],
+      ['area', segmentFilters.areaType],
+      ['metric', segmentFilters.metric === 'count' ? '' : segmentFilters.metric],
+    ];
+    for (const [key, value] of params) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    window.history.replaceState({}, '', url.toString());
+  }, [segmentFilters]);
 
   // Sync state changes to URL query parameters & localStorage (Q15)
   const updateUrlAndStorage = useCallback((newView: MapViewMode, newState: string | null) => {
@@ -115,6 +140,8 @@ export default function MapSection({
             viewMode={viewMode}
             onChangeViewMode={handleChangeViewMode}
             currentDate={currentDate}
+            segmentFilters={segmentFilters}
+            dispatchSegmentFilters={dispatchSegmentFilters}
           />
         </div>
 
@@ -158,6 +185,8 @@ export default function MapSection({
                 onClose={handleCloseDetails}
                 currentDate={currentDate}
                 isMobile={false}
+                segmentFilters={segmentFilters}
+                showSegmentData={viewMode === 'voter-segments'}
               />
             ) : (
               <SynchronizedElectionsList
@@ -177,6 +206,8 @@ export default function MapSection({
           onClose={handleCloseDetails}
           currentDate={currentDate}
           isMobile={true}
+          segmentFilters={segmentFilters}
+          showSegmentData={viewMode === 'voter-segments'}
         />
       )}
 

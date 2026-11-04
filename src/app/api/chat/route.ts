@@ -4,6 +4,15 @@ import { requireUser } from '@/lib/auth-server';
 import { containsEpicLikeNumber } from '@/lib/epic-validation';
 import { chatRateLimiter } from '@/lib/rate-limiter';
 import { elections, getParty, getState, states } from '@/lib/data';
+import {
+  DEFAULT_SEGMENT_FILTERS,
+  getSegmentBreakdown,
+  getStateSegmentMetrics,
+  SYNTHETIC_DATA_NOTICE,
+  voterSegmentFilterReducer,
+  type SegmentDimension,
+  type VoterSegmentFilters,
+} from '@/lib/voter-segments';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
@@ -13,10 +22,29 @@ function isChatMessage(value: unknown): value is ChatMessage {
   return (message.role === 'user' || message.role === 'assistant')
     && typeof message.content === 'string'
     && message.content.trim().length > 0
-    && message.content.length <= 2000;
+    && message.content.length <= 1000;
 }
 
-function getReferenceContext(stateId: string | null): string {
+function parseChatSegmentFilters(value: unknown): VoterSegmentFilters | null {
+  if (value === undefined) return DEFAULT_SEGMENT_FILTERS;
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const rawFilters = value as Record<string, unknown>;
+  const allowedKeys = ['ageBand', 'incomeBand', 'languageGroup', 'areaType', 'metric'];
+  if (Object.keys(rawFilters).some((key) => !allowedKeys.includes(key))) return null;
+
+  let filters = DEFAULT_SEGMENT_FILTERS;
+  for (const key of allowedKeys as Array<keyof VoterSegmentFilters>) {
+    const rawValue = rawFilters[key];
+    if (rawValue === undefined) continue;
+    if (typeof rawValue !== 'string') return null;
+    const next = voterSegmentFilterReducer(filters, { type: 'set', key, value: rawValue });
+    if (next[key] !== rawValue) return null;
+    filters = next;
+  }
+  return filters;
+}
+
+function getReferenceContext(stateId: string | null, filters: VoterSegmentFilters): string {
   const stateContext = stateId
     ? (() => {
       const state = getState(stateId);
@@ -35,7 +63,22 @@ function getReferenceContext(stateId: string | null): string {
     alliance: state.alliance,
     nextDueYear: state.nextDueYear,
   }));
-  return `${stateContext}\nReference states: ${JSON.stringify(stateList)}\nElection records: ${JSON.stringify(elections)}`;
+  const segmentStateMetrics = getStateSegmentMetrics(filters);
+  const segmentState = stateId
+    ? segmentStateMetrics.filter((metric) => metric.stateId === stateId)
+    : segmentStateMetrics;
+  const dimensions: SegmentDimension[] = ['ageBand', 'incomeBand', 'languageGroup', 'areaType'];
+  const segmentBreakdowns = Object.fromEntries(dimensions.map((dimension) => [
+    dimension,
+    getSegmentBreakdown(dimension, filters, stateId ?? undefined),
+  ]));
+  const segmentContext = {
+    notice: SYNTHETIC_DATA_NOTICE,
+    selectedFilters: filters,
+    stateMetrics: segmentState,
+    breakdowns: segmentBreakdowns,
+  };
+  return `${stateContext}\nReference states: ${JSON.stringify(stateList)}\nElection records: ${JSON.stringify(elections)}\nSynthetic voter segment context: ${JSON.stringify(segmentContext)}`;
 }
 
 export async function POST(request: Request) {
@@ -68,15 +111,17 @@ export async function POST(request: Request) {
   const requestBody = body as Record<string, unknown>;
   const messages = requestBody.messages;
   const stateId = requestBody.stateId;
-  if (!Array.isArray(messages) || messages.length < 1 || messages.length > 12
+  const segmentFilters = parseChatSegmentFilters(requestBody.segmentFilters);
+  if (!Array.isArray(messages) || messages.length < 1 || messages.length > 20
     || !messages.every(isChatMessage)
+    || !segmentFilters
     || (stateId !== null && stateId !== undefined
       && (typeof stateId !== 'string' || !states.some((state) => state.id === stateId)))) {
     return NextResponse.json({ error: 'The chat messages or selected state are invalid.' }, { status: 400 });
   }
 
   const totalCharacters = messages.reduce((total, message) => total + message.content.length, 0);
-  if (totalCharacters > 8000 || messages[messages.length - 1].role !== 'user') {
+  if (totalCharacters > 20_000 || messages[messages.length - 1].role !== 'user') {
     return NextResponse.json({ error: 'Please shorten the conversation and send a new question.' }, { status: 400 });
   }
   if (messages.some((message) => containsEpicLikeNumber(message.content))) {
@@ -104,7 +149,7 @@ export async function POST(request: Request) {
       messages: [
         {
           role: 'system',
-          content: `You are ChunavSaathi's politically neutral voter-information assistant. Use only the reference data below for claims about state parties, alliances, and election schedules. Election entries may be demo or unverified; clearly say so and never present expected windows as official ECI announcements. Do not persuade users to support any party or candidate. If the provided data does not answer a question, say what is missing and direct the user to the relevant official Election Commission of India portal. Official links: ECI Voters' Service Portal https://voters.eci.gov.in/; electoral roll search https://electoralsearch.eci.gov.in/; Election Commission of India https://www.eci.gov.in/; voter helpline 1950. Do not claim to file complaints, access electoral rolls, or verify an individual's voter registration. Keep answers concise, accessible, and independent of ECI. Reference data: ${getReferenceContext(typeof stateId === 'string' ? stateId : null)}`,
+          content: `You are ChunavSaathi's politically neutral voter-information assistant. Use only the reference data below for claims about state parties, alliances, election schedules, and voter segments. Election entries may be demo or unverified; clearly say so and never present expected windows as official ECI announcements. Any voter-segment numbers are illustrative synthetic data, not real voter statistics; identify them as synthetic and never claim they describe actual electors. Use the supplied selected filters and matching aggregates for segment answers. Do not persuade users to support any party or candidate. If the provided data does not answer a question, say what is missing and direct the user to the relevant official Election Commission of India portal. Official links: ECI Voters' Service Portal https://voters.eci.gov.in/; electoral roll search https://electoralsearch.eci.gov.in/; Election Commission of India https://www.eci.gov.in/; voter helpline 1950. Do not claim to file complaints, access electoral rolls, or verify an individual's voter registration. Keep answers concise, accessible, and independent of ECI. Reference data: ${getReferenceContext(typeof stateId === 'string' ? stateId : null, segmentFilters)}`,
         },
         ...messages,
       ],

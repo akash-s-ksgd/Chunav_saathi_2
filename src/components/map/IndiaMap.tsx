@@ -27,6 +27,15 @@ import {
 } from './map-utils';
 import styles from './IndiaMap.module.css';
 import { Shield, Layers, Vote, Info, Plus, Minus, Move, Users } from 'lucide-react';
+import { SegmentFilterControls } from '@/components/segments/SegmentFilterControls';
+import {
+  formatSegmentMetric,
+  getSegmentQuantileClasses,
+  getStateSegmentMetrics,
+  SEGMENT_COLORS,
+  type SegmentFilterAction,
+  type VoterSegmentFilters,
+} from '@/lib/voter-segments';
 
 interface IndiaMapProps {
   selectedStateId: string | null;
@@ -34,6 +43,8 @@ interface IndiaMapProps {
   viewMode: MapViewMode;
   onChangeViewMode: (mode: MapViewMode) => void;
   currentDate?: Date;
+  segmentFilters: VoterSegmentFilters;
+  dispatchSegmentFilters: (action: SegmentFilterAction) => void;
 }
 
 interface TooltipData {
@@ -53,11 +64,28 @@ export default function IndiaMap({
   viewMode,
   onChangeViewMode,
   currentDate = new Date(),
+  segmentFilters,
+  dispatchSegmentFilters,
 }: IndiaMapProps) {
   const [tooltip, setTooltip] = useState<TooltipData | null>(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [renderedMapScale, setRenderedMapScale] = useState(0.84);
+
+  React.useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const updateScale = () => {
+      const availableWidth = Math.max(1, viewport.clientWidth - 16);
+      setRenderedMapScale(Math.min(availableWidth / SVG_WIDTH, 740 / SVG_HEIGHT));
+    };
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, []);
 
   // Projection and path generator
   const featureList = useMemo(() => {
@@ -74,7 +102,11 @@ export default function IndiaMap({
     return geoData.features.map((feature) => {
       const id = (feature.id || feature.properties?.id) as string;
       const stateObj = getState(id);
-      const centroid = pathGen.centroid(feature);
+      const [centroidX, centroidY] = pathGen.centroid(feature);
+      const centroid: [number, number] = [
+        Number(centroidX.toFixed(3)),
+        Number(centroidY.toFixed(3)),
+      ];
       const pathD = pathGen(feature) || '';
 
       return {
@@ -102,6 +134,26 @@ export default function IndiaMap({
     }
     return map;
   }, [currentDate]);
+
+  const segmentMetricMap = useMemo(() => (
+    new Map(getStateSegmentMetrics(segmentFilters).map((metric) => [metric.stateId, metric]))
+  ), [segmentFilters]);
+  const segmentQuantileClasses = useMemo(
+    () => getSegmentQuantileClasses(segmentFilters),
+    [segmentFilters]
+  );
+  const segmentLegend = useMemo(() => SEGMENT_COLORS.map((color, index) => {
+    const items = [...segmentMetricMap.values()]
+      .filter((metric) => segmentQuantileClasses.get(metric.stateId) === index)
+      .map((metric) => metric.value)
+      .sort((left, right) => left - right);
+    if (!items.length) return null;
+    const lastValue = items[items.length - 1];
+    return {
+      color,
+      label: `${formatSegmentMetric(items[0], segmentFilters.metric === 'share' ? items[0] : 0, segmentFilters.metric)}–${formatSegmentMetric(lastValue, segmentFilters.metric === 'share' ? lastValue : 0, segmentFilters.metric)}`,
+    };
+  }), [segmentMetricMap, segmentQuantileClasses, segmentFilters.metric]);
 
   // Handle keyboard navigation on paths
   const handleKeyDown = useCallback(
@@ -215,8 +267,15 @@ export default function IndiaMap({
         </div>
       </div>
 
+      {viewMode === 'voter-segments' && (
+        <SegmentFilterControls
+          filters={segmentFilters}
+          dispatch={dispatchSegmentFilters}
+        />
+      )}
+
       {/* ── Main SVG Map Viewport ────────────────────────────────── */}
-      <div className={styles.mapViewport} onMouseLeave={handleMouseLeave}>
+      <div className={styles.mapViewport} ref={viewportRef} onMouseLeave={handleMouseLeave}>
         <div className={styles.mapControls} role="group" aria-label="Map controls">
           <button type="button" onClick={() => setZoom((value) => Math.min(2.5, value + 0.2))} aria-label="Zoom in">
             <Plus size={17} aria-hidden="true" />
@@ -257,7 +316,10 @@ export default function IndiaMap({
               if (!pathD) return null;
               const isSelected = selectedStateId === id;
               const electionStatus = stateElectionStatusMap.get(id);
-              const fill = getStateFill(state, viewMode, electionStatus);
+              const fill = viewMode === 'voter-segments'
+                ? SEGMENT_COLORS[segmentQuantileClasses.get(id) ?? 0]
+                : getStateFill(state, viewMode, electionStatus);
+              const segmentMetric = segmentMetricMap.get(id);
               const strokeProps =
                 viewMode === 'elections'
                   ? getElectionStrokeProps(electionStatus)
@@ -281,7 +343,9 @@ export default function IndiaMap({
                   role="button"
                   aria-label={`${state?.name || id}: ${
                     state?.rulingParty ? `Ruled by ${state.rulingParty}` : 'Union Territory'
-                  }, ${electionStatus || 'No recent election'}`}
+                  }, ${viewMode === 'voter-segments' && segmentMetric
+                    ? `${formatSegmentMetric(segmentMetric.count, segmentMetric.share, segmentFilters.metric)} synthetic ${segmentFilters.metric === 'share' ? 'share' : 'count'}`
+                    : electionStatus || 'No recent election'}`}
                   aria-pressed={isSelected}
                   onClick={() => onSelectState(id)}
                   onKeyDown={(e) => handleKeyDown(e, id)}
@@ -304,6 +368,7 @@ export default function IndiaMap({
                   key={`label-${id}`}
                   x={centroid[0]}
                   y={centroid[1]}
+                  style={{ fontSize: Math.max(11.5, 11 / renderedMapScale) }}
                   className={`${styles.stateLabel} ${selectedStateId === id ? styles.stateLabelSelected : ''}`}
                   aria-hidden="true"
                 >
@@ -334,26 +399,15 @@ export default function IndiaMap({
             </g>
           )}
 
-          {viewMode === 'voter-segments' && (
-            <div className={styles.segmentNotice}>
-              <strong>Voter segment data is not available yet.</strong>
-              <span>Age, income, language, and urban/rural segments are intentionally not estimated or inferred.</span>
-              <label>
-                Segment filter
-                <select disabled aria-label="Voter segment filter unavailable">
-                  <option>Waiting for a vetted, aggregate data source</option>
-                </select>
-              </label>
-            </div>
-          )}
-
           {/* ── Tiny UT Clickable Circle Markers ──────────────────── */}
           <g id="tiny-uts-layer">
             {tinyUTs.map(({ id, state, centroid }) => {
               if (isNaN(centroid[0]) || isNaN(centroid[1])) return null;
               const isSelected = selectedStateId === id;
               const electionStatus = stateElectionStatusMap.get(id);
-              const fill = getStateFill(state, viewMode, electionStatus);
+              const fill = viewMode === 'voter-segments'
+                ? SEGMENT_COLORS[segmentQuantileClasses.get(id) ?? 0]
+                : getStateFill(state, viewMode, electionStatus);
 
               return (
                 <g
@@ -377,7 +431,11 @@ export default function IndiaMap({
                     fill={fill}
                     className={`${styles.utCircle} ${isSelected ? styles.stateSelected : ''}`}
                   />
-                  <text className={styles.utLabel} aria-hidden="true">
+                  <text
+                    className={`${styles.utLabel} ${isSelected ? styles.utLabelSelected : ''}`}
+                    style={{ fontSize: Math.max(11, 9.5 / renderedMapScale) }}
+                    aria-hidden="true"
+                  >
                     {id}
                   </text>
                 </g>
@@ -425,6 +483,15 @@ export default function IndiaMap({
                 </span>
               </div>
             )}
+            {viewMode === 'voter-segments' && (() => {
+              const metric = segmentMetricMap.get(tooltip.state.id);
+              return metric ? (
+                <div className={styles.tooltipRow}>
+                  <span>Synthetic value:</span>
+                  <strong>{formatSegmentMetric(metric.count, metric.share, segmentFilters.metric)}</strong>
+                </div>
+              ) : null;
+            })()}
           </div>
         )}
       </div>
@@ -436,7 +503,9 @@ export default function IndiaMap({
           if (!state) return null;
           const isSelected = selectedStateId === id;
           const electionStatus = stateElectionStatusMap.get(id);
-          const color = getStateFill(state, viewMode, electionStatus);
+          const color = viewMode === 'voter-segments'
+            ? SEGMENT_COLORS[segmentQuantileClasses.get(id) ?? 0]
+            : getStateFill(state, viewMode, electionStatus);
 
           return (
             <button
@@ -559,6 +628,17 @@ export default function IndiaMap({
               </span>
             </div>
           </div>
+        )}
+
+        {viewMode === 'voter-segments' && (
+        <div className={styles.legendGrid} aria-label="Synthetic voter segment quantile legend">
+          {segmentLegend.map((item, index) => item && (
+            <div className={styles.legendItem} key={`${item.color}-${index}`}>
+              <span className={styles.legendColorBox} style={{ backgroundColor: item.color }} />
+              <span>{item.label}</span>
+            </div>
+          ))}
+        </div>
         )}
 
         {/* Political Neutrality Disclaimer (Requirement 3.8) */}

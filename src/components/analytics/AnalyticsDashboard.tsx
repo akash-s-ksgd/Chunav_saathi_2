@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Download, FilterX } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
+import { VoterSegmentDashboard } from './VoterSegmentDashboard';
+import type { VoterSegmentFilters } from '@/lib/voter-segments';
 import type { ComplaintCategory, ComplaintStatus, State } from '@/types';
 import styles from './AnalyticsDashboard.module.css';
 
@@ -57,7 +59,15 @@ function quoteCsv(value: string): string {
   return `"${value.replace(/"/g, '""')}"`;
 }
 
-export function AnalyticsDashboard({ initialFilters, states }: { initialFilters: AnalyticsFilters; states: State[] }) {
+export function AnalyticsDashboard({
+  initialFilters,
+  initialSegmentFilters,
+  states,
+}: {
+  initialFilters: AnalyticsFilters;
+  initialSegmentFilters: VoterSegmentFilters;
+  states: State[];
+}) {
   const { user, loading: authLoading } = useAuth();
   const [filters, setFilters] = useState(initialFilters);
   const [result, setResult] = useState<AnalyticsResult | null>(null);
@@ -65,6 +75,9 @@ export function AnalyticsDashboard({ initialFilters, states }: { initialFilters:
   const [error, setError] = useState('');
   const [authError, setAuthError] = useState('');
   const [retry, setRetry] = useState(0);
+  const segmentDashboard = (
+    <VoterSegmentDashboard initialFilters={initialSegmentFilters} states={states} />
+  );
 
   useEffect(() => {
     updateQuery(filters);
@@ -152,43 +165,43 @@ export function AnalyticsDashboard({ initialFilters, states }: { initialFilters:
   }
 
   if (authLoading) {
-    return <div className={styles.stateMessage} role="status">Checking your sign-in…</div>;
+    return (
+      <div className={styles.dashboard}>
+        {segmentDashboard}
+        <div className={styles.stateMessage} role="status">Checking your sign-in…</div>
+      </div>
+    );
   }
 
   if (!user) {
     return (
-      <section className={styles.stateMessage}>
-        <h2>Sign in to view your analytics</h2>
-        <p>Your complaint activity is private and is only available to you after signing in with a verified account.</p>
-        <Link href="/login?returnTo=%2Fanalytics">Sign in</Link>
-      </section>
+      <div className={styles.dashboard}>
+        {segmentDashboard}
+        <section className={styles.stateMessage}>
+          <h2>Sign in to view your complaint analytics</h2>
+          <p>Your complaint activity is private and is only available to you after signing in with a verified account.</p>
+          <Link href="/login?returnTo=%2Fanalytics">Sign in</Link>
+        </section>
+      </div>
     );
   }
 
   if (authError) {
     return (
-      <section className={styles.stateMessage} role="alert">
-        <h2>Verified sign-in required</h2>
-        <p>{authError}</p>
-        <Link href="/login?returnTo=%2Fanalytics">Continue to sign in</Link>
-      </section>
+      <div className={styles.dashboard}>
+        {segmentDashboard}
+        <section className={styles.stateMessage} role="alert">
+          <h2>Verified sign-in required</h2>
+          <p>{authError}</p>
+          <Link href="/login?returnTo=%2Fanalytics">Continue to sign in</Link>
+        </section>
+      </div>
     );
   }
 
   return (
     <div className={styles.dashboard}>
-      <section className={styles.demographics}>
-        <div>
-          <h2>Voter segment filters</h2>
-          <p>Age, income, language-group, and urban/rural breakdowns are unavailable: this app has no verified aggregate dataset for these segments.</p>
-        </div>
-        <div className={styles.unavailableFilters} aria-label="Unavailable voter segment filters">
-          <label>Age group<select disabled><option>Unavailable</option></select></label>
-          <label>Income<select disabled><option>Unavailable</option></select></label>
-          <label>Language group<select disabled><option>Unavailable</option></select></label>
-          <label>Area type<select disabled><option>Unavailable</option></select></label>
-        </div>
-      </section>
+      {segmentDashboard}
 
       <section className={styles.panel} aria-labelledby="complaint-filters-title">
         <div className={styles.panelTitle}>

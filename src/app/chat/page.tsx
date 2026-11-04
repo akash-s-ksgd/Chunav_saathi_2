@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { MessageSquareText } from 'lucide-react';
 import { ChatExperience } from '@/components/chat/ChatExperience';
 import { states } from '@/lib/data';
+import { parseVoterSegmentFilters } from '@/lib/voter-segments';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -12,11 +13,17 @@ export const metadata: Metadata = {
 export default async function ChatPage({
   searchParams,
 }: {
-  searchParams: Promise<{ state?: string | string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
   const value = Array.isArray(params.state) ? params.state[0] : params.state;
   const initialStateId = value && states.some((state) => state.id === value) ? value : '';
+  const segmentFilters = parseVoterSegmentFilters({
+    get(key) {
+      const value = params[key];
+      return typeof value === 'string' ? value : null;
+    },
+  });
 
   return (
     <main className={styles.page}>
@@ -28,7 +35,11 @@ export default async function ChatPage({
           <span>Neutral answers grounded in this app&apos;s reference data.</span>
         </div>
       </header>
-      <ChatExperience states={states} initialStateId={initialStateId} />
+      <ChatExperience
+        states={states}
+        initialStateId={initialStateId}
+        segmentFilters={segmentFilters}
+      />
     </main>
   );
 }

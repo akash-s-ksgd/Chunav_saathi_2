@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUp, Bot, RotateCcw } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 import { containsEpicLikeNumber } from '@/lib/epic-validation';
+import type { VoterSegmentFilters } from '@/lib/voter-segments';
 import type { State } from '@/types';
 import styles from './ChatExperience.module.css';
 
@@ -17,10 +18,16 @@ interface Message {
 interface ChatExperienceProps {
   states: State[];
   initialStateId: string;
+  segmentFilters?: VoterSegmentFilters;
   compact?: boolean;
 }
 
-export function ChatExperience({ states, initialStateId, compact = false }: ChatExperienceProps) {
+export function ChatExperience({
+  states,
+  initialStateId,
+  segmentFilters,
+  compact = false,
+}: ChatExperienceProps) {
   const { user, profile, updateProfile, loading: authLoading } = useAuth();
   const [selectedState, setSelectedState] = useState(initialStateId);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -60,8 +67,9 @@ export function ChatExperience({ states, initialStateId, compact = false }: Chat
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: conversation.slice(-12).map(({ role, content }) => ({ role, content })),
+          messages: conversation.slice(-20).map(({ role, content }) => ({ role, content })),
           stateId: selectedState || null,
+          segmentFilters,
         }),
       });
 

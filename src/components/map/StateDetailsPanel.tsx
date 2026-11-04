@@ -32,6 +32,12 @@ import {
   MapPin,
   Clock,
 } from 'lucide-react';
+import {
+  formatSegmentMetric,
+  getStateSegmentMetrics,
+  SYNTHETIC_DATA_NOTICE,
+  type VoterSegmentFilters,
+} from '@/lib/voter-segments';
 import styles from './StateDetailsPanel.module.css';
 
 interface StateDetailsPanelProps {
@@ -39,6 +45,8 @@ interface StateDetailsPanelProps {
   onClose: () => void;
   currentDate?: Date;
   isMobile?: boolean;
+  segmentFilters: VoterSegmentFilters;
+  showSegmentData: boolean;
 }
 
 export default function StateDetailsPanel({
@@ -46,6 +54,8 @@ export default function StateDetailsPanel({
   onClose,
   currentDate = new Date(),
   isMobile = false,
+  segmentFilters,
+  showSegmentData,
 }: StateDetailsPanelProps) {
   const state = useMemo(() => {
     return stateId ? getState(stateId) : null;
@@ -71,6 +81,9 @@ export default function StateDetailsPanel({
   const partyDisplayColor = useMemo(() => {
     return state?.rulingParty ? getPartyColor(state.rulingParty) : DEFAULT_PARTY_COLOR;
   }, [state]);
+  const segmentMetric = useMemo(() => (
+    stateId ? getStateSegmentMetrics(segmentFilters).find((metric) => metric.stateId === stateId) : undefined
+  ), [segmentFilters, stateId]);
 
   if (!state) return null;
 
@@ -79,6 +92,19 @@ export default function StateDetailsPanel({
       <Link href={`/states/${state.id}`} className={styles.statePageLink}>
         View {state.name} state page
       </Link>
+
+      {showSegmentData && segmentMetric && (
+        <div className={styles.section}>
+          <span className={styles.sectionTitle}>Voter segment demo</span>
+          <div className={styles.infoCard}>
+            <strong>{formatSegmentMetric(segmentMetric.count, segmentMetric.share, segmentFilters.metric)}</strong>
+            <span className={styles.value}>
+              {segmentFilters.metric === 'share' ? 'Share of synthetic electors' : 'Synthetic elector count'}
+            </span>
+            <span className={styles.disclaimerText}>{SYNTHETIC_DATA_NOTICE}</span>
+          </div>
+        </div>
+      )}
 
       {/* ── Governance & Leadership Section ──────────────────────── */}
       <div className={styles.section}>

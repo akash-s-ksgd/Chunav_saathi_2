@@ -5,6 +5,7 @@ import { MessageCircle, X } from 'lucide-react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { ChatExperience } from '@/components/chat/ChatExperience';
 import { states } from '@/lib/data';
+import { parseVoterSegmentFilters } from '@/lib/voter-segments';
 import styles from './ChatWidget.module.css';
 
 export function ChatWidget({ initialStateId }: { initialStateId: string }) {
@@ -15,6 +16,7 @@ export function ChatWidget({ initialStateId }: { initialStateId: string }) {
   const routeStateId = pathname.startsWith('/states/') ? routeSegments[routeSegments.length - 1] : null;
   const mapStateId = pathname === '/map' ? searchParams.get('state') : null;
   const selectedStateId = routeStateId || mapStateId || initialStateId;
+  const segmentFilters = parseVoterSegmentFilters(searchParams);
 
   if (pathname === '/chat') return null;
 
@@ -26,7 +28,13 @@ export function ChatWidget({ initialStateId }: { initialStateId: string }) {
             <strong>Ask AI</strong>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant"><X size={19} /></button>
           </header>
-          <ChatExperience key={selectedStateId} states={states} initialStateId={selectedStateId} compact />
+          <ChatExperience
+            key={selectedStateId}
+            states={states}
+            initialStateId={selectedStateId}
+            segmentFilters={segmentFilters}
+            compact
+          />
         </section>
       )}
       <button
