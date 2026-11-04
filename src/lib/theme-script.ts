@@ -9,6 +9,9 @@ export const themeScript = `
 (function() {
   try {
     var stored = localStorage.getItem('cs-theme-v1');
+    if (stored === '"dark"' || stored === '"light"' || stored === '"system"') {
+      stored = stored.slice(1, -1);
+    }
     var theme = 'light';
     if (stored === 'dark' || stored === 'light') {
       theme = stored;

@@ -43,6 +43,8 @@ export default async function MapPage({
         initialViewMode={initialViewMode}
         initialStateId={initialStateId}
         initialSegmentFilters={initialSegmentFilters}
+        preferInitialViewMode={viewParam !== undefined}
+        preferInitialStateId={stateParam !== undefined}
       />
     </main>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useReducer } from 'react';
 import Link from 'next/link';
 import { CalendarDays, Clock3, ExternalLink, Search } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -15,6 +15,15 @@ export interface ElectionFilters {
   year: string;
   state: string;
   query: string;
+}
+
+type ElectionFilterAction =
+  | { type: 'replace'; filters: ElectionFilters }
+  | { type: 'clear' };
+
+function electionFilterReducer(state: ElectionFilters, action: ElectionFilterAction): ElectionFilters {
+  if (action.type === 'clear') return { status: '', year: '', state: '', query: '' };
+  return action.filters;
 }
 
 interface ElectionListProps {
@@ -130,9 +139,16 @@ function ElectionCard({ election, state, now }: { election: ElectionWithStatus; 
   );
 }
 
-export function ElectionList({ elections, states, now, initialFilters }: ElectionListProps) {
-  const [filters, setFilters] = useState(initialFilters);
+export function ElectionList({
+  elections,
+  states,
+  now,
+  initialFilters,
+}: ElectionListProps) {
+  // Election filters change together and are mirrored to the URL as one shareable selection.
+  const [filters, dispatchFilters] = useReducer(electionFilterReducer, initialFilters);
   const years = useMemo(() => [...new Set(elections.map((election) => election.year))].sort((a, b) => a - b), [elections]);
+  // Keep the lookup and filtered rows derived rather than maintaining duplicate state.
   const stateMap = useMemo(() => new Map(states.map((state) => [state.id, state])), [states]);
 
   const filtered = useMemo(() => elections.filter((election) => {
@@ -145,12 +161,13 @@ export function ElectionList({ elections, states, now, initialFilters }: Electio
   }), [elections, filters, stateMap]);
 
   function changeFilters(next: ElectionFilters) {
-    setFilters(next);
+    dispatchFilters({ type: 'replace', filters: next });
     updateQuery(next);
   }
 
   function clearFilters() {
-    changeFilters({ status: '', year: '', state: '', query: '' });
+    dispatchFilters({ type: 'clear' });
+    updateQuery({ status: '', year: '', state: '', query: '' });
   }
 
   return (

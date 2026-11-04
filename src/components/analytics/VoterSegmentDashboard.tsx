@@ -53,6 +53,7 @@ export function VoterSegmentDashboard({
 
   useEffect(() => updateSegmentQuery(filters), [filters]);
 
+  // Chart and table data stay derived from one reducer-owned filter selection.
   const comparison = useMemo(() => (
     getStateSegmentMetrics(filters).sort((left, right) => left.stateId.localeCompare(right.stateId))
   ), [filters]);

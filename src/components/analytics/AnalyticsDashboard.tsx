@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useReducer, useState } from 'react';
 import Link from 'next/link';
 import { Download, FilterX } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
@@ -15,6 +15,15 @@ export interface AnalyticsFilters {
   state: string;
   from: string;
   to: string;
+}
+
+type AnalyticsFilterAction =
+  | { type: 'set'; key: keyof AnalyticsFilters; value: string }
+  | { type: 'clear' };
+
+function analyticsFilterReducer(state: AnalyticsFilters, action: AnalyticsFilterAction): AnalyticsFilters {
+  if (action.type === 'clear') return { status: '', category: '', state: '', from: '', to: '' };
+  return { ...state, [action.key]: action.value };
 }
 
 interface AnalyticsResult {
@@ -69,7 +78,8 @@ export function AnalyticsDashboard({
   states: State[];
 }) {
   const { user, loading: authLoading } = useAuth();
-  const [filters, setFilters] = useState(initialFilters);
+  // Complaint filters are a single shareable selection, so updates use one reducer.
+  const [filters, dispatchFilters] = useReducer(analyticsFilterReducer, initialFilters);
   const [result, setResult] = useState<AnalyticsResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -117,6 +127,7 @@ export function AnalyticsDashboard({
     return () => controller.abort();
   }, [authLoading, user, filters, retry]);
 
+  // KPI inputs are derived from the current API result instead of stored separately.
   const categoryCounts = useMemo(() => categories.map(({ value, label }) => ({
     label,
     count: result?.complaints.filter((complaint) => complaint.category === value).length ?? 0,
@@ -127,14 +138,14 @@ export function AnalyticsDashboard({
     setLoading(true);
     setError('');
     setAuthError('');
-    setFilters((current) => ({ ...current, [key]: value }));
+    dispatchFilters({ type: 'set', key, value });
   }
 
   function clearFilters() {
     setLoading(true);
     setError('');
     setAuthError('');
-    setFilters({ status: '', category: '', state: '', from: '', to: '' });
+    dispatchFilters({ type: 'clear' });
   }
 
   function retryRequest() {

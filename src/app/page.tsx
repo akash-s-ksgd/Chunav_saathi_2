@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import Link from 'next/link';
 import { ArrowRight, BookOpenCheck, MessageCircle, Newspaper, Search, ShieldCheck } from 'lucide-react';
-import MapSection from '@/components/map/MapSection';
-import { NewsFeed } from '@/components/news/NewsFeed';
+import { HomeExplorer } from '@/components/home/HomeExplorer';
 import { states, parties, elections } from '@/lib/data';
 import styles from './page.module.css';
 
@@ -82,31 +81,13 @@ export default async function HomePage({
         <p>Bundled reference data; includes {elections.filter((election) => election.isDemo).length} Demo election. Not a live ECI feed.</p>
       </section>
 
-      <div className={styles.exploreGrid}>
-        <section className={styles.mapSection} aria-labelledby="map-heading">
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.kicker}>Explore</p>
-              <h2 id="map-heading">India election map &amp; timeline</h2>
-            </div>
-            <Link href="/map">Map details <ArrowRight size={15} aria-hidden="true" /></Link>
-          </div>
-          <MapSection initialDate={new Date()} initialViewMode={initialViewMode} initialStateId={initialStateId} />
-        </section>
-
-        <aside className={styles.homeSidebar} aria-label="Headlines and election assistant">
-          <article className={styles.teaserCard}>
-            <div className={styles.teaserTitle}><MessageCircle size={19} aria-hidden="true" /><h2>Ask about elections</h2></div>
-            <p>Get help understanding the state and election reference data available in ChunavSaathi.</p>
-            <Link href="/chat">Open the assistant <ArrowRight size={15} aria-hidden="true" /></Link>
-          </article>
-          <article className={styles.teaserCard}>
-            <div className={styles.teaserTitle}><Newspaper size={19} aria-hidden="true" /><h2>Headlines</h2></div>
-            <NewsFeed states={states} compact />
-            <Link href="/news">View all headlines <ArrowRight size={15} aria-hidden="true" /></Link>
-          </article>
-        </aside>
-      </div>
+      <HomeExplorer
+        states={states}
+        initialViewMode={initialViewMode}
+        initialStateId={initialStateId}
+        preferInitialViewMode={viewParam !== undefined}
+        preferInitialStateId={stateParam !== undefined}
+      />
 
       <section className={styles.actionHub} aria-labelledby="action-heading">
         <div className={styles.sectionHeading}>

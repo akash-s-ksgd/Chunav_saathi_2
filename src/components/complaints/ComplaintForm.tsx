@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useReducer, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import type { Complaint, ComplaintCategory, State } from '@/types';
@@ -15,6 +15,33 @@ const categories: Array<{ value: ComplaintCategory; label: string }> = [
   { value: 'other', label: 'Other' },
 ];
 
+interface ComplaintFormState {
+  category: ComplaintCategory;
+  stateId: string;
+  district: string;
+  description: string;
+  saving: boolean;
+  error: string;
+}
+
+type ComplaintFormAction =
+  | { type: 'field'; field: 'category'; value: ComplaintCategory }
+  | { type: 'field'; field: 'stateId' | 'district' | 'description'; value: string }
+  | { type: 'saving'; value: boolean }
+  | { type: 'error'; value: string };
+
+function complaintFormReducer(state: ComplaintFormState, action: ComplaintFormAction): ComplaintFormState {
+  switch (action.type) {
+    case 'field':
+      if (action.field === 'category') return { ...state, category: action.value };
+      return { ...state, [action.field]: action.value };
+    case 'saving':
+      return { ...state, saving: action.value };
+    case 'error':
+      return { ...state, error: action.value };
+  }
+}
+
 interface ComplaintFormProps {
   states: State[];
   complaintId?: string;
@@ -25,17 +52,21 @@ interface ComplaintFormProps {
 export function ComplaintForm({ states, complaintId, initialComplaint, onSaved }: ComplaintFormProps) {
   const router = useRouter();
   const submission = useRef<{ fingerprint: string; key: string } | null>(null);
-  const [category, setCategory] = useState<ComplaintCategory>(initialComplaint?.category ?? 'other');
-  const [stateId, setStateId] = useState(initialComplaint?.stateId ?? '');
-  const [district, setDistrict] = useState(initialComplaint?.district ?? '');
-  const [description, setDescription] = useState(initialComplaint?.description ?? '');
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
+  // Keep the complaint draft and submission state in one reducer to avoid partial updates.
+  const [form, dispatch] = useReducer(complaintFormReducer, {
+    category: initialComplaint?.category ?? 'other',
+    stateId: initialComplaint?.stateId ?? '',
+    district: initialComplaint?.district ?? '',
+    description: initialComplaint?.description ?? '',
+    saving: false,
+    error: '',
+  });
+  const { category, stateId, district, description, saving, error } = form;
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSaving(true);
-    setError('');
+    dispatch({ type: 'saving', value: true });
+    dispatch({ type: 'error', value: '' });
     try {
       const fields = { category, stateId, district, description };
       const fingerprint = JSON.stringify(fields);
@@ -57,9 +88,12 @@ export function ComplaintForm({ states, complaintId, initialComplaint, onSaved }
       if (onSaved) onSaved(body.complaint);
       else router.push(`/complaints/${encodeURIComponent(body.complaint.id)}`);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Your complaint could not be submitted. Please try again.');
+      dispatch({
+        type: 'error',
+        value: cause instanceof Error ? cause.message : 'Your complaint could not be submitted. Please try again.',
+      });
     } finally {
-      setSaving(false);
+      dispatch({ type: 'saving', value: false });
     }
   }
 
@@ -67,21 +101,21 @@ export function ComplaintForm({ states, complaintId, initialComplaint, onSaved }
     <form className={styles.form} onSubmit={submit}>
       {complaintId && <h2 className={styles.formTitle}>Edit pending complaint</h2>}
       <label className={styles.field}>Category
-        <select required value={category} onChange={(event) => setCategory(event.target.value as ComplaintCategory)}>
+        <select required value={category} onChange={(event) => dispatch({ type: 'field', field: 'category', value: event.target.value as ComplaintCategory })}>
           {categories.map((item) => <option value={item.value} key={item.value}>{item.label}</option>)}
         </select>
       </label>
       <label className={styles.field}>State or union territory
-        <select required value={stateId} onChange={(event) => setStateId(event.target.value)}>
+        <select required value={stateId} onChange={(event) => dispatch({ type: 'field', field: 'stateId', value: event.target.value })}>
           <option value="">Select a state or UT</option>
           {states.map((state) => <option value={state.id} key={state.id}>{state.name}</option>)}
         </select>
       </label>
       <label className={styles.field}>District
-        <input required value={district} maxLength={100} onChange={(event) => setDistrict(event.target.value)} placeholder="Enter district" />
+        <input required value={district} maxLength={100} onChange={(event) => dispatch({ type: 'field', field: 'district', value: event.target.value })} placeholder="Enter district" />
       </label>
       <label className={styles.field}>What happened?
-        <textarea required minLength={10} maxLength={5000} rows={7} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Describe the issue without including unnecessary personal information." />
+        <textarea required minLength={10} maxLength={5000} rows={7} value={description} onChange={(event) => dispatch({ type: 'field', field: 'description', value: event.target.value })} placeholder="Describe the issue without including unnecessary personal information." />
         <span className={styles.hint}>{description.length}/5000 characters (minimum 10)</span>
       </label>
       {error && <p className={styles.error} role="alert">{error}</p>}

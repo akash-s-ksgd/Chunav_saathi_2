@@ -22,32 +22,80 @@ import {
   voterSegmentFilterReducer,
   type VoterSegmentFilters,
 } from '@/lib/voter-segments';
+import { states } from '@/lib/data';
+import { usePersistentState } from '@/lib/use-persistent-state';
 import styles from './MapSection.module.css';
 
 const VIEW_STORAGE_KEY = 'chunav_map_view_v1';
 const STATE_STORAGE_KEY = 'chunav_selected_state_v1';
+const mapViewModes: MapViewMode[] = ['ruling-party', 'alliance', 'elections', 'voter-segments'];
+
+function isMapViewMode(value: unknown): value is MapViewMode {
+  return typeof value === 'string' && mapViewModes.includes(value as MapViewMode);
+}
+
+function isSelectedStateId(value: unknown): value is string | null {
+  return value === null || (typeof value === 'string' && states.some((state) => state.id === value));
+}
 
 export default function MapSection({
   initialDate = new Date(),
   initialViewMode = 'ruling-party',
   initialStateId = null,
   initialSegmentFilters = DEFAULT_SEGMENT_FILTERS,
+  preferInitialViewMode = false,
+  preferInitialStateId = false,
+  selectedStateId: controlledSelectedStateId,
+  onSelectedStateChange,
 }: {
   initialDate?: Date;
   initialViewMode?: MapViewMode;
   initialStateId?: string | null;
   initialSegmentFilters?: VoterSegmentFilters;
+  preferInitialViewMode?: boolean;
+  preferInitialStateId?: boolean;
+  selectedStateId?: string | null;
+  onSelectedStateChange?: (stateId: string | null) => void;
 }) {
-  const [viewMode, setViewMode] = useState<MapViewMode>(initialViewMode);
-  const [selectedStateId, setSelectedStateId] = useState<string | null>(initialStateId);
+  // The URL wins for shared links; otherwise restore the user's last map selection.
+  const [viewMode, setViewMode] = usePersistentState(
+    VIEW_STORAGE_KEY,
+    initialViewMode,
+    isMapViewMode,
+    !preferInitialViewMode
+  );
+  const [storedSelectedStateId, setStoredSelectedStateId] = usePersistentState(
+    STATE_STORAGE_KEY,
+    initialStateId,
+    isSelectedStateId,
+    !preferInitialStateId
+  );
+  const selectedStateId = controlledSelectedStateId === undefined
+    ? storedSelectedStateId
+    : controlledSelectedStateId;
   const [currentDate, setCurrentDate] = useState<Date>(() => (
     process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
       ? new Date('2026-11-03T12:00:00')
       : initialDate
   ));
-  const [sideTab, setSideTab] = useState<'details' | 'timeline'>(initialStateId ? 'details' : 'timeline');
+  const [sideTab, setSideTab] = useState<'details' | 'timeline' | null>(null);
+  const activeSideTab = sideTab ?? (selectedStateId ? 'details' : 'timeline');
   const [isMobile, setIsMobile] = useState<boolean>(false);
+  // Related segment filters update atomically and are shared by map and details views.
   const [segmentFilters, dispatchSegmentFilters] = useReducer(voterSegmentFilterReducer, initialSegmentFilters);
+
+  const updateSelectedState = useCallback((stateId: string | null) => {
+    if (controlledSelectedStateId === undefined) setStoredSelectedStateId(stateId);
+    onSelectedStateChange?.(stateId);
+  }, [controlledSelectedStateId, onSelectedStateChange, setStoredSelectedStateId]);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('view', viewMode);
+    if (selectedStateId) url.searchParams.set('state', selectedStateId);
+    else url.searchParams.delete('state');
+    window.history.replaceState({}, '', url.toString());
+  }, [selectedStateId, viewMode]);
 
   // Detect mobile viewport (< 1024px)
   useEffect(() => {
@@ -76,54 +124,28 @@ export default function MapSection({
     window.history.replaceState({}, '', url.toString());
   }, [segmentFilters]);
 
-  // Sync state changes to URL query parameters & localStorage (Q15)
-  const updateUrlAndStorage = useCallback((newView: MapViewMode, newState: string | null) => {
-    try {
-      localStorage.setItem(VIEW_STORAGE_KEY, newView);
-      if (newState) {
-        localStorage.setItem(STATE_STORAGE_KEY, newState);
-      } else {
-        localStorage.removeItem(STATE_STORAGE_KEY);
-      }
-
-      const url = new URL(window.location.href);
-      url.searchParams.set('view', newView);
-      if (newState) {
-        url.searchParams.set('state', newState);
-      } else {
-        url.searchParams.delete('state');
-      }
-      window.history.replaceState({}, '', url.toString());
-    } catch {
-      // Ignore localStorage/URL errors
-    }
-  }, []);
-
   const handleSelectState = useCallback(
     (stateId: string) => {
       const next = stateId ? stateId : null;
-      setSelectedStateId(next);
+      updateSelectedState(next);
       if (next) {
         setSideTab('details');
       }
-      updateUrlAndStorage(viewMode, next);
     },
-    [viewMode, updateUrlAndStorage]
+    [updateSelectedState]
   );
 
   const handleChangeViewMode = useCallback(
     (mode: MapViewMode) => {
       setViewMode(mode);
-      updateUrlAndStorage(mode, selectedStateId);
     },
-    [selectedStateId, updateUrlAndStorage]
+    [setViewMode]
   );
 
   const handleCloseDetails = useCallback(() => {
-    setSelectedStateId(null);
+    updateSelectedState(null);
     setSideTab('timeline');
-    updateUrlAndStorage(viewMode, null);
-  }, [viewMode, updateUrlAndStorage]);
+  }, [updateSelectedState]);
 
   return (
     <section className={styles.section} aria-label="Electoral map and live status">
@@ -154,9 +176,9 @@ export default function MapSection({
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={sideTab === 'details'}
+                  aria-selected={activeSideTab === 'details'}
                   className={`${styles.sideTabBtn} ${
-                    sideTab === 'details' ? styles.sideTabBtnActive : ''
+                    activeSideTab === 'details' ? styles.sideTabBtnActive : ''
                   }`}
                   onClick={() => setSideTab('details')}
                 >
@@ -166,9 +188,9 @@ export default function MapSection({
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={sideTab === 'timeline'}
+                  aria-selected={activeSideTab === 'timeline'}
                   className={`${styles.sideTabBtn} ${
-                    sideTab === 'timeline' ? styles.sideTabBtnActive : ''
+                    activeSideTab === 'timeline' ? styles.sideTabBtnActive : ''
                   }`}
                   onClick={() => setSideTab('timeline')}
                 >
@@ -179,7 +201,7 @@ export default function MapSection({
             )}
 
             {/* Render Details Panel or Timeline */}
-            {selectedStateId && sideTab === 'details' ? (
+            {selectedStateId && activeSideTab === 'details' ? (
               <StateDetailsPanel
                 stateId={selectedStateId}
                 onClose={handleCloseDetails}

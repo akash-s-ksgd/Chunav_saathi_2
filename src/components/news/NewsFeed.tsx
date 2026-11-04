@@ -17,6 +17,8 @@ interface NewsResponse {
 interface NewsFeedProps {
   states: Pick<State, 'id' | 'name'>[];
   initialStateId?: string | null;
+  selectedStateId?: string | null;
+  onSelectedStateChange?: (stateId: string | null) => void;
   compact?: boolean;
 }
 
@@ -49,9 +51,21 @@ function relativeTime(value: string): string {
   return formatter.format(Math.round(hours / 24), 'day');
 }
 
-export function NewsFeed({ states, initialStateId = null, compact = false }: NewsFeedProps) {
-  const [scope, setScope] = useState<'india' | 'state'>(initialStateId ? 'state' : 'india');
-  const [stateId, setStateId] = useState(initialStateId ?? '');
+export function NewsFeed({
+  states,
+  initialStateId = null,
+  selectedStateId: controlledSelectedStateId,
+  onSelectedStateChange,
+  compact = false,
+}: NewsFeedProps) {
+  const [localStateId, setLocalStateId] = useState(initialStateId ?? '');
+  const stateId = controlledSelectedStateId === undefined
+    ? localStateId
+    : controlledSelectedStateId ?? '';
+  const [scopeChoice, setScopeChoice] = useState<{ stateId: string; scope: 'india' | 'state' } | null>(null);
+  const scope = scopeChoice?.stateId === stateId
+    ? scopeChoice.scope
+    : stateId ? 'state' : 'india';
   const [expanded, setExpanded] = useState(compact);
   const [hasBeenVisible, setHasBeenVisible] = useState(!compact);
   const rootRef = useRef<HTMLElement | null>(null);
@@ -89,17 +103,26 @@ export function NewsFeed({ states, initialStateId = null, compact = false }: New
   );
   const selectedState = states.find((state) => state.id === stateId);
 
+  function changeState(nextStateId: string) {
+    if (controlledSelectedStateId === undefined) setLocalStateId(nextStateId);
+    onSelectedStateChange?.(nextStateId || null);
+  }
+
   const content = (
     <>
       <div className={styles.controls}>
         <div className={styles.tabs} role="group" aria-label="Headline region">
-          <button type="button" aria-pressed={scope === 'india'} onClick={() => setScope('india')}>
+          <button
+            type="button"
+            aria-pressed={scope === 'india'}
+            onClick={() => setScopeChoice({ stateId, scope: 'india' })}
+          >
             All India
           </button>
           <button
             type="button"
             aria-pressed={scope === 'state'}
-            onClick={() => setScope('state')}
+            onClick={() => setScopeChoice({ stateId, scope: 'state' })}
             disabled={!stateId}
           >
             Selected state
@@ -109,10 +132,7 @@ export function NewsFeed({ states, initialStateId = null, compact = false }: New
           <span>State or Union Territory</span>
           <select
             value={stateId}
-            onChange={(event) => {
-              setStateId(event.target.value);
-              if (event.target.value) setScope('state');
-            }}
+            onChange={(event) => changeState(event.target.value)}
           >
             <option value="">Choose a state</option>
             {states.map((state) => <option key={state.id} value={state.id}>{state.name}</option>)}

@@ -38,7 +38,12 @@ export default async function ElectionsPage({
         <h1>Election calendar</h1>
         <p>Statuses are computed from the listed date windows. Unless marked otherwise, these are expected windows and have not been announced by ECI.</p>
       </header>
-      <ElectionList elections={getElectionsWithStatus(now)} states={states} now={now} initialFilters={initialFilters} />
+      <ElectionList
+        elections={getElectionsWithStatus(now)}
+        states={states}
+        now={now}
+        initialFilters={initialFilters}
+      />
     </main>
   );
 }

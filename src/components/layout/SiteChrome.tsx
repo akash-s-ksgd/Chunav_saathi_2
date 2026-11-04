@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
+import { ThemeProvider, useTheme } from '@/lib/theme-context';
 import { ChatWidget } from '@/components/chat/ChatWidget';
 import styles from './SiteChrome.module.css';
 
@@ -66,8 +67,17 @@ function OnboardingTracker() {
 }
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider>
+      <SiteChromeContent>{children}</SiteChromeContent>
+    </ThemeProvider>
+  );
+}
+
+function SiteChromeContent({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { user, isAdmin, loading, signOut, profile } = useAuth();
+  const { theme, setTheme } = useTheme();
 
   async function handleSignOut() {
     await signOut();
@@ -136,6 +146,17 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           <div className={styles.footerBrand}>
             <strong>ChunavSaathi</strong>
             <p>Independent civic information for voters. Not affiliated with the Election Commission of India.</p>
+            <label className={styles.themeControl}>
+              Theme
+              <select
+                value={theme}
+                onChange={(event) => setTheme(event.target.value as 'system' | 'light' | 'dark')}
+              >
+                <option value="system">System preference</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
           </div>
           <div>
             <h2>Explore</h2>
