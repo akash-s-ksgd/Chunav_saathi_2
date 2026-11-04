@@ -12,8 +12,8 @@
   left: 0.5rem;
   transform: translateY(-160%);
   padding: 0.65rem 1rem;
-  color: #fff;
-  background: #7c2d12;
+  color: var(--color-text-on-primary);
+  background: var(--color-primary-hover);
   border-radius: var(--radius-md);
 }
 
@@ -52,9 +52,9 @@
   height: 2.5rem;
   display: grid;
   place-items: center;
-  border: 2px solid #9a3412;
+  border: 2px solid var(--color-primary);
   border-radius: 50%;
-  color: #9a3412;
+  color: var(--color-primary);
   font-size: 0.8rem;
   font-weight: 800;
 }
@@ -71,7 +71,7 @@
 .brandText small {
   margin-top: 0.2rem;
   color: var(--color-text-secondary);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .desktopNav {
@@ -97,7 +97,12 @@
 .desktopNav a:hover,
 .mobileNav a:hover,
 .activeLink {
-  color: #9a3412 !important;
+  color: var(--color-primary) !important;
+}
+
+.mobileNav .activeLink {
+  background: var(--color-primary-bg);
+  box-shadow: inset 0 3px 0 var(--color-primary);
 }
 
 .account {
@@ -118,15 +123,15 @@
   align-items: center;
   justify-content: center;
   padding: 0 1rem;
-  color: #fff;
-  background: #9a3412;
+  color: var(--color-text-on-primary);
+  background: var(--color-primary);
   border-radius: var(--radius-md);
   font-weight: 700;
 }
 
 .signIn:hover {
-  color: #fff;
-  background: #7c2d12;
+  color: var(--color-text-on-primary);
+  background: var(--color-primary-hover);
 }
 
 .userMenu {
@@ -151,8 +156,8 @@
   height: 2.25rem;
   display: grid;
   place-items: center;
-  color: #fff;
-  background: #9a3412;
+  color: var(--color-text-on-primary);
+  background: var(--color-primary);
   border-radius: 50%;
   font-weight: 700;
 }
@@ -239,11 +244,11 @@
 }
 
 .footerGrid a {
-  min-height: 2rem;
+  min-height: 44px;
 }
 
 .footerGrid a:hover {
-  color: #7c2d12;
+  color: var(--color-link-hover);
 }
 
 .footerBrand strong {
@@ -274,22 +279,46 @@
   }
 
   .mobileNav {
+    position: fixed;
+    z-index: 25;
+    right: 0;
+    bottom: 0;
+    left: 0;
     display: flex;
-    gap: var(--space-5);
+    gap: 0;
     overflow-x: auto;
-    padding: 0 var(--space-4);
+    padding: 0 0 env(safe-area-inset-bottom);
+    background: var(--color-surface);
     border-top: 1px solid var(--color-border);
-    scrollbar-width: thin;
+    box-shadow: var(--shadow-md);
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  .mobileNav::-webkit-scrollbar {
+    display: none;
   }
 
   .mobileNav a {
-    min-height: 2.75rem;
+    flex: 0 0 4.5rem;
+    min-height: calc(3.5rem + env(safe-area-inset-bottom));
+    padding: 0 .25rem;
+    font-size: .75rem;
+    scroll-snap-align: start;
+  }
+
+  .content {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+
+  .footer {
+    padding-bottom: calc(var(--space-10) + 3.5rem + env(safe-area-inset-bottom));
   }
 }
 
 @media (max-width: 680px) {
   .footer {
-    padding: var(--space-8) var(--space-4);
+    padding: var(--space-8) var(--space-4) calc(var(--space-8) + 3.5rem + env(safe-area-inset-bottom));
   }
 
   .footerGrid {

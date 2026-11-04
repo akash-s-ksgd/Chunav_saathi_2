@@ -58,3 +58,13 @@ This checkout has no `.env.local` and no Firebase Admin or Groq runtime credenti
 - A live Antideploy deployment.
 
 Use the documented environment setup and real provider configuration before running those walkthroughs. No real voter, booth, or news data is fabricated to fill missing provider data.
+
+## Phase G: navigation, home layout, and responsive refinement
+
+- Added Booths to shared navigation, made nested routes (including state pages) activate their parent navigation item, and replaced the mobile header strip with a fixed, horizontally scrollable bottom navigation. Touch targets are at least 44 CSS px; safe-area padding and assistant-widget offsets keep controls clear of the mobile navigation.
+- Reworked the home page into a map/timeline plus assistant/headlines layout on wide screens. The chat teaser and a three-item headlines preview are visible together with the map at desktop width. Compact headlines can be collapsed, have a bounded internal scroll region, and defer their RSS request until near the viewport. The full headlines page continues to load the feed directly.
+- Lazy-loaded the floating chat experience until the assistant is opened. Devanagari and Kannada font files are no longer preloaded on English-first pages; they remain available when those scripts are rendered. Updated the touched accents to use light/dark theme tokens.
+- Browser responsive smoke checks on the home page: at 360px and 768px the mobile bar rendered with 56px-high links and the document did not overflow horizontally; at 1280px the desktop navigation rendered with 44px-high links. The 1280px layout showed the map, chat teaser, and beginning of the headlines feed above the fold. Booths opened at `/booths` with Booths active, and `/states/KA` activated Map.
+- At 360px, simulated 200% root text sizing and restored the dark preference from the existing `cs-theme-v1` setting; the page had no horizontal overflow and used the dark background token. The assistant widget lazy-loaded and showed the expected signed-out prompt.
+- Mobile Lighthouse audit on the local production build (`http://127.0.0.1:3001/`, Lighthouse 13.6.0; accessibility and performance categories): **Accessibility 97**, **Performance 70**, FCP 4.9s, LCP 4.9s, TBT 0ms, CLS 0. The accessibility target (95) passed; the performance target (85) did not. The run still loaded Firebase/Google auth scripts on the home page. Scores varied across repeat local runs (performance 65–70); this is not a deployed-domain measurement.
+- `npm test` — 86 passed; lint, TypeScript, and production build passed after these changes. Offline behavior, a real double-submit flow, and the credential-dependent new-user walkthrough were not run in this phase.

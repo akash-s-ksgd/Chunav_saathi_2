@@ -11,6 +11,7 @@ const navigation = [
   { href: '/map', label: 'Map' },
   { href: '/elections', label: 'Elections' },
   { href: '/analytics', label: 'Analytics' },
+  { href: '/booths', label: 'Booths' },
   { href: '/complaints', label: 'Complaints' },
   { href: '/news', label: 'Headlines' },
   { href: '/chat', label: 'Ask AI' },
@@ -20,16 +21,21 @@ function SiteNavigation({ mobile = false }: { mobile?: boolean }) {
   const pathname = usePathname();
   return (
     <nav className={mobile ? styles.mobileNav : styles.desktopNav} aria-label="Main navigation">
-      {navigation.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          aria-current={pathname === item.href ? 'page' : undefined}
-          className={pathname === item.href ? styles.activeLink : undefined}
-        >
-          {item.label}
-        </Link>
-      ))}
+      {navigation.map((item) => {
+        const active = pathname === item.href
+          || pathname.startsWith(`${item.href}/`)
+          || (item.href === '/map' && pathname.startsWith('/states/'));
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            className={active ? styles.activeLink : undefined}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

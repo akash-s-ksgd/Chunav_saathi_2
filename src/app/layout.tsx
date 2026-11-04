@@ -13,6 +13,7 @@ const notoDevanagari = Noto_Sans_Devanagari({
   subsets: ['devanagari'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
+  preload: false,
   variable: '--font-devanagari',
 });
 
@@ -20,6 +21,7 @@ const notoKannada = Noto_Sans_Kannada({
   subsets: ['kannada'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
+  preload: false,
   variable: '--font-kannada',
 });
 

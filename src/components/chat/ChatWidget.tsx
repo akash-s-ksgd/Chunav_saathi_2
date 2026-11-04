@@ -1,12 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { ChatExperience } from '@/components/chat/ChatExperience';
 import { states } from '@/lib/data';
 import { parseVoterSegmentFilters } from '@/lib/voter-segments';
 import styles from './ChatWidget.module.css';
+
+const ChatExperience = lazy(async () => {
+  const chatModule = await import('@/components/chat/ChatExperience');
+  return { default: chatModule.ChatExperience };
+});
 
 export function ChatWidget({ initialStateId }: { initialStateId: string }) {
   const pathname = usePathname();
@@ -28,13 +32,21 @@ export function ChatWidget({ initialStateId }: { initialStateId: string }) {
             <strong>Ask AI</strong>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant"><X size={19} /></button>
           </header>
-          <ChatExperience
-            key={selectedStateId}
-            states={states}
-            initialStateId={selectedStateId}
-            segmentFilters={segmentFilters}
-            compact
-          />
+          <Suspense fallback={(
+            <div className={styles.loading} role="status" aria-label="Loading assistant">
+              <span />
+              <span />
+              <span />
+            </div>
+          )}>
+            <ChatExperience
+              key={selectedStateId}
+              states={states}
+              initialStateId={selectedStateId}
+              segmentFilters={segmentFilters}
+              compact
+            />
+          </Suspense>
         </section>
       )}
       <button

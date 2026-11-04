@@ -36,6 +36,8 @@
   --color-primary-hover: #7C2D12;
   --color-primary-active: #431407;
   --color-primary-bg: #FFF7ED;
+  --color-link: #7C2D12;
+  --color-link-hover: #9A3412;
 
   --color-navy: #1E3A5F;
   --color-navy-light: #2563EB;
@@ -97,6 +99,8 @@
   --color-primary-hover: #9A3412;
   --color-primary-active: #7C2D12;
   --color-primary-bg: rgba(249, 115, 22, 0.1);
+  --color-link: #FB923C;
+  --color-link-hover: #FDBA74;
 
   --color-navy: #93C5FD;
   --color-navy-light: #60A5FA;

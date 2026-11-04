@@ -13,7 +13,7 @@
 }
 
 .kicker {
-  color: #7c2d12;
+  color: var(--color-link);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -40,22 +40,22 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #7c2d12;
+  color: var(--color-link);
   font-weight: 700;
 }
 
 .primaryLink {
   min-height: 2.9rem;
   padding: 0 1rem;
-  color: #fff;
-  background: #9a3412;
+  color: var(--color-text-on-primary);
+  background: var(--color-primary);
   border-radius: var(--radius-md);
   white-space: nowrap;
 }
 
 .primaryLink:hover {
-  color: #fff;
-  background: #7c2d12;
+  color: var(--color-text-on-primary);
+  background: var(--color-primary-hover);
 }
 
 .stats {
@@ -113,21 +113,39 @@
   text-align: right;
 }
 
-.teasers {
+.exploreGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  min-width: 0;
+}
+
+.mapSection,
+.homeSidebar {
+  min-width: 0;
+}
+
+.homeSidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: 1rem;
-  margin-top: 2.5rem;
 }
 
 .teaserCard,
 .actionCard,
 .featureCard {
+  min-width: 0;
   padding: 1.1rem;
   color: var(--color-text-primary);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+}
+
+.teaserCard > a {
+  min-height: 44px;
 }
 
 .teaserTitle {
@@ -169,11 +187,11 @@
 
 .actionCard:hover,
 .featureCard:hover {
-  border-color: #9a3412;
+  border-color: var(--color-primary);
 }
 
 .actionIcon {
-  color: #7c2d12;
+  color: var(--color-link);
 }
 
 .actionCard > span:not(.actionIcon),
@@ -185,7 +203,7 @@
 
 .actionCard .externalLabel {
   margin-top: auto;
-  color: #7c2d12 !important;
+  color: var(--color-link) !important;
   font-weight: 700;
 }
 
@@ -196,7 +214,7 @@
 }
 
 .featureCard > svg {
-  color: #7c2d12;
+  color: var(--color-link);
 }
 
 .cardLink {
@@ -247,9 +265,15 @@
     text-align: left;
   }
 
-  .teasers,
   .actionGrid,
   .featureGrid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1180px) {
+  .exploreGrid {
+    grid-template-columns: minmax(0, 1.9fr) minmax(18rem, .9fr);
+    align-items: start;
   }
 }

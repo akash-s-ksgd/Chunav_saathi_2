@@ -1,7 +1,7 @@
 'use client';
 
 import useSWR from 'swr';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, RotateCw } from 'lucide-react';
 import type { State } from '@/types';
 import type { NewsItem } from '@/lib/news-feed';
@@ -52,16 +52,41 @@ function relativeTime(value: string): string {
 export function NewsFeed({ states, initialStateId = null, compact = false }: NewsFeedProps) {
   const [scope, setScope] = useState<'india' | 'state'>(initialStateId ? 'state' : 'india');
   const [stateId, setStateId] = useState(initialStateId ?? '');
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(compact);
+  const [hasBeenVisible, setHasBeenVisible] = useState(!compact);
+  const rootRef = useRef<HTMLElement | null>(null);
+  const setRootElement = useCallback((element: HTMLElement | null) => {
+    rootRef.current = element;
+  }, []);
   const requestUrl = scope === 'state' && stateId
     ? `/api/news?state=${encodeURIComponent(stateId)}`
     : scope === 'india'
       ? '/api/news'
       : null;
-  const { data, error, isLoading, mutate } = useSWR<NewsResponse, Error>(requestUrl, fetchNews, {
-    revalidateOnFocus: true,
-    keepPreviousData: false,
-  });
+  useEffect(() => {
+    if (!compact || hasBeenVisible || !rootRef.current) return;
+    // Compact feeds on long pages wait until near view to avoid background RSS requests.
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setHasBeenVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '160px' });
+    observer.observe(rootRef.current);
+    return () => observer.disconnect();
+  }, [compact, hasBeenVisible]);
+
+  const isWaitingForVisibility = compact && !hasBeenVisible && typeof IntersectionObserver !== 'undefined';
+  const shouldFetch = !compact || hasBeenVisible || typeof IntersectionObserver === 'undefined';
+  const { data, error, isLoading, mutate } = useSWR<NewsResponse, Error>(
+    shouldFetch ? requestUrl : null,
+    fetchNews,
+    {
+      revalidateOnFocus: true,
+      keepPreviousData: false,
+    }
+  );
   const selectedState = states.find((state) => state.id === stateId);
 
   const content = (
@@ -97,7 +122,7 @@ export function NewsFeed({ states, initialStateId = null, compact = false }: New
 
       {scope === 'state' && !stateId ? (
         <p className={styles.message}>Choose a state to see state-specific headlines.</p>
-      ) : isLoading ? (
+      ) : isLoading || isWaitingForVisibility ? (
         <div className={styles.skeletonList} role="status" aria-label="Loading headlines">
           {Array.from({ length: 3 }, (_, index) => <div className={styles.skeleton} key={index} />)}
         </div>
@@ -114,7 +139,7 @@ export function NewsFeed({ states, initialStateId = null, compact = false }: New
         <>
           {data.stale && <p className={styles.staleNotice}>Showing previously cached headlines; refresh failed.</p>}
           <ul className={styles.items}>
-            {data.items.map((item) => (
+            {data.items.slice(0, compact ? 3 : data.items.length).map((item) => (
               <li key={`${item.link}-${item.publishedAt}`}>
                 <a href={item.link} target="_blank" rel="noopener noreferrer">
                   <span>{item.title}</span><ExternalLink size={15} aria-hidden="true" />
@@ -125,6 +150,7 @@ export function NewsFeed({ states, initialStateId = null, compact = false }: New
           </ul>
           <p className={styles.feedMeta}>
             {selectedState && scope === 'state' ? `Headlines for ${selectedState.name}` : 'All India headlines'}
+            {compact && data.items.length > 3 && ` · Showing 3 of ${data.items.length}`}
             {data.fetchedAt && ` · Updated ${relativeTime(data.fetchedAt)}`}
           </p>
         </>
@@ -137,12 +163,12 @@ export function NewsFeed({ states, initialStateId = null, compact = false }: New
 
   if (compact) {
     return (
-      <details className={styles.compact} open={expanded} onToggle={(event) => setExpanded(event.currentTarget.open)}>
+      <details ref={setRootElement} className={styles.compact} open={expanded} onToggle={(event) => setExpanded(event.currentTarget.open)}>
         <summary>Latest election headlines</summary>
         <div className={styles.compactContent}>{content}</div>
       </details>
     );
   }
 
-  return <section className={styles.feed} aria-label="Latest election headlines">{content}</section>;
+  return <section ref={setRootElement} className={styles.feed} aria-label="Latest election headlines">{content}</section>;
 }
