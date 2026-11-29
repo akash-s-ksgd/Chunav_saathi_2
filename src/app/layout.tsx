@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
-import { Inter, Noto_Sans_Devanagari, Noto_Sans_Kannada, Afacad } from 'next/font/google';
+import { Inter, Noto_Sans_Devanagari, Noto_Sans_Kannada, Tiro_Devanagari_Hindi } from 'next/font/google';
 import './globals.css';
 import { themeScript } from '@/lib/theme-script';
 import { AuthProvider } from '@/lib/auth-context';
@@ -12,9 +12,9 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-const afacad = Afacad({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const tiroDevanagari = Tiro_Devanagari_Hindi({
+  subsets: ['devanagari'],
+  weight: ['400'],
   display: 'swap',
   variable: '--font-display',
 });
@@ -56,7 +56,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${afacad.variable} ${notoDevanagari.variable} ${notoKannada.variable}`}
+      className={`${inter.variable} ${tiroDevanagari.variable} ${notoDevanagari.variable} ${notoKannada.variable}`}
     >
       <head>
         {/* Q12: Apply theme before hydration to eliminate flash */}

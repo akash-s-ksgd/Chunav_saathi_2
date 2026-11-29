@@ -1,0 +1,38 @@
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  transition: transform 0.2s ease;
+}
+
+.sticker:hover {
+  transform: rotate(-3deg) scale(1.05);
+}
+
+.orange {
+  background-color: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.marigold {
+  background-color: var(--color-marigold);
+  color: var(--color-ink);
+}
+
+.pink {
+  background-color: var(--color-pink);
+  color: var(--color-paper);
+}
+
+.olive {
+  background-color: var(--color-olive);
+  color: var(--color-paper);
+}
