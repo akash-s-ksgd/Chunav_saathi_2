@@ -1,26 +1,15 @@
-/* ChunavSaathi · Design System v3.0
- * A refined civic-editorial theme.
- * Warm paper surfaces · saffron accent · deep indigo secondary
- * Display: Afacad · Body: Inter
+﻿/* ChunavSaathi · Design System v4.0
+ * The "My Delhi" Edition.
+ * Warm cream paper · vivid orange accent · playful confidence
+ * Display: Tiro Devanagari Hindi · Body: Gantari
  * Light + Dark (OKLCH) · WCAG AA contrast
  */
 
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px;
   --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
-  --space-3xl: 96px; --space-4xl: 144px;
-  --space-1: var(--space-xs);
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: var(--space-md);
-  --space-5: 20px;
-  --space-6: var(--space-lg);
-  --space-7: 28px;
-  --space-8: 32px;
-  --space-9: 40px;
-  --space-10: 48px;
-  --space-11: 56px;
-  --space-12: 64px;
+  --space-giant: 180px;
+  --space-section: 120px;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -50,6 +39,11 @@
   --font-bold: 700;
   --font-extrabold: 800;
 
+  --font-display: 'Tiro Devanagari Hindi', serif;
+  --font-body: 'Gantari', sans-serif, 'Inter';
+
+  --tracking-tight: -0.02em;
+
   --radius-none: 0;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -62,36 +56,35 @@
   --radius-pill: 999px;
   --rule-hair: 1px;
 
-  --color-paper: oklch(98.6% 0.005 85);
-  --color-paper-2: oklch(97% 0.008 85);
-  --color-paper-3: oklch(94% 0.012 85);
-  --color-ink: oklch(20% 0.02 260);
-  --color-ink-2: oklch(38% 0.02 260);
-  --color-muted: oklch(54% 0.015 260);
-  --color-rule: oklch(89% 0.01 85);
-  --color-rule-2: oklch(78% 0.012 85);
+  --color-paper: oklch(97% 0.01 75);
+  --color-paper-2: oklch(94% 0.012 75);
+  --color-paper-3: oklch(90% 0.015 75);
+  --color-ink: #000000;
+  --color-ink-2: oklch(20% 0.02 0);
+  --color-muted: oklch(50% 0.02 0);
+  --color-rule: oklch(85% 0.01 75);
+  --color-rule-2: oklch(75% 0.015 75);
 
-  --color-accent: oklch(60% 0.16 40);
-  --color-accent-hover: oklch(52% 0.16 40);
-  --color-accent-active: oklch(45% 0.14 40);
-  --color-accent-bg: oklch(95.5% 0.03 40);
-  --color-accent-ink: oklch(99% 0.004 85);
-  --color-focus: oklch(60% 0.16 40);
+  --color-accent: oklch(60% 0.18 35);
+  --color-accent-hover: oklch(55% 0.18 35);
+  --color-accent-active: oklch(50% 0.18 35);
+  --color-accent-bg: oklch(90% 0.05 35);
+  --color-accent-ink: oklch(99% 0.005 75);
+  --color-focus: var(--color-accent);
 
-  --color-accent-2: oklch(48% 0.13 265);
-  --color-accent-2-hover: oklch(41% 0.12 265);
-  --color-accent-2-bg: oklch(96% 0.02 265);
-  --color-accent-2-ink: oklch(99% 0.004 265);
+  --color-marigold: oklch(75% 0.18 60);
+  --color-marigold-bg: oklch(90% 0.06 60);
+  --color-pink: oklch(65% 0.16 350);
+  --color-pink-bg: oklch(90% 0.05 350);
+  --color-olive: oklch(65% 0.12 90);
+  --color-olive-bg: oklch(90% 0.04 90);
 
-  --color-navy: oklch(30% 0.06 260);
-  --color-navy-ink: oklch(97% 0.01 260);
-
-  --color-success: oklch(52% 0.13 155);
-  --color-success-bg: oklch(96% 0.03 155);
-  --color-warning: oklch(60% 0.14 80);
-  --color-warning-bg: oklch(96.5% 0.035 80);
-  --color-error: oklch(53% 0.18 25);
-  --color-error-bg: oklch(96% 0.03 25);
+  --color-success: var(--color-olive);
+  --color-success-bg: var(--color-olive-bg);
+  --color-warning: var(--color-marigold);
+  --color-warning-bg: var(--color-marigold-bg);
+  --color-error: var(--color-pink);
+  --color-error-bg: var(--color-pink-bg);
   --color-info: oklch(52% 0.12 230);
   --color-info-bg: oklch(96% 0.025 230);
 
@@ -100,176 +93,71 @@
   --color-badge-unverified: var(--color-error);
   --color-badge-unverified-bg: var(--color-error-bg);
   --color-badge-sample: var(--color-muted);
-  --color-badge-sample-bg: var(--color-paper-3);
-
-  --color-skeleton: var(--color-rule);
-  --color-skeleton-shine: var(--color-paper-2);
-  --color-overlay: oklch(20% 0.02 260 / 0.55);
-  --color-focus-ring: oklch(60% 0.16 40 / 0.45);
-
-  --color-chart-1: var(--color-accent);
-  --color-chart-2: var(--color-navy);
-  --color-chart-3: var(--color-success);
-  --color-chart-4: var(--color-warning);
-  --color-chart-5: var(--color-info);
-  --color-chart-6: var(--color-error);
-
-  --shadow-color: oklch(24% 0.03 260 / 0.12);
-  --shadow-sm: 0 1px 2px 0 var(--shadow-color);
-  --shadow-md: 0 4px 12px -2px var(--shadow-color);
-  --shadow-lg: 0 12px 32px -8px var(--shadow-color);
-  --shadow-glow: 0 8px 28px -6px oklch(60% 0.16 40 / 0.45);
-  --shadow-fluid: 0 0 40px -4px oklch(60% 0.16 40 / 0.3);
-
-  --color-bg: var(--color-paper);
-  --color-bg-secondary: var(--color-paper-2);
-  --color-bg-tertiary: var(--color-paper-3);
-  --color-surface: oklch(100% 0 0);
-  --color-surface-hover: oklch(97% 0.008 85);
-  --color-surface-active: oklch(94% 0.012 85);
-  --color-border: var(--color-rule);
-  --color-border-strong: var(--color-rule-2);
-  --color-text-primary: var(--color-ink);
-  --color-text-secondary: var(--color-ink-2);
-  --color-text-tertiary: var(--color-muted);
-  --color-text-inverse: var(--color-paper);
-  --color-text-on-primary: var(--color-accent-ink);
-  --color-primary: var(--color-accent);
-  --color-primary-hover: var(--color-accent-hover);
-  --color-primary-active: var(--color-accent-active);
-  --color-primary-bg: var(--color-accent-bg);
-  --color-link: var(--color-accent);
-  --color-link-hover: var(--color-accent-hover);
-  --color-navy-light: var(--color-info);
-  --color-navy-bg: var(--color-info-bg);
-
-  --font-body: var(--font-inter, "Inter"), var(--font-devanagari, "Noto Sans Devanagari"), var(--font-kannada, "Noto Sans Kannada"), ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Afacad", var(--font-body);
-  --font-outlier: var(--font-display);
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --tracking-display: -0.02em;
-
-  /* ── Fluid palette (shared by all fluid components) ─────────── */
-  --fluid-1: var(--color-accent);
-  --fluid-2: var(--color-accent-2);
-  --fluid-3: var(--color-success);
-  --fluid-4: var(--color-paper);
-  --fluid-5: oklch(85% 0.08 40);
-  --fluid-6: oklch(45% 0.08 265);
-  --fluid-7: oklch(70% 0.06 155);
-
-  --fluid-gradient-1: linear-gradient(135deg, var(--fluid-1), var(--fluid-2));
-  --fluid-gradient-2: linear-gradient(135deg, var(--fluid-2), var(--fluid-3));
-  --fluid-gradient-3: linear-gradient(135deg, var(--fluid-1), var(--fluid-3));
-  --fluid-gradient-tricolor: linear-gradient(135deg, var(--fluid-1), var(--fluid-4), var(--fluid-2), var(--fluid-3));
-
-  /* ── Motion tokens ──────────────────────────────────────────── */
-  --ease-ink: cubic-bezier(0.25, 0.1, 0.25, 1);
-  --ease-stamp: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-wave: cubic-bezier(0.4, 0, 0.6, 1);
-  --ease-default: var(--ease-out);
-
-  --dur-micro: 120ms;
-  --dur-short: 200ms;
-  --dur-medium: 350ms;
-  --dur-long: 500ms;
-  --dur-xlong: 800ms;
-
-  --duration-fast: var(--dur-micro);
-  --duration-normal: var(--dur-short);
-  --duration-slow: var(--dur-long);
-  --duration-xslow: var(--dur-xlong);
-  --duration-press: var(--dur-micro);
-  --duration-stamp: var(--dur-short);
-  --duration-ripple: var(--dur-medium);
-  --duration-flow: var(--dur-xlong);
-
-  --stagger-base: 40ms;
-  --stagger-tight: 20ms;
-
-  --motion-level: 2;
-
-  --container: 1400px;
-  --gutter: 56px;
-  --gap-columns: 28px;
-  --section-gap-s: 112px;
-  --section-gap: 136px;
-  --section-gap-l: 168px;
-
-  --z-base: 1;
-  --z-raised: 10;
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-sticky-nav: 300;
-  --z-modal: 400;
-  --z-toast: 500;
-  --z-tooltip: 600;
-  --z-fluid-bg: 0;
-  --z-fluid-fg: 10;
-  --z-cursor: 9999;
-
-  --vt-header: header;
-  --vt-logo: logo;
-  --vt-main: main;
-}
-
-[data-theme="dark"] {
-  --color-paper: oklch(17% 0.015 260);
-  --color-paper-2: oklch(21% 0.018 260);
-  --color-paper-3: oklch(26% 0.02 260);
-  --color-ink: oklch(94% 0.008 85);
-  --color-ink-2: oklch(78% 0.01 85);
-  --color-muted: oklch(62% 0.012 85);
-  --color-rule: oklch(32% 0.02 260);
-  --color-rule-2: oklch(44% 0.02 260);
-
-  --color-accent: oklch(66% 0.16 40);
-  --color-accent-hover: oklch(72% 0.16 40);
-  --color-accent-active: oklch(78% 0.15 40);
-  --color-accent-bg: oklch(27% 0.06 40);
-  --color-accent-ink: oklch(15% 0.02 260);
-  --color-focus: oklch(66% 0.16 40);
-
-  --color-accent-2: oklch(60% 0.14 265);
-  --color-accent-2-hover: oklch(66% 0.14 265);
-  --color-accent-2-bg: oklch(27% 0.05 265);
-  --color-accent-2-ink: oklch(15% 0.02 260);
-
-  --color-navy: oklch(72% 0.08 260);
-  --color-navy-ink: oklch(15% 0.02 260);
-
-  --color-success: oklch(66% 0.14 155);
-  --color-success-bg: oklch(27% 0.06 155);
-  --color-warning: oklch(74% 0.14 80);
-  --color-warning-bg: oklch(29% 0.07 80);
-  --color-error: oklch(66% 0.18 25);
-  --color-error-bg: oklch(29% 0.07 25);
-  --color-info: oklch(66% 0.12 230);
-  --color-info-bg: oklch(27% 0.05 230);
+  --color-badge-sample-bg: var(--color-paper-2);
 
   --color-skeleton: var(--color-rule);
   --color-skeleton-shine: var(--color-paper-2);
   --color-overlay: oklch(0% 0 0 / 0.7);
-  --color-focus-ring: oklch(66% 0.16 40 / 0.5);
+  --color-focus-ring: oklch(60% 0.18 35 / 0.5);
 
-  --color-surface: oklch(20% 0.017 260);
-  --color-surface-hover: oklch(24% 0.02 260);
-  --color-surface-active: oklch(28% 0.02 260);
+  --color-surface: var(--color-paper-2);
+  --color-surface-hover: var(--color-paper-3);
+  --color-surface-active: oklch(85% 0.02 75);
 
-  --shadow-color: oklch(0% 0 0 / 0.4);
-  --shadow-glow: 0 8px 32px -6px oklch(66% 0.16 40 / 0.35);
-  --shadow-fluid: 0 0 40px -4px oklch(66% 0.16 40 / 0.4);
+  --shadow-color: oklch(0% 0 0 / 0.1);
+  --shadow-sm: 0 1px 3px 0 var(--shadow-color), 0 1px 2px -1px var(--shadow-color);
+  --shadow-md: 0 4px 6px -1px var(--shadow-color), 0 2px 4px -2px var(--shadow-color);
+  --shadow-glow: 0 8px 32px -6px oklch(60% 0.18 35 / 0.35);
 
-  /* ── Dark fluid palette ─────────────────────────────────────── */
-  --fluid-1: oklch(66% 0.16 40);
-  --fluid-2: oklch(60% 0.14 265);
-  --fluid-3: oklch(66% 0.14 155);
-  --fluid-4: oklch(17% 0.015 260);
-  --fluid-5: oklch(75% 0.12 40);
-  --fluid-6: oklch(55% 0.1 265);
-  --fluid-7: oklch(70% 0.1 155);
+  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-medium: 350ms;
+  --dur-long: 500ms;
+}
+
+[data-theme="dark"] {
+  --color-paper: oklch(15% 0.01 260);
+  --color-paper-2: oklch(18% 0.012 260);
+  --color-paper-3: oklch(22% 0.015 260);
+  --color-ink: oklch(95% 0.01 260);
+  --color-ink-2: oklch(75% 0.01 260);
+  --color-muted: oklch(55% 0.012 260);
+  --color-rule: oklch(30% 0.01 260);
+  --color-rule-2: oklch(40% 0.015 260);
+
+  --color-accent: oklch(65% 0.18 35);
+  --color-accent-hover: oklch(70% 0.18 35);
+  --color-accent-active: oklch(75% 0.18 35);
+  --color-accent-bg: oklch(25% 0.05 35);
+  --color-accent-ink: oklch(10% 0.01 260);
+  --color-focus: var(--color-accent);
+
+  --color-marigold: oklch(78% 0.18 60);
+  --color-marigold-bg: oklch(28% 0.06 60);
+  --color-pink: oklch(70% 0.16 350);
+  --color-pink-bg: oklch(25% 0.05 350);
+  --color-olive: oklch(70% 0.12 90);
+  --color-olive-bg: oklch(25% 0.04 90);
+
+  --color-success: var(--color-olive);
+  --color-success-bg: var(--color-olive-bg);
+  --color-warning: var(--color-marigold);
+  --color-warning-bg: var(--color-marigold-bg);
+  --color-error: var(--color-pink);
+  --color-error-bg: var(--color-pink-bg);
+  --color-info: oklch(65% 0.12 230);
+  --color-info-bg: oklch(25% 0.04 230);
+
+  --color-skeleton: var(--color-rule);
+  --color-skeleton-shine: var(--color-paper-2);
+  --color-overlay: oklch(0% 0 0 / 0.7);
+  --color-focus-ring: oklch(65% 0.18 35 / 0.5);
+
+  --color-surface: var(--color-paper-2);
+  --color-surface-hover: var(--color-paper-3);
+  --color-surface-active: oklch(30% 0.02 260);
+
+  --shadow-color: oklch(0% 0 0 / 0.3);
+  --shadow-glow: 0 8px 32px -6px oklch(65% 0.18 35 / 0.45);
 }
