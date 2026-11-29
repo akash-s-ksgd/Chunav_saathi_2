@@ -1,14 +1,105 @@
-.page { width: min(100% - 2rem, 1180px); margin: 2.5rem auto 4rem; display: grid; gap: 1.5rem; }
-.header { max-width: 760px; }
-.header h1 { margin: .25rem 0 .6rem; font-size: clamp(2rem, 5vw, 3rem); }
-.header p:last-child { color: var(--color-text-secondary, #4b5563); margin: 0; line-height: 1.6; }
-.eyebrow { color: #934000; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; }
-.skeletonTitle, .skeletonPanel, .skeletonGrid i { display: block; background: #e8ebef; border-radius: .8rem; animation: pulse 1.2s ease-in-out infinite alternate; }
-.skeletonTitle { height: 6rem; width: min(100%, 40rem); }
-.skeletonGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
-.skeletonGrid i { height: 6rem; }
-.skeletonPanel { height: 22rem; }
-.messageCard { padding: 2rem; margin: 3rem auto; max-width: 42rem; text-align: center; border: 1px solid #d8dce2; border-radius: 1rem; }
-.messageCard button { min-height: 44px; padding: .5rem 1rem; background: #a84700; color: #fff; border: 0; border-radius: .5rem; font: inherit; font-weight: 700; cursor: pointer; }
-@keyframes pulse { to { opacity: .55; } }
-@media (max-width: 600px) { .page { width: min(100% - 1rem, 1180px); margin-top: 1.25rem; } .skeletonGrid { grid-template-columns: repeat(2, 1fr); } }
+/* Hallmark · shape: app screen · genre: editorial · theme: custom
+ * paper: oklch(98% 0.008 72) · accent: oklch(58% 0.16 35) · display: Afacad · body: Inter
+ * nav: sticky wordmark + inline links + account · signature: analytics dashboard with voter segments · states: default hover focus active disabled loading error success
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+
+.page {
+  width: min(var(--container), calc(100% - var(--space-4)));
+  margin: var(--space-2xl) auto var(--space-3xl);
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.header {
+  max-width: 760px;
+}
+
+.header h1 {
+  margin: var(--space-xs) 0 var(--space-md);
+  font-size: clamp(var(--text-display), 5vw, var(--text-display));
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.header p:last-child {
+  color: var(--color-muted);
+  margin: 0;
+  line-height: var(--leading-relaxed);
+}
+
+.eyebrow {
+  color: var(--color-muted);
+  font-weight: var(--font-medium);
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--text-xs);
+}
+
+.skeletonTitle,
+.skeletonPanel,
+.skeletonGrid i {
+  display: block;
+  background: var(--color-skeleton);
+  border-radius: var(--radius-lg);
+  animation: pulse 1.2s var(--ease-in-out) infinite alternate;
+}
+
+.skeletonTitle {
+  height: 6rem;
+  width: min(100%, 40rem);
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.skeletonGrid i {
+  height: 6rem;
+}
+
+.skeletonPanel {
+  height: 22rem;
+}
+
+.messageCard {
+  padding: var(--space-2xl);
+  margin: var(--space-3xl) auto;
+  max-width: 42rem;
+  text-align: center;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+}
+
+.messageCard button {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: 0;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+
+.messageCard button:hover {
+  background: var(--color-accent-hover);
+}
+
+@keyframes pulse {
+  to { opacity: 0.55; }
+}
+
+@media (max-width: 600px) {
+  .page {
+    width: min(var(--container), calc(100% - var(--space-2)));
+    margin-top: var(--space-lg);
+  }
+  .skeletonGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

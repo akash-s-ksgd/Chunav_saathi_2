@@ -6,47 +6,110 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { ThemeProvider, useTheme } from '@/lib/theme-context';
 import { ChatWidget } from '@/components/chat/ChatWidget';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  MapPin,
+  Vote,
+  BarChart3,
+  Map,
+  AlertCircle,
+  Newspaper,
+  MessageCircle,
+  LogIn,
+  User,
+  Settings,
+  LogOut,
+  Menu,
+  ChevronDown,
+  Search,
+  Shield,
+  Globe,
+  Users,
+} from 'lucide-react';
 import styles from './SiteChrome.module.css';
 
 const navigation = [
-  { href: '/map', label: 'Map' },
-  { href: '/elections', label: 'Elections' },
-  { href: '/analytics', label: 'Analytics' },
-  { href: '/booths', label: 'Booths' },
-  { href: '/complaints', label: 'Complaints' },
-  { href: '/news', label: 'Headlines' },
-  { href: '/chat', label: 'Ask AI' },
+  { href: '/map', label: 'Map', icon: MapPin },
+  { href: '/elections', label: 'Elections', icon: Vote },
+  { href: '/analytics', label: 'Analytics', icon: BarChart3 },
+  { href: '/booths', label: 'Booths', icon: Map },
+  { href: '/complaints', label: 'Complaints', icon: AlertCircle },
+  { href: '/news', label: 'Headlines', icon: Newspaper },
+  { href: '/chat', label: 'Ask AI', icon: MessageCircle },
 ];
 
-function SiteNavigation({ mobile = false }: { mobile?: boolean }) {
-  const pathname = usePathname();
-  return (
-    <nav className={mobile ? styles.mobileNav : styles.desktopNav} aria-label="Main navigation">
-      {navigation.map((item) => {
-        const active = pathname === item.href
-          || pathname.startsWith(`${item.href}/`)
-          || (item.href === '/map' && pathname.startsWith('/states/'));
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={active ? 'page' : undefined}
-            className={active ? styles.activeLink : undefined}
-          >
-            {item.label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
+const motionLinkVariants = {
+  initial: { opacity: 0, y: -10 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: 10 },
+};
+
+const staggerContainer = {
+  animate: {
+    transition: {
+      staggerChildren: 0.05,
+    },
+  },
+};
 
 function SignInLink() {
   const pathname = usePathname();
   return (
-    <Link className={styles.signIn} href={`/login?returnTo=${encodeURIComponent(pathname || '/')}`}>
+    <>
+      <LogIn className={styles.signInIcon} size={18} aria-hidden="true" />
       Sign in
-    </Link>
+    </>
+  );
+}
+
+function SiteNavigation({ mobile = false }: { mobile?: boolean }) {
+  const pathname = usePathname();
+  return (
+    <motion.nav
+      className={mobile ? styles.mobileNav : styles.desktopNav}
+      aria-label="Main navigation"
+      initial="initial"
+      animate="animate"
+      variants={staggerContainer}
+    >
+      {navigation.map((item, index) => {
+        const Icon = item.icon;
+        const active = pathname === item.href
+          || pathname.startsWith(`${item.href}/`)
+          || (item.href === '/map' && pathname.startsWith('/states/'));
+        return (
+          <motion.div
+            key={item.href}
+            variants={motionLinkVariants}
+            custom={index}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.15 }}
+          >
+            <Link
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              className={`${styles.navLink} ${active ? styles.activeLink : ''}`}
+            >
+              <Icon
+                className={`${styles.navIcon} ${active ? styles.activeIcon : ''}`}
+                size={20}
+                aria-hidden="true"
+              />
+              <span className={styles.navLabel}>{item.label}</span>
+              {active && (
+                <motion.span
+                  className={styles.activeIndicator}
+                  initial={{ width: 0 }}
+                  animate={{ width: '100%' }}
+                  transition={{ duration: 0.2 }}
+                />
+              )}
+            </Link>
+          </motion.div>
+        );
+      })}
+    </motion.nav>
   );
 }
 
@@ -76,6 +139,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
 function SiteChromeContent({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, isAdmin, loading, signOut, profile } = useAuth();
   const { theme, setTheme } = useTheme();
 
@@ -90,49 +154,150 @@ function SiteChromeContent({ children }: { children: React.ReactNode }) {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link className={styles.brand} href="/" aria-label="ChunavSaathi home">
-            <span className={styles.brandMark} aria-hidden="true">CS</span>
+            <motion.span
+              className={styles.brandMark}
+              aria-hidden="true"
+              whileHover={{ rotate: 180, scale: 1.1 }}
+              transition={{ duration: 0.3 }}
+            >
+              CS
+            </motion.span>
             <span className={styles.brandText}>
               <strong>ChunavSaathi</strong>
               <small>Independent voter information</small>
             </span>
           </Link>
 
-          <Suspense fallback={<nav className={styles.desktopNav} aria-label="Main navigation">{navigation.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>}>
-            <SiteNavigation />
+          <Suspense
+            fallback={
+              <motion.nav
+                className={styles.desktopNav}
+                aria-label="Main navigation"
+                initial="initial"
+                animate="animate"
+                variants={staggerContainer}
+              >
+                {navigation.map((item) => (
+                  <Link key={item.href} href={item.href}>{item.label}</Link>
+                ))}
+              </motion.nav>
+            }
+          >
+            <AnimatePresence mode="wait">
+              <SiteNavigation />
+            </AnimatePresence>
           </Suspense>
 
           <div className={styles.account}>
             {loading ? (
-              <span className={styles.accountPlaceholder} aria-label="Loading account" />
+              <div className={styles.accountPlaceholder} aria-hidden="true" />
             ) : user ? (
               <details className={styles.userMenu}>
-                <summary aria-label="Open account menu">
-                  <span className={styles.avatar} aria-hidden="true">
+                <motion.summary
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.1 }}
+                >
+                  <motion.div
+                    className={styles.avatar}
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ duration: 0.3, type: 'spring' }}
+                    aria-hidden="true"
+                  >
                     {(user.displayName || user.email || 'V').slice(0, 1).toUpperCase()}
-                  </span>
+                  </motion.div>
                   <span className={styles.accountName}>{user.displayName || user.email || 'Account'}</span>
-                </summary>
-                <div className={styles.menuPanel}>
-                  <Link href="/profile">Profile</Link>
-                  <Link href="/complaints">My complaints</Link>
-                  {isAdmin && <Link href="/admin">Admin</Link>}
-                  <button type="button" onClick={handleSignOut}>Sign out</button>
-                </div>
+                  <ChevronDown className={styles.chevron} size={16} aria-hidden="true" />
+                </motion.summary>
+                <motion.div
+                  className={styles.menuPanel}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  <Link href="/profile">
+                    <User className={styles.menuIcon} size={18} aria-hidden="true" />
+                    Profile
+                  </Link>
+                  <Link href="/complaints">
+                    <AlertCircle className={styles.menuIcon} size={18} aria-hidden="true" />
+                    My complaints
+                  </Link>
+                  {isAdmin && (
+                    <Link href="/admin">
+                      <Settings className={styles.menuIcon} size={18} aria-hidden="true" />
+                      Admin
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className={styles.menuButton}
+                  >
+                    <LogOut className={styles.menuIcon} size={18} aria-hidden="true" />
+                    Sign out
+                  </button>
+                </motion.div>
               </details>
             ) : (
-              <Suspense fallback={<Link className={styles.signIn} href="/login">Sign in</Link>}>
-                <SignInLink />
+              <Suspense
+                fallback={
+                  <motion.a
+                    className={styles.signIn}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    href="/login"
+                  >
+                    Sign in
+                  </motion.a>
+                }
+              >
+                <motion.a
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.1 }}
+                  href={`/login?returnTo=${encodeURIComponent(pathname || '/')}`}
+                >
+                  <SignInLink />
+                </motion.a>
               </Suspense>
             )}
           </div>
         </div>
 
-        <Suspense fallback={<nav className={styles.mobileNav} aria-label="Main navigation">{navigation.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>}>
-          <SiteNavigation mobile />
+        <Suspense
+          fallback={
+            <motion.nav
+              className={styles.mobileNav}
+              aria-label="Main navigation"
+              initial="initial"
+              animate="animate"
+              variants={staggerContainer}
+            >
+              {navigation.map((item) => (
+                <Link key={item.href} href={item.href}>{item.label}</Link>
+              ))}
+            </motion.nav>
+          }
+        >
+          <AnimatePresence mode="wait">
+            <SiteNavigation mobile />
+          </AnimatePresence>
         </Suspense>
       </header>
 
-      <div id="main-content" className={styles.content}>{children}</div>
+      <motion.main
+        id="main-content"
+        className={styles.content}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -20 }}
+        transition={{ duration: 0.3 }}
+      >
+        {children}
+      </motion.main>
 
       <Suspense fallback={null}>
         <ChatWidget initialStateId={profile?.stateId ?? ''} />

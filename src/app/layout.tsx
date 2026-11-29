@@ -1,12 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Noto_Sans_Devanagari, Noto_Sans_Kannada } from 'next/font/google';
+import { Suspense } from 'react';
+import { Inter, Noto_Sans_Devanagari, Noto_Sans_Kannada, Afacad } from 'next/font/google';
 import './globals.css';
 import { themeScript } from '@/lib/theme-script';
+import { AuthProvider } from '@/lib/auth-context';
+import { ToastProvider } from '@/components/ui/ToastContext';
 
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+const afacad = Afacad({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-display',
 });
 
 const notoDevanagari = Noto_Sans_Devanagari({
@@ -46,7 +56,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${notoDevanagari.variable} ${notoKannada.variable}`}
+      className={`${inter.variable} ${afacad.variable} ${notoDevanagari.variable} ${notoKannada.variable}`}
     >
       <head>
         {/* Q12: Apply theme before hydration to eliminate flash */}
@@ -55,7 +65,13 @@ export default function RootLayout({
           id="cs-theme-init"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <ToastProvider>
+          <AuthProvider>
+            <Suspense fallback={null}>{children}</Suspense>
+          </AuthProvider>
+        </ToastProvider>
+      </body>
     </html>
   );
 }

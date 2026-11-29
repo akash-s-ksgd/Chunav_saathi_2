@@ -16,6 +16,7 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 import {
   User,
   onAuthStateChanged,
+  onIdTokenChanged,
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
@@ -182,10 +183,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
+    let active = true;
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       syncUserData(firebaseUser);
     });
-    let active = true;
+    const unsubscribeIdToken = onIdTokenChanged(auth, async (currentUser) => {
+      if (currentUser) {
+        try {
+          const idToken = await getIdToken(currentUser, true);
+          setToken(idToken);
+          // Set short-lived session cookie for server components/routes
+          document.cookie = `cs_token=${encodeURIComponent(idToken)}; path=/; max-age=3600; SameSite=Lax`;
+        } catch (error) {
+          console.error('Error syncing id token:', error);
+        }
+      }
+    });
     getRedirectResult(auth).then((result) => {
       if (active && result) setGoogleSignInRedirectCompleted(true);
     }).catch((error: unknown) => {
@@ -199,6 +212,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => {
       active = false;
       unsubscribe();
+      unsubscribeIdToken();
     };
   }, [syncUserData]);
 

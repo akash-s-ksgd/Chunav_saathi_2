@@ -1,28 +1,25 @@
-.button {
+﻿.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   font-family: inherit;
-  font-weight: var(--font-medium);
+  font-weight: 700;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-  min-height: var(--touch-min); /* Q4: at least 44px touch target */
-  min-width: var(--touch-min);
-  padding: 0 var(--space-4);
-  font-size: var(--text-base);
-  line-height: var(--leading-tight);
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  font-size: 0.95rem;
+  line-height: var(--leading-none);
   text-decoration: none;
-  transition: transform var(--duration-fast) var(--ease-default),
-              background-color var(--duration-fast) var(--ease-default),
-              border-color var(--duration-fast) var(--ease-default),
-              color var(--duration-fast) var(--ease-default);
+  transition: all 0.2s var(--ease-out);
+  position: relative;
+  overflow: hidden;
 }
 
-/* Press feedback (Q14) */
 .button:active:not(.disabled) {
   transform: scale(0.97);
 }
@@ -40,22 +37,22 @@
 
 /* ── Sizes ───────────────────────────────────────────────────── */
 .sm {
-  min-height: var(--touch-min);
+  min-height: 2.25rem;
   padding: 0 var(--space-3);
-  font-size: var(--text-sm);
+  font-size: 0.85rem;
 }
 
 .md {
-  min-height: var(--touch-min);
-  padding: 0 var(--space-4);
-  font-size: var(--text-base);
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  font-size: 0.95rem;
 }
 
 .lg {
-  min-height: 3rem; /* 48px */
-  padding: 0 var(--space-6);
-  font-size: var(--text-lg);
-  font-weight: var(--font-semibold);
+  min-height: 3.25rem;
+  padding: 0 var(--space-7);
+  font-size: 1.05rem;
+  border-radius: var(--radius-lg);
 }
 
 /* ── Variants ────────────────────────────────────────────────── */
@@ -63,24 +60,27 @@
   background-color: var(--color-primary);
   color: var(--color-text-on-primary);
   border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
 }
 .primary:hover:not(.disabled) {
   background-color: var(--color-primary-hover);
   border-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -8px oklch(60% 0.16 40 / 0.5);
 }
 .primary:active:not(.disabled) {
   background-color: var(--color-primary-active);
-  border-color: var(--color-primary-active);
+  transform: translateY(0);
 }
 
 .secondary {
-  background-color: var(--color-bg-secondary);
-  color: var(--color-text-primary);
-  border-color: var(--color-border-strong);
+  background-color: var(--color-primary-bg);
+  color: var(--color-primary);
+  border-color: transparent;
 }
 .secondary:hover:not(.disabled) {
-  background-color: var(--color-surface-hover);
-  border-color: var(--color-text-tertiary);
+  background-color: color-mix(in oklab, var(--color-primary-bg) 70%, var(--color-primary));
+  color: var(--color-primary-hover);
 }
 
 .outline {
@@ -90,30 +90,33 @@
 }
 .outline:hover:not(.disabled) {
   background-color: var(--color-surface-hover);
-  border-color: var(--color-text-tertiary);
+  border-color: var(--color-text-primary);
 }
 
 .ghost {
   background-color: transparent;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   border-color: transparent;
 }
 .ghost:hover:not(.disabled) {
   background-color: var(--color-surface-hover);
+  color: var(--color-primary);
 }
 
 .danger {
   background-color: var(--color-error);
   color: var(--color-text-on-primary);
   border-color: var(--color-error);
+  box-shadow: 0 6px 16px -4px oklch(53% 0.18 25 / 0.4);
 }
 .danger:hover:not(.disabled) {
-  opacity: 0.9;
+  background-color: oklch(48% 0.18 25);
+  transform: translateY(-1px);
 }
 
 /* ── States ──────────────────────────────────────────────────── */
 .disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -128,18 +131,16 @@
 .content {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
 }
 
-/* Spinner inside button (Q7) */
 .spinner {
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-radius: var(--radius-full);
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
   border-top-color: currentColor;
-  animation: spin 0.7s linear infinite;
-  display: inline-block;
-  flex-shrink: 0;
+  animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {

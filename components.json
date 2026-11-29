@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/components.json",
+  "components": {
+    "button": {
+      "component": "Button",
+      "path": "src/components/ui/Button.tsx"
+    },
+    "dropdown": {
+      "component": "DropdownMenu",
+      "path": "src/components/ui/DropdownMenu.tsx"
+    },
+    "dialog": {
+      "component": "Dialog",
+      "path": "src/components/ui/Dialog.tsx"
+    },
+    "input": {
+      "component": "Input",
+      "path": "src/components/ui/Input.tsx"
+    },
+    "form": {
+      "component": "Form",
+      "path": "src/components/ui/Form.tsx"
+    },
+    "table": {
+      "component": "Table",
+      "path": "src/components/ui/Table.tsx"
+    }
+  }
+}

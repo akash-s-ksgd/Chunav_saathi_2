@@ -13,6 +13,7 @@ import {
   getParty,
   getElectionsForState,
   daysUntil,
+  getElectors,
 } from '@/lib/data';
 import {
   getPartyColor,
@@ -84,6 +85,10 @@ export default function StateDetailsPanel({
   const segmentMetric = useMemo(() => (
     stateId ? getStateSegmentMetrics(segmentFilters).find((metric) => metric.stateId === stateId) : undefined
   ), [segmentFilters, stateId]);
+
+  const electors = useMemo(() => {
+    return stateId ? getElectors(stateId) : null;
+  }, [stateId]);
 
   if (!state) return null;
 
@@ -237,6 +242,50 @@ export default function StateDetailsPanel({
           </div>
         )}
       </div>
+
+      {/* ── ECI 2024 Elector Data ─────────────────────────────────── */}
+      {electors && (
+        <div className={styles.section}>
+          <span className={styles.sectionTitle}>Electoral Roll 2024 (ECI)</span>
+          <div className={styles.electorGrid}>
+            <div className={styles.electorCard}>
+              <span className={styles.electorLabel}>Polling Stations</span>
+              <span className={styles.electorValue}>{electors.pollingStations.toLocaleString('en-IN')}</span>
+            </div>
+            <div className={styles.electorCard}>
+              <span className={styles.electorLabel}>General Electors</span>
+              <span className={styles.electorValue}>{electors.generalElectors.total.toLocaleString('en-IN')}</span>
+              <span className={styles.electorBreakdown}>
+                ♂ {electors.generalElectors.male.toLocaleString('en-IN')} | ♀ {electors.generalElectors.female.toLocaleString('en-IN')}
+                {electors.generalElectors.thirdGender > 0 && ` | ⚧ ${electors.generalElectors.thirdGender}`}
+              </span>
+            </div>
+            <div className={styles.electorCard}>
+              <span className={styles.electorLabel}>Overseas Electors</span>
+              <span className={styles.electorValue}>{electors.overseasElectors.total.toLocaleString('en-IN')}</span>
+              <span className={styles.electorBreakdown}>
+                ♂ {electors.overseasElectors.male.toLocaleString('en-IN')} | ♀ {electors.overseasElectors.female.toLocaleString('en-IN')}
+                {electors.overseasElectors.thirdGender > 0 && ` | ⚧ ${electors.overseasElectors.thirdGender}`}
+              </span>
+            </div>
+            <div className={styles.electorCard}>
+              <span className={styles.electorLabel}>Service Electors</span>
+              <span className={styles.electorValue}>{electors.serviceElectors.total.toLocaleString('en-IN')}</span>
+              <span className={styles.electorBreakdown}>
+                ♂ {electors.serviceElectors.male.toLocaleString('en-IN')} | ♀ {electors.serviceElectors.female.toLocaleString('en-IN')}
+                {electors.serviceElectors.thirdGender > 0 && ` | ⚧ ${electors.serviceElectors.thirdGender}`}
+              </span>
+            </div>
+            <div className={styles.electorCardTotal}>
+              <span className={styles.electorLabel}>Total Electors</span>
+              <span className={styles.electorValueTotal}>{electors.totalElectors.toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+          <p className={styles.disclaimerText}>
+            Source: {electors.source} (Qualifying date: 01.01.2024)
+          </p>
+        </div>
+      )}
 
       {/* ── Polling Booths in ChunavSaathi Data ───────────────────── */}
       <div className={styles.section}>

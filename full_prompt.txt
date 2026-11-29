@@ -1,0 +1,77 @@
+<USER_REQUEST>
+ROLE AND CONTEXT
+Build "ChunavSaathi" from scratch: an independent student voter-information web app (NOT affiliated with the Election Commission of India) for a Full Stack Development course. It needs a working frontend, backend APIs with auth, CRUD, an AI assistant grounded in the app's own data, an analytics dashboard with filters, and a live deployment. Stack: Next.js (App Router), Firebase Auth + Firestore, firebase-admin on the server, an LLM (Groq) called only from server routes, deploy on Vercel.
+
+GROUND RULES
+1. Read AGENTS.md if it exists. Before using Next.js, Firebase or AI SDK APIs, read the docs for the INSTALLED versions; do not rely on memory.
+2. Work in the phases below. After each phase run lint, build and tests, fix failures, then make one git commit.
+3. Never commit secrets. Keep .env.example current. Never log secrets or personal data.
+4. Smallest change that meets each item. If something is ambiguous or blocked, stop and ask me.
+5. Every screen states that this is an independent student project, and shows a "Demo data" badge wherever sample data appears. No invented statistics anywhere: every number comes from the datasets or the database, with source and date.
+
+QUALITY BAR - AVOID THE "VIBE-CODED APP" LOOK (applies to every phase; verify each item before finishing)
+Q1 No decorative gradients: no purple or indigo gradients, no gradient text, no glass or glow effects. Use flat surfaces, a saffron and navy palette, and one primary action colour.
+Q2 Tight, purposeful spacing: use a spacing scale (4, 8, 12, 16, 24, 32). Cards use 16px padding on mobile and at most 24px on desktop. Content comes first, with no large empty hero areas. Important content (map, chat) is visible without scrolling.
+Q3 The keyboard must never cover an input: set viewport interactive-widget=resizes-content, size layouts with dvh (not vh), keep the chat input and form fields scrolled into view on focus, and use visualViewport where needed. Test chat and forms with a mobile keyboard open.
+Q4 Touch targets at least 44x44 CSS px for every button, icon button, chip, link in a nav and map control, with at least 8px between targets.
+Q5 Caching: static reference data (parties, states, elections, GeoJSON) is imported or served with long-lived immutable caching. Use a data-fetching cache (SWR or TanStack Query) with stale-while-revalidate for API data. Aggregate analytics responses send Cache-Control (about 60 seconds) and are cached server-side. Enable Firestore offline persistence where supported. Show cached data instantly and refresh in the background.
+Q6 Typography: body at least 16px, secondary text at least 14px, labels and captions at least 12px, nothing smaller. Use rem units.
+Q7 Loading: use skeleton placeholders that match the final layout. Use spinners only inside a button during a short action. Never show a full-page spinner.
+Q8 No emojis in the UI, chat greetings, toasts or copy. Use one consistent icon set (lucide-react).
+Q9 Double-tap safe: every submit disables itself while pending, shows a pending state, and ignores repeat events. Create-complaint and similar writes send a client-generated idempotency key (UUID) and the server dedupes on it.
+Q10 First-run experience: a brand-new user never sees a blank screen. Provide designed empty states with a clear next action, and an onboarding checklist (verify email, set state, explore the map, ask the assistant). The map, timeline and chat work without login.
+Q11 Text scaling: layouts survive 200% browser zoom and large OS fonts. Use no fixed heights on text containers, allow wrapping, never truncate essential information, and let rows stack on narrow widths.
+Q12 Light and dark mode: all colours are design tokens, with no hardcoded colours in components. Charts, the map, toasts, modals, inputs and focus rings are themed. Apply the theme before hydration so there is no flash. Default to the system theme with a System/Light/Dark control. Check every screen in both modes at AA contrast.
+Q13 Errors in plain language: never show raw error text, codes, stack traces or JSON. Map errors (including Firebase and network errors) to short human messages with a retry action. Use Next.js error boundaries (error.js, not-found.js), and log details server-side with a request id.
+Q14 Tap and press feedback: buttons, chips, cards and map regions give a subtle press state (for example scale 0.97 for 100 to 150 ms) and visible focus and hover states. Use transitions on state changes. Respect prefers-reduced-motion.
+Q15 Preferences persist: theme, language, selected state, map view, filters and chat open state are saved (versioned localStorage keys, plus the Firestore profile when signed in), restored on reload, login and new deployments, and never wiped on logout. Sync filters to the URL query string so views are shareable.
+Also avoid: lorem ipsum, placeholder copy, fake testimonials, "live" labels on non-live data, console.log leftovers, inconsistent border radii and shadows, and unused dependencies.
+
+PHASE 1 - DATA
+Copy demo-data/{states,parties,elections}.json into the repo as read-only reference data (do not edit values). Create typed loaders and a status function: before windowStart = upcoming, between windowStart and windowEnd = ongoing, after windowEnd = completed, using today's date or a demo-clock date. Entries with a verifyNote show an "unverified" badge. The DEMO-ONGOING entry is always labelled "Demo".
+Create npm run seed:demo to write synthetic complaints (about 150, varied by state, status, category and date) and booths (about 60 across several states) into Firestore, all with isSample:true. Seeding runs only from the CLI, only when ALLOW_SEED=true and NODE_ENV is not production. There is no seed API route and no hardcoded credentials.
+
+PHASE 2 - AUTH (Firebase)
+2.1 Login and register: Google sign-in; email + password with sendEmailVerification and a "check your inbox" screen with a resend button; password reset; optional phone OTP using RecaptchaVerifier (use Firebase test numbers for demos). Inline validation (valid email; password of at least 8 characters with a letter and a number). One generic message for a failed login.
+2.2 Users need a verified email (or verified phone) before using protected pages and APIs.
+2.3 Server: a requireUser(request) helper that verifies the Firebase ID token with firebase-admin (or an httpOnly, secure, sameSite session cookie) and rejects unverified users. Roles (citizen, admin) come from custom claims set only by a CLI script (npm run make-admin -- <email>). No default secrets anywhere.
+2.4 Firestore security rules: users read and write only their own profile; complaints readable by owner or admin; no client writes to reference data. Include the rules file.
+2.5 Rate-limit login-related actions and the chat endpoint with a small in-memory limiter (note it is per-instance).
+
+PHASE 3 - INDIA MAP (main feature)
+3.1 Use a GeoJSON of India's states and UTs that follows the official Survey of India boundary (J&K, Ladakh and Arunachal Pradesh as officially depicted). Pick an open-licensed source, record licence and URL in docs/data-sources.md, and commit the file. Map features to our ids (ISO 3166-2:IN style: Telangana = TS, Uttarakhand = UK, Odisha = OD, DH for Dadra & Nagar Haveli and Daman & Diu). Fail the build on any unmatched feature. If you cannot find a source with a correct boundary, tell me instead of using an incorrect one.
+3.2 Render with d3-geo and SVG in a client component. No map tokens. Cache the GeoJSON with immutable caching.
+3.3 Views (toggle): "Ruling party" (fill = party colour), "Alliance" (NDA / INDIA / Other) and "Elections" (neutral fill; ongoing = pulsing ring, upcoming = dashed outline plus label, completed = thin solid outline). Always show a legend. Tiny UTs (Delhi, Puducherry, Chandigarh, Lakshadweep, Andaman and Nicobar) are clickable circle markers. Show state codes as labels so colour is never the only signal.
+3.4 Interaction: desktop hover shows a tooltip; touch and click select the state and open a details panel (side panel on desktop, bottom sheet on mobile). Keyboard accessible (focusable states, Enter selects, Esc closes) with aria-labels.
+3.5 Details panel: state name, ruling party and alliance, chief minister (only if present), assembly seats, last election year, next due year, election status, window dates with "Expected window, not yet announced by ECI" when officialScheduleAnnounced is false, number of booths in our data, and a link to the official ECI site.
+3.6 Beside the map, a synchronized list: Ongoing, Upcoming (sorted by date, with countdown) and Recently completed. Clicking an item highlights the state.
+3.7 A demo-clock control visible only when NEXT_PUBLIC_DEMO_MODE=true.
+3.8 Party colours are for identification only. Include a note and never rank or recommend parties. Check the palette for near-duplicates and adjust the display colours in a way that stays readable, without changing the data files.
+
+PHASE 4 - FEATURES CARRIED OVER FROM THE FIRST VERSION
+4.1 Home: concise hero with the headline "Know your vote" style message, with the map or chat visible above the fold; stats strip built from real data with source and year; AI chat panel with suggested questions the data can answer; voter profile and local status card; election timeline as a general process (Registration, Pre-election, Polling day, Counting) without fake "in progress" statuses; the ECI Action Hub with four official links (search electoral roll, register to vote via Form 6, know your candidate affidavits, Voter Helpline app); footer with helpline 1950 and the disclaimer.
+4.2 Languages: English, Hindi and Kannada UI via a simple i18n file, with a language switcher. Suggest a regional language from the visitor's region using the hosting platform's geolocation header (for example Vercel's region header; check docs) as a dismissible, non-blocking suggestion (for example Kannada for Karnataka). Never auto-switch, and save the choice (Q15). Never call a third-party IP service from the browser.
+4.3 Voter profile (signed in): name, state, constituency (dependent dropdown), language. Optional EPIC field validated with one shared regex on client and server. Never claim to verify the EPIC; link to the official ECI voter search. "Check another location": state and constituency dropdowns that show ruling party, next election, and booths count.
+4.4 Booths: search and filter by state and district, accessibility flag, a "Sample data" badge for synthetic records; fields we do not have show "Not available".
+4.5 Complaints: citizens create, view, edit while pending, and delete their own pending complaints (categories, state, description, idempotent create); admins view all and change status. Whitelist fields, validate enums, clamp pagination (limit 1 to 100), escape user text used in queries, and never expose phone or email to non-owners.
+4.6 Analytics: a visible filter bar (state, status, category, date range, reset) above KPI cards (total, resolved, awaiting action, booths) and charts (monthly volume, status breakdown, top categories, activity by region, resolution rate), a recent complaints table visible to admins only, CSV export of the filtered data, and a refresh control. Every widget responds to the filters. When data has not loaded or the user is signed out, show a clear message instead of zeros. No personal data in any public aggregate. Use "Updated <time>" instead of "live" unless it is live.
+4.3b AI assistant: server route only. Validate input (max 20 messages, 1000 characters each), try/catch, rate limit. It answers from our data (ruling party, upcoming elections, booths, complaint aggregates, the user's own state), says "I don't have that data" instead of guessing, mentions the demo-data date, stays politically neutral, and never recommends how to vote or whom to vote for. It appears as a side panel on Home and as a floating button on other pages. Responses stream. Include a test script with three questions that show the assistant using analytics and map data.
+4.7 Admin area (admin role only): complaint management and a data-freshness panel showing the dataset dates and the sample-data counts.
+
+PHASE 5 - DESIGN SYSTEM
+Define tokens for colours, spacing, radius, shadow, type scale and motion in one place. Flat saffron and navy identity. Use next/font for Inter, Noto Sans Devanagari and Noto Sans Kannada. Reusable components for Button, Input, Card, Badge, Skeleton, EmptyState, Toast, Modal (focus trap, Esc closes) and BottomSheet. Mobile-first. Branding: "Independent student project, not affiliated with the Election Commission of India" once in the top banner and once in the footer. Do not use ECI logos or national emblems.
+
+PHASE 6 - DEPLOY, DOCS AND QA
+Deploy to Vercel with environment variables documented (never in the repo), and add the deployed domain to Firebase authorised domains. One factual README (stack, setup, env vars, seed, make-admin, tests, deploy), a Data Sources and Credits page, and a Differences section if anything departs from the synopsis.
+Tests: unauthenticated API returns 401; non-owner cannot read another user's complaint; unverified user is rejected; analytics has no personal fields; map status logic with fixed dates; double submit creates one complaint.
+Manual QA checklist (record results in BUILD_NOTES.md): run every screen at 360px, 768px and 1280px, in light and dark, at 200% zoom, on a throttled network and offline; open the keyboard on chat and forms; double-tap every submit; sign up as a brand-new user and walk the first-run path; change preferences, reload, log out and back in, and confirm they persist.
+
+FINISH
+Write BUILD_NOTES.md: what was built per phase, which Q1 to Q15 items were checked and how, what was skipped and why, commands I must run, and remaining risks. Do not claim anything works unless you ran it.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-03T02:20:51+05:30.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Claude Opus 4.6 (Thinking). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>

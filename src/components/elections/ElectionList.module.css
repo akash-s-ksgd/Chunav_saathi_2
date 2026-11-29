@@ -1,3 +1,8 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom
+ * paper: oklch(98% 0.008 72) · accent: oklch(58% 0.16 35) · display: Afacad · body: Inter
+ * nav: sticky wordmark + inline links + account · signature: election calendar list with filters · states: default hover focus active disabled loading error success
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+
 .list {
   display: grid;
   gap: 1rem;

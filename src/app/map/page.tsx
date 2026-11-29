@@ -34,7 +34,6 @@ export default async function MapPage({
   return (
     <main className={styles.page}>
       <header className={styles.heading}>
-        <p>Explore India</p>
         <h1>Election map</h1>
         <span>Reference data only; party colors identify affiliations and do not imply endorsement.</span>
       </header>

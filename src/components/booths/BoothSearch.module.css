@@ -1,4 +1,9 @@
-.searchPage { display: grid; gap: 1rem; }
+/* Hallmark · shape: app screen · genre: editorial · theme: custom
+ * paper: oklch(98% 0.008 72) · accent: oklch(58% 0.16 35) · display: Afacad · body: Inter
+ * nav: sticky wordmark + inline links + account · signature: polling booth search with filters · states: default hover focus active disabled loading error success
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+
+.searchPage { display: grid; gap: var(--space-md); }
 .filters { display: grid; grid-template-columns: minmax(200px, 2fr) minmax(160px, 1fr) minmax(150px, 1fr) auto; align-items: end; gap: .75rem; padding: 1rem; border: 1px solid var(--color-border); border-radius: .85rem; background: var(--color-surface); }
 .filters label { display: grid; gap: .35rem; font-size: .82rem; font-weight: 700; }
 .filters select, .searchField span { min-height: 44px; border: 1px solid var(--color-border); border-radius: .55rem; background: var(--color-surface); color: var(--color-text-primary); }

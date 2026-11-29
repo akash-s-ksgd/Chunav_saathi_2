@@ -1,5 +1,46 @@
-.page { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 4rem; }
-.skeleton { height: 7rem; border-radius: .8rem; background: #e8ebef; animation: pulse 1.2s ease-in-out infinite alternate; }
-.errorPage { max-width: 40rem; margin: 4rem auto; padding: 2rem; text-align: center; border: 1px solid #d8dce2; border-radius: 1rem; }
-.errorPage button { min-height: 44px; padding: .5rem 1rem; border: 0; border-radius: .5rem; background: #a84700; color: white; font: inherit; font-weight: 700; cursor: pointer; }
-@keyframes pulse { to { opacity: .55; } }
+/* Hallmark · shape: app screen · genre: editorial · theme: custom
+ * paper: oklch(98% 0.008 72) · accent: oklch(58% 0.16 35) · display: Afacad · body: Inter
+ * nav: sticky wordmark + inline links + account · signature: profile editor with voter info · states: default hover focus active disabled loading error success
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+
+.page {
+  width: min(var(--container), calc(100% - var(--space-4)));
+  margin: 0 auto;
+  padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+.skeleton {
+  height: 7rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-skeleton);
+  animation: pulse 1.2s var(--ease-in-out) infinite alternate;
+}
+
+.errorPage {
+  max-width: 40rem;
+  margin: var(--space-3xl) auto;
+  padding: var(--space-2xl);
+  text-align: center;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+}
+
+.errorPage button {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font: inherit;
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+
+.errorPage button:hover {
+  background: var(--color-accent-hover);
+}
+
+@keyframes pulse {
+  to { opacity: 0.55; }
+}

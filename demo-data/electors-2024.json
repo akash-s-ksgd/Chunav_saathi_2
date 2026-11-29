@@ -1,0 +1,938 @@
+{
+  "AP": {
+    "stateId": "AP",
+    "stateName": "Andhra Pradesh",
+    "pollingStations": 46165,
+    "generalElectors": {
+      "male": 20009275,
+      "female": 20727065,
+      "thirdGender": 3482,
+      "total": 40739822
+    },
+    "overseasElectors": {
+      "male": 5999,
+      "female": 1602,
+      "thirdGender": 2,
+      "total": 7603
+    },
+    "serviceElectors": {
+      "male": 65047,
+      "female": 2387,
+      "thirdGender": 0,
+      "total": 67434
+    },
+    "totalElectors": 40807256,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "AR": {
+    "stateId": "AR",
+    "stateName": "Arunachal Pradesh",
+    "pollingStations": 2226,
+    "generalElectors": {
+      "male": 433760,
+      "female": 449050,
+      "thirdGender": 6,
+      "total": 882816
+    },
+    "overseasElectors": {
+      "male": 0,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 0
+    },
+    "serviceElectors": {
+      "male": 5644,
+      "female": 100,
+      "thirdGender": 0,
+      "total": 5744
+    },
+    "totalElectors": 888560,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "AS": {
+    "stateId": "AS",
+    "stateName": "Assam",
+    "pollingStations": 28645,
+    "generalElectors": {
+      "male": 12179358,
+      "female": 12122188,
+      "thirdGender": 414,
+      "total": 24301960
+    },
+    "overseasElectors": {
+      "male": 10,
+      "female": 5,
+      "thirdGender": 0,
+      "total": 15
+    },
+    "serviceElectors": {
+      "male": 63888,
+      "female": 1741,
+      "thirdGender": 0,
+      "total": 65629
+    },
+    "totalElectors": 24367589,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "BR": {
+    "stateId": "BR",
+    "stateName": "Bihar",
+    "pollingStations": 77392,
+    "generalElectors": {
+      "male": 40029136,
+      "female": 36401903,
+      "thirdGender": 2290,
+      "total": 76433329
+    },
+    "overseasElectors": {
+      "male": 75,
+      "female": 6,
+      "thirdGender": 0,
+      "total": 81
+    },
+    "serviceElectors": {
+      "male": 158700,
+      "female": 8769,
+      "thirdGender": 0,
+      "total": 167469
+    },
+    "totalElectors": 76600798,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "CG": {
+    "stateId": "CG",
+    "stateName": "Chhattisgarh",
+    "pollingStations": 24109,
+    "generalElectors": {
+      "male": 10180405,
+      "female": 10332115,
+      "thirdGender": 732,
+      "total": 20513252
+    },
+    "overseasElectors": {
+      "male": 19,
+      "female": 3,
+      "thirdGender": 0,
+      "total": 22
+    },
+    "serviceElectors": {
+      "male": 19043,
+      "female": 858,
+      "thirdGender": 0,
+      "total": 19901
+    },
+    "totalElectors": 20533153,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "GA": {
+    "stateId": "GA",
+    "stateName": "Goa",
+    "pollingStations": 1725,
+    "generalElectors": {
+      "male": 565628,
+      "female": 601300,
+      "thirdGender": 11,
+      "total": 1166939
+    },
+    "overseasElectors": {
+      "male": 59,
+      "female": 24,
+      "thirdGender": 0,
+      "total": 83
+    },
+    "serviceElectors": {
+      "male": 293,
+      "female": 4,
+      "thirdGender": 0,
+      "total": 297
+    },
+    "totalElectors": 1167236,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "GJ": {
+    "stateId": "GJ",
+    "stateName": "Gujarat",
+    "pollingStations": 50677,
+    "generalElectors": {
+      "male": 25469723,
+      "female": 23978243,
+      "thirdGender": 1503,
+      "total": 49449469
+    },
+    "overseasElectors": {
+      "male": 654,
+      "female": 196,
+      "thirdGender": 0,
+      "total": 850
+    },
+    "serviceElectors": {
+      "male": 26457,
+      "female": 906,
+      "thirdGender": 0,
+      "total": 27363
+    },
+    "totalElectors": 49476832,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "HR": {
+    "stateId": "HR",
+    "stateName": "Haryana",
+    "pollingStations": 19812,
+    "generalElectors": {
+      "male": 10474461,
+      "female": 9250339,
+      "thirdGender": 457,
+      "total": 19725257
+    },
+    "overseasElectors": {
+      "male": 526,
+      "female": 198,
+      "thirdGender": 0,
+      "total": 724
+    },
+    "serviceElectors": {
+      "male": 104785,
+      "female": 4560,
+      "thirdGender": 0,
+      "total": 109345
+    },
+    "totalElectors": 19834602,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "HP": {
+    "stateId": "HP",
+    "stateName": "Himachal Pradesh",
+    "pollingStations": 7990,
+    "generalElectors": {
+      "male": 2807387,
+      "female": 2748578,
+      "thirdGender": 36,
+      "total": 5556001
+    },
+    "overseasElectors": {
+      "male": 18,
+      "female": 7,
+      "thirdGender": 0,
+      "total": 25
+    },
+    "serviceElectors": {
+      "male": 65225,
+      "female": 1531,
+      "thirdGender": 0,
+      "total": 66756
+    },
+    "totalElectors": 5622757,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "JH": {
+    "stateId": "JH",
+    "stateName": "Jharkhand",
+    "pollingStations": 29521,
+    "generalElectors": {
+      "male": 12937458,
+      "female": 12448225,
+      "thirdGender": 469,
+      "total": 25386152
+    },
+    "overseasElectors": {
+      "male": 96,
+      "female": 28,
+      "thirdGender": 0,
+      "total": 124
+    },
+    "serviceElectors": {
+      "male": 42428,
+      "female": 1916,
+      "thirdGender": 0,
+      "total": 44344
+    },
+    "totalElectors": 25430496,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "KA": {
+    "stateId": "KA",
+    "stateName": "Karnataka",
+    "pollingStations": 58834,
+    "generalElectors": {
+      "male": 26933750,
+      "female": 26847145,
+      "thirdGender": 4920,
+      "total": 53785815
+    },
+    "overseasElectors": {
+      "male": 2270,
+      "female": 893,
+      "thirdGender": 1,
+      "total": 3164
+    },
+    "serviceElectors": {
+      "male": 44801,
+      "female": 1595,
+      "thirdGender": 0,
+      "total": 46396
+    },
+    "totalElectors": 53832211,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "KL": {
+    "stateId": "KL",
+    "stateName": "Kerala",
+    "pollingStations": 25177,
+    "generalElectors": {
+      "male": 13102288,
+      "female": 13996729,
+      "thirdGender": 309,
+      "total": 27099326
+    },
+    "overseasElectors": {
+      "male": 82324,
+      "female": 5890,
+      "thirdGender": 9,
+      "total": 88223
+    },
+    "serviceElectors": {
+      "male": 55065,
+      "female": 2617,
+      "thirdGender": 0,
+      "total": 57682
+    },
+    "totalElectors": 27157008,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "MP": {
+    "stateId": "MP",
+    "stateName": "Madhya Pradesh",
+    "pollingStations": 64523,
+    "generalElectors": {
+      "male": 28951705,
+      "female": 27387122,
+      "thirdGender": 1237,
+      "total": 56340064
+    },
+    "overseasElectors": {
+      "male": 86,
+      "female": 24,
+      "thirdGender": 0,
+      "total": 110
+    },
+    "serviceElectors": {
+      "male": 0,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 75157
+    },
+    "totalElectors": 56415221,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "MH": {
+    "stateId": "MH",
+    "stateName": "Maharashtra",
+    "pollingStations": 97325,
+    "generalElectors": {
+      "male": 47472379,
+      "female": 43766808,
+      "thirdGender": 5492,
+      "total": 91244679
+    },
+    "overseasElectors": {
+      "male": 4095,
+      "female": 1512,
+      "thirdGender": 0,
+      "total": 5607
+    },
+    "serviceElectors": {
+      "male": 115925,
+      "female": 3651,
+      "thirdGender": 0,
+      "total": 119576
+    },
+    "totalElectors": 91364255,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "MN": {
+    "stateId": "MN",
+    "stateName": "Manipur",
+    "pollingStations": 2955,
+    "generalElectors": {
+      "male": 979678,
+      "female": 1046706,
+      "thirdGender": 239,
+      "total": 2026623
+    },
+    "overseasElectors": {
+      "male": 0,
+      "female": 1,
+      "thirdGender": 0,
+      "total": 1
+    },
+    "serviceElectors": {
+      "male": 20849,
+      "female": 983,
+      "thirdGender": 0,
+      "total": 21832
+    },
+    "totalElectors": 2048455,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "ML": {
+    "stateId": "ML",
+    "stateName": "Meghalaya",
+    "pollingStations": 3512,
+    "generalElectors": {
+      "male": 1094947,
+      "female": 1122150,
+      "thirdGender": 3,
+      "total": 2217100
+    },
+    "overseasElectors": {
+      "male": 1,
+      "female": 2,
+      "thirdGender": 0,
+      "total": 3
+    },
+    "serviceElectors": {
+      "male": 3769,
+      "female": 66,
+      "thirdGender": 0,
+      "total": 3835
+    },
+    "totalElectors": 2220935,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "MZ": {
+    "stateId": "MZ",
+    "stateName": "Mizoram",
+    "pollingStations": 1276,
+    "generalElectors": {
+      "male": 414777,
+      "female": 441520,
+      "thirdGender": 0,
+      "total": 856297
+    },
+    "overseasElectors": {
+      "male": 0,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 0
+    },
+    "serviceElectors": {
+      "male": 4890,
+      "female": 90,
+      "thirdGender": 0,
+      "total": 4980
+    },
+    "totalElectors": 861277,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "NL": {
+    "stateId": "NL",
+    "stateName": "Nagaland",
+    "pollingStations": 2342,
+    "generalElectors": {
+      "male": 656489,
+      "female": 660544,
+      "thirdGender": 3,
+      "total": 1317036
+    },
+    "overseasElectors": {
+      "male": 0,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 0
+    },
+    "serviceElectors": {
+      "male": 7716,
+      "female": 110,
+      "thirdGender": 0,
+      "total": 7826
+    },
+    "totalElectors": 1324862,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "OD": {
+    "stateId": "OD",
+    "stateName": "Odisha",
+    "pollingStations": 37809,
+    "generalElectors": {
+      "male": 16850949,
+      "female": 16382031,
+      "thirdGender": 3380,
+      "total": 33236360
+    },
+    "overseasElectors": {
+      "male": 145,
+      "female": 38,
+      "thirdGender": 0,
+      "total": 183
+    },
+    "serviceElectors": {
+      "male": 47344,
+      "female": 2298,
+      "thirdGender": 0,
+      "total": 49642
+    },
+    "totalElectors": 33286002,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "PB": {
+    "stateId": "PB",
+    "stateName": "Punjab",
+    "pollingStations": 24433,
+    "generalElectors": {
+      "male": 11175395,
+      "female": 10056163,
+      "thirdGender": 750,
+      "total": 21232308
+    },
+    "overseasElectors": {
+      "male": 1210,
+      "female": 385,
+      "thirdGender": 0,
+      "total": 1595
+    },
+    "serviceElectors": {
+      "male": 103881,
+      "female": 2754,
+      "thirdGender": 0,
+      "total": 106635
+    },
+    "totalElectors": 21338943,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "RJ": {
+    "stateId": "RJ",
+    "stateName": "Rajasthan",
+    "pollingStations": 51756,
+    "generalElectors": {
+      "male": 27602057,
+      "female": 25465932,
+      "thirdGender": 616,
+      "total": 53068605
+    },
+    "overseasElectors": {
+      "male": 203,
+      "female": 84,
+      "thirdGender": 0,
+      "total": 287
+    },
+    "serviceElectors": {
+      "male": 136320,
+      "female": 4873,
+      "thirdGender": 0,
+      "total": 141193
+    },
+    "totalElectors": 53209798,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "SK": {
+    "stateId": "SK",
+    "stateName": "Sikkim",
+    "pollingStations": 624,
+    "generalElectors": {
+      "male": 232117,
+      "female": 230334,
+      "thirdGender": 5,
+      "total": 462456
+    },
+    "overseasElectors": {
+      "male": 0,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 0
+    },
+    "serviceElectors": {
+      "male": 1961,
+      "female": 31,
+      "thirdGender": 0,
+      "total": 1992
+    },
+    "totalElectors": 464448,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "TN": {
+    "stateId": "TN",
+    "stateName": "Tamil Nadu",
+    "pollingStations": 68144,
+    "generalElectors": {
+      "male": 30396330,
+      "female": 31485724,
+      "thirdGender": 8294,
+      "total": 61890348
+    },
+    "overseasElectors": {
+      "male": 2854,
+      "female": 626,
+      "thirdGender": 0,
+      "total": 3480
+    },
+    "serviceElectors": {
+      "male": 69372,
+      "female": 1901,
+      "thirdGender": 0,
+      "total": 71273
+    },
+    "totalElectors": 61961621,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "TS": {
+    "stateId": "TS",
+    "stateName": "Telangana",
+    "pollingStations": 35356,
+    "generalElectors": {
+      "male": 16431777,
+      "female": 16587221,
+      "thirdGender": 277,
+      "total": 33021735
+    },
+    "overseasElectors": {
+      "male": 2766,
+      "female": 632,
+      "thirdGender": 1,
+      "total": 3399
+    },
+    "serviceElectors": {
+      "male": 14821,
+      "female": 557,
+      "thirdGender": 0,
+      "total": 15378
+    },
+    "totalElectors": 33037113,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "TR": {
+    "stateId": "TR",
+    "stateName": "Tripura",
+    "pollingStations": 3349,
+    "generalElectors": {
+      "male": 1435172,
+      "female": 1421679,
+      "thirdGender": 74,
+      "total": 2856925
+    },
+    "overseasElectors": {
+      "male": 0,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 0
+    },
+    "serviceElectors": {
+      "male": 10079,
+      "female": 187,
+      "thirdGender": 0,
+      "total": 10266
+    },
+    "totalElectors": 2867191,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "UK": {
+    "stateId": "UK",
+    "stateName": "Uttarakhand",
+    "pollingStations": 11729,
+    "generalElectors": {
+      "male": 4270597,
+      "female": 3972540,
+      "thirdGender": 286,
+      "total": 8243423
+    },
+    "overseasElectors": {
+      "male": 34,
+      "female": 12,
+      "thirdGender": 0,
+      "total": 46
+    },
+    "serviceElectors": {
+      "male": 90763,
+      "female": 2594,
+      "thirdGender": 0,
+      "total": 93357
+    },
+    "totalElectors": 8336780,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "UP": {
+    "stateId": "UP",
+    "stateName": "Uttar Pradesh",
+    "pollingStations": 162012,
+    "generalElectors": {
+      "male": 81433752,
+      "female": 71482605,
+      "thirdGender": 7705,
+      "total": 152924062
+    },
+    "overseasElectors": {
+      "male": 824,
+      "female": 329,
+      "thirdGender": 0,
+      "total": 1153
+    },
+    "serviceElectors": {
+      "male": 285135,
+      "female": 12732,
+      "thirdGender": 0,
+      "total": 297867
+    },
+    "totalElectors": 153221929,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "WB": {
+    "stateId": "WB",
+    "stateName": "West Bengal",
+    "pollingStations": 80453,
+    "generalElectors": {
+      "male": 38530981,
+      "female": 37304960,
+      "thirdGender": 1837,
+      "total": 75837778
+    },
+    "overseasElectors": {
+      "male": 194,
+      "female": 107,
+      "thirdGender": 0,
+      "total": 301
+    },
+    "serviceElectors": {
+      "male": 110028,
+      "female": 4072,
+      "thirdGender": 0,
+      "total": 114100
+    },
+    "totalElectors": 75951878,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "AN": {
+    "stateId": "AN",
+    "stateName": "Andaman & Nicobar Islands",
+    "pollingStations": 412,
+    "generalElectors": {
+      "male": 162389,
+      "female": 149410,
+      "thirdGender": 3,
+      "total": 311802
+    },
+    "overseasElectors": {
+      "male": 1,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 1
+    },
+    "serviceElectors": {
+      "male": 543,
+      "female": 28,
+      "thirdGender": 0,
+      "total": 571
+    },
+    "totalElectors": 312373,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "CH": {
+    "stateId": "CH",
+    "stateName": "Chandigarh",
+    "pollingStations": 614,
+    "generalElectors": {
+      "male": 336110,
+      "female": 312819,
+      "thirdGender": 35,
+      "total": 648964
+    },
+    "overseasElectors": {
+      "male": 24,
+      "female": 19,
+      "thirdGender": 0,
+      "total": 43
+    },
+    "serviceElectors": {
+      "male": 615,
+      "female": 76,
+      "thirdGender": 0,
+      "total": 691
+    },
+    "totalElectors": 649655,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "DH": {
+    "stateId": "DH",
+    "stateName": "Dadra & Nagar Haveli and Daman & Diu",
+    "pollingStations": 446,
+    "generalElectors": {
+      "male": 211624,
+      "female": 197503,
+      "thirdGender": 0,
+      "total": 409127
+    },
+    "overseasElectors": {
+      "male": 32,
+      "female": 32,
+      "thirdGender": 0,
+      "total": 64
+    },
+    "serviceElectors": {
+      "male": 18,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 18
+    },
+    "totalElectors": 409145,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "JK": {
+    "stateId": "JK",
+    "stateName": "Jammu and Kashmir",
+    "pollingStations": 11629,
+    "generalElectors": {
+      "male": 4435523,
+      "female": 4258105,
+      "thirdGender": 161,
+      "total": 8693789
+    },
+    "overseasElectors": {
+      "male": 0,
+      "female": 1,
+      "thirdGender": 0,
+      "total": 1
+    },
+    "serviceElectors": {
+      "male": 74083,
+      "female": 1260,
+      "thirdGender": 0,
+      "total": 75343
+    },
+    "totalElectors": 8769132,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "LA": {
+    "stateId": "LA",
+    "stateName": "Ladakh",
+    "pollingStations": 577,
+    "generalElectors": {
+      "male": 91703,
+      "female": 90867,
+      "thirdGender": 0,
+      "total": 182570
+    },
+    "overseasElectors": {
+      "male": 0,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 0
+    },
+    "serviceElectors": {
+      "male": 5704,
+      "female": 9,
+      "thirdGender": 0,
+      "total": 5713
+    },
+    "totalElectors": 188283,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "DL": {
+    "stateId": "DL",
+    "stateName": "NCT OF Delhi",
+    "pollingStations": 13637,
+    "generalElectors": {
+      "male": 7986572,
+      "female": 6730371,
+      "thirdGender": 1176,
+      "total": 14718119
+    },
+    "overseasElectors": {
+      "male": 568,
+      "female": 320,
+      "thirdGender": 0,
+      "total": 888
+    },
+    "serviceElectors": {
+      "male": 10481,
+      "female": 1634,
+      "thirdGender": 0,
+      "total": 12115
+    },
+    "totalElectors": 14730234,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "LD": {
+    "stateId": "LD",
+    "stateName": "Lakshadweep",
+    "pollingStations": 55,
+    "generalElectors": {
+      "male": 29152,
+      "female": 28442,
+      "thirdGender": 0,
+      "total": 57594
+    },
+    "overseasElectors": {
+      "male": 0,
+      "female": 0,
+      "thirdGender": 0,
+      "total": 0
+    },
+    "serviceElectors": {
+      "male": 164,
+      "female": 2,
+      "thirdGender": 0,
+      "total": 166
+    },
+    "totalElectors": 57760,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  },
+  "PY": {
+    "stateId": "PY",
+    "stateName": "Puducherry",
+    "pollingStations": 961,
+    "generalElectors": {
+      "male": 479329,
+      "female": 541437,
+      "thirdGender": 148,
+      "total": 1020914
+    },
+    "overseasElectors": {
+      "male": 311,
+      "female": 52,
+      "thirdGender": 0,
+      "total": 363
+    },
+    "serviceElectors": {
+      "male": 292,
+      "female": 16,
+      "thirdGender": 0,
+      "total": 308
+    },
+    "totalElectors": 1021222,
+    "dataYear": 2024,
+    "source": "Election Commission of India - Final Publication of Electoral Roll w.r.t. 01.01.2024 as qualifying date"
+  }
+}

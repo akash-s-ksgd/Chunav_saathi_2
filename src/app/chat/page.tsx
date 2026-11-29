@@ -30,7 +30,6 @@ export default async function ChatPage({
       <header className={styles.header}>
         <span className={styles.icon}><MessageSquareText size={22} aria-hidden="true" /></span>
         <div>
-          <p>ChunavSaathi assistant</p>
           <h1>Ask about voter information</h1>
           <span>Neutral answers grounded in this app&apos;s reference data.</span>
         </div>

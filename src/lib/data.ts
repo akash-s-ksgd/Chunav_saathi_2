@@ -3,12 +3,14 @@
  * Data is imported at build time — no runtime fetch for these.
  * ────────────────────────────────────────────────────────────── */
 
-import type { State, Party, Election, ElectionStatus, ElectionWithStatus } from '@/types';
+import type { State, Party, Election, ElectionStatus, ElectionWithStatus, ElectorData, BoothElectoralRoll } from '@/types';
 
 import statesData from '../../demo-data/states.json';
 import partiesData from '../../demo-data/parties.json';
 import electionsData from '../../demo-data/elections.json';
 import geoJsonData from '../../demo-data/india-states.json';
+import electorsData from '../../demo-data/electors-2024.json' with { type: 'json' };
+import boothElectoralRollsData from '../../demo-data/costituents/booth-electoral-rolls.json' with { type: 'json' };
 
 /* ── Typed exports ──────────────────────────────────────────── */
 
@@ -16,11 +18,15 @@ export const states: State[] = statesData as State[];
 export const parties: Party[] = partiesData as Party[];
 export const elections: Election[] = electionsData as Election[];
 export const indiaGeoJson = geoJsonData;
+export const electors: Record<string, ElectorData> = electorsData as Record<string, ElectorData>;
+export const boothElectoralRolls: Record<string, { assemblyConstituency: string; booths: BoothElectoralRoll[] }> = boothElectoralRollsData as Record<string, { assemblyConstituency: string; booths: BoothElectoralRoll[] }>;
 
 /* ── Lookup maps ────────────────────────────────────────────── */
 
 const stateMap = new Map<string, State>(states.map((s) => [s.id, s]));
 const partyMap = new Map<string, Party>(parties.map((p) => [p.id, p]));
+const electorMap = new Map<string, ElectorData>(Object.entries(electors));
+const boothRollsMap = new Map<string, { assemblyConstituency: string; booths: BoothElectoralRoll[] }>(Object.entries(boothElectoralRolls));
 
 export function getState(id: string): State | undefined {
   return stateMap.get(id);
@@ -28,6 +34,29 @@ export function getState(id: string): State | undefined {
 
 export function getParty(id: string): Party | undefined {
   return partyMap.get(id);
+}
+
+export function getElectors(stateId: string): ElectorData | undefined {
+  return electorMap.get(stateId);
+}
+
+export function getAllElectors(): ElectorData[] {
+  return Array.from(electorMap.values());
+}
+
+/* ── Booth Electoral Roll helpers ────────────────────────────── */
+
+export function getBoothElectoralRolls(constituencyId: string): { assemblyConstituency: string; booths: BoothElectoralRoll[] } | undefined {
+  return boothRollsMap.get(constituencyId);
+}
+
+export function getAllBoothElectoralRolls(): Array<{ assemblyConstituency: string; booths: BoothElectoralRoll[] }> {
+  return Array.from(boothRollsMap.values());
+}
+
+export function getBoothsForConstituency(constituencyId: string): BoothElectoralRoll[] {
+  const data = boothRollsMap.get(constituencyId);
+  return data?.booths ?? [];
 }
 
 /* ── Election status logic ──────────────────────────────────── */

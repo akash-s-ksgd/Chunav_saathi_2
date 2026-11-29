@@ -1,22 +1,30 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom
+ * paper: oklch(98% 0.008 72) · accent: oklch(58% 0.16 35) · display: Afacad · body: Inter
+ * nav: sticky wordmark + inline links + account · signature: sign in form · states: default hover focus active disabled loading error success
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+
 .loading,
 .fallback {
-  width: min(100% - 2rem, 31rem);
+  width: min(100% - var(--space-4), 31rem);
   min-height: 24rem;
-  margin: 3rem auto;
-  padding: 2rem;
+  margin: var(--space-3xl) auto;
+  padding: var(--space-2xl);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  gap: var(--space-md);
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
 }
 
 .fallback h1 {
   margin: 0;
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
 }
 
 .fallback p {
-  color: var(--color-text-secondary);
+  color: var(--color-muted);
 }

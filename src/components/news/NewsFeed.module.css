@@ -1,7 +1,12 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom
+ * paper: oklch(98% 0.008 72) · accent: oklch(58% 0.16 35) · display: Afacad · body: Inter
+ * nav: sticky wordmark + inline links + account · signature: news feed with state tabs · states: default hover focus active disabled loading error success
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+
 .feed,
 .compact {
   min-width: 0;
-  color: var(--color-text-primary);
+  color: var(--color-ink);
 }
 
 .feed {

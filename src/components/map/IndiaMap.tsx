@@ -26,7 +26,7 @@ import {
   TINY_UT_IDS,
 } from './map-utils';
 import styles from './IndiaMap.module.css';
-import { Shield, Layers, Vote, Info, Plus, Minus, Move, Users } from 'lucide-react';
+import { Shield, Layers, Vote, Info, Plus, Minus, Move, Users, ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import { SegmentFilterControls } from '@/components/segments/SegmentFilterControls';
 import {
   formatSegmentMetric,
@@ -287,10 +287,10 @@ export default function IndiaMap({
             <Move size={17} aria-hidden="true" />
           </button>
           <div className={styles.panControls} aria-label="Pan map">
-            <button type="button" onClick={() => setPan((value) => ({ ...value, y: value.y - 36 }))} aria-label="Pan map up">↑</button>
-            <button type="button" onClick={() => setPan((value) => ({ ...value, x: value.x - 36 }))} aria-label="Pan map left">←</button>
-            <button type="button" onClick={() => setPan((value) => ({ ...value, y: value.y + 36 }))} aria-label="Pan map down">↓</button>
-            <button type="button" onClick={() => setPan((value) => ({ ...value, x: value.x + 36 }))} aria-label="Pan map right">→</button>
+            <button type="button" onClick={() => setPan((value) => ({ ...value, y: value.y - 36 }))} aria-label="Pan map up"><ArrowUp size={17} aria-hidden="true" /></button>
+            <button type="button" onClick={() => setPan((value) => ({ ...value, x: value.x - 36 }))} aria-label="Pan map left"><ArrowLeft size={17} aria-hidden="true" /></button>
+            <button type="button" onClick={() => setPan((value) => ({ ...value, y: value.y + 36 }))} aria-label="Pan map down"><ArrowDown size={17} aria-hidden="true" /></button>
+            <button type="button" onClick={() => setPan((value) => ({ ...value, x: value.x + 36 }))} aria-label="Pan map right"><ArrowRight size={17} aria-hidden="true" /></button>
           </div>
         </div>
         <svg

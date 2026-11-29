@@ -108,6 +108,27 @@ export interface UserProfile {
   };
 }
 
+/* ── Elector data (ECI 2024) ─────────────────────────────────── */
+
+export interface ElectorBreakdown {
+  male: number;
+  female: number;
+  thirdGender: number;
+  total: number;
+}
+
+export interface ElectorData {
+  stateId: string;
+  stateName: string;
+  pollingStations: number;
+  generalElectors: ElectorBreakdown;
+  overseasElectors: ElectorBreakdown;
+  serviceElectors: ElectorBreakdown;
+  totalElectors: number;
+  dataYear: number;
+  source: string;
+}
+
 /* ── Alliance colours ───────────────────────────────────────── */
 
 export const ALLIANCE_COLORS: Record<string, string> = {
@@ -115,3 +136,51 @@ export const ALLIANCE_COLORS: Record<string, string> = {
   INDIA: '#0072B1',
   Other: '#6B7280',
 };
+
+/* ── Booth / Electoral Roll data (ECI PDF) ───────────────────── */
+
+export interface VoterRecord {
+  epicNumber: string;          // EPIC / Voter ID number
+  name: string;                // Voter name
+  relativeName?: string;       // Father's/Husband's name
+  relativeType?: 'father' | 'husband' | 'mother' | 'wife' | 'other';
+  houseNumber?: string;        // House/door number
+  age?: number;                // Age
+  gender?: 'male' | 'female' | 'third';
+  photoAvailable?: boolean;    // Whether photo is in roll
+  partNumber?: string;         // Part/Section number
+  serialNumber?: string;       // Serial number in part
+}
+
+export interface BoothElectoralRoll {
+  boothId: string;             // Polling booth ID
+  boothName?: string;          // Polling booth name
+  stateId: string;             // State code
+  district?: string;           // District
+  assemblyConstituency?: string; // Assembly constituency number/name (e.g. "S10-152")
+  parliamentaryConstituency?: string; // Parliamentary constituency
+  year: number;                // Roll year (2025, 2026)
+  revision?: string;           // Revision identifier
+  language?: string;           // Language of roll (ENG, etc.)
+  voters: VoterRecord[];       // List of voters
+  totalVoters: number;         // Total count
+  maleVoters: number;          // Male count
+  femaleVoters: number;        // Female count
+  thirdGenderVoters: number;   // Third gender count
+  sourcePdf?: string;          // Source PDF filename
+  extractedAt?: string;        // ISO timestamp of extraction
+}
+
+export interface BoothData {
+  boothId: string;
+  name: string;
+  stateId: string;
+  district: string;
+  address: string;
+  isAccessible: boolean;
+  latitude: number | null;
+  longitude: number | null;
+  isSample: boolean;
+  // New electoral roll data
+  electoralRolls?: BoothElectoralRoll[];
+}
