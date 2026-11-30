@@ -1,31 +1,23 @@
+﻿'use client';
+
 import React from 'react';
+import { motion } from 'framer-motion';
 import styles from './Card.module.css';
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CardProps {
   children: React.ReactNode;
-  header?: React.ReactNode;
-  footer?: React.ReactNode;
-  variant?: 'default' | 'flat' | 'bordered';
-  padding?: 'normal' | 'tight' | 'none';
+  className?: string;
+  hoverable?: boolean;
 }
 
-export const Card: React.FC<CardProps> = ({
-  children,
-  header,
-  footer,
-  variant = 'default',
-  padding = 'normal',
-  className = '',
-  ...props
-}) => {
+export function Card({ children, className = '', hoverable = true }: CardProps) {
   return (
-    <div
-      className={`${styles.card} ${styles[variant]} ${styles[`pad-${padding}`]} ${className}`}
-      {...props}
+    <motion.div
+      className={`${styles.card} ${className}`}
+      whileHover={hoverable ? { y: -5, boxShadow: 'var(--shadow-lg)' } : {}}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
     >
-      {header && <div className={styles.header}>{header}</div>}
-      <div className={styles.body}>{children}</div>
-      {footer && <div className={styles.footer}>{footer}</div>}
-    </div>
+      {children}
+    </motion.div>
   );
-};
+}

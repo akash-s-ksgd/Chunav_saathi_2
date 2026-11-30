@@ -1,13 +1,17 @@
+﻿'use client';
+
 import React, { forwardRef } from 'react';
+import { motion, type HTMLMotionProps } from 'framer-motion';
 import styles from './Button.module.css';
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export type ButtonProps = Omit<HTMLMotionProps<'button'>, 'ref' | 'children'> & {
+  children?: React.ReactNode;
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
-}
+};
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -28,35 +32,23 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const isDisabled = disabled || isLoading;
 
-    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-      if (isDisabled) {
-        e.preventDefault();
-        return;
-      }
-      onClick?.(e);
-    };
-
     return (
-      <button
+      <motion.button
         ref={ref}
         type={type}
         disabled={isDisabled}
-        onClick={handleClick}
-        className={`${styles.button} ${styles[variant]} ${styles[size]} ${isDisabled ? styles.disabled : ''} ${className}`}
+        onClick={onClick}
+        whileHover={!isDisabled ? { scale: 1.02, y: -2 } : {}}
+        whileTap={!isDisabled ? { scale: 0.98, y: 0 } : {}}
+        className={`${styles.button} ${styles[variant]} ${styles[size]} ${className}`}
         aria-busy={isLoading}
         {...props}
       >
-        {isLoading && (
-          <span className={styles.spinner} aria-hidden="true" />
-        )}
-        {!isLoading && leftIcon && (
-          <span className={styles.icon}>{leftIcon}</span>
-        )}
+        {isLoading && <span className={styles.spinner} aria-hidden='true' />}
+        {!isLoading && leftIcon && <span className={styles.icon}>{leftIcon}</span>}
         <span className={styles.content}>{children}</span>
-        {!isLoading && rightIcon && (
-          <span className={styles.icon}>{rightIcon}</span>
-        )}
-      </button>
+        {!isLoading && rightIcon && <span className={styles.icon}>{rightIcon}</span>}
+      </motion.button>
     );
   }
 );

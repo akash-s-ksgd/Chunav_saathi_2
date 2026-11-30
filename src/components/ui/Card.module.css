@@ -1,69 +1,8 @@
 ﻿.card {
-  background-color: var(--color-surface);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border);
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
   box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-border-strong);
-}
-
-.flat {
-  box-shadow: none;
-  background-color: var(--color-bg-secondary);
-  border-color: transparent;
-}
-
-.bordered {
-  border-width: 2px;
-  border-color: var(--color-border-strong);
-}
-
-.pad-normal .body {
-  padding: var(--space-6);
-}
-
-@media (max-width: 768px) {
-  .pad-normal .body {
-    padding: var(--space-4);
-  }
-}
-
-.pad-tight .body {
-  padding: var(--space-3);
-}
-
-.pad-none .body {
-  padding: 0;
-}
-
-.header {
-  padding: var(--space-4) var(--space-6);
-  border-bottom: 1px solid var(--color-border);
-  background-color: color-mix(in oklab, var(--color-surface) 96%, var(--color-ink));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.header h2, .header h3 {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
-}
-
-.footer {
-  padding: var(--space-4) var(--space-6);
-  border-top: 1px solid var(--color-border);
-  background-color: var(--color-bg-secondary);
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
+  transition: box-shadow 0.2s ease;
 }
