@@ -1,0 +1,58 @@
+name: Import revamp snapshot
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (full history)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download bundle
+        run: |
+          set -euo pipefail
+          LANDING="https://tmpfiles.org/wqAMuKZRrZsW/import-bundle.tar.gz"
+          URL=""
+          for i in 1 2 3 4 5; do
+            URL=$(curl -sfL --max-time 60 "$LANDING" | grep -oE 'https://tmpfiles\.org/dl/[^"'"'"' ]+' | head -1 || true)
+            [ -n "$URL" ] && break
+            echo "retry $i: could not resolve direct URL, sleeping"
+            sleep 15
+          done
+          if [ -z "$URL" ]; then
+            echo "FAILED to resolve direct download URL from landing page" >&2
+            exit 1
+          fi
+          echo "Direct URL: $URL"
+          curl -fL --retry 3 --retry-delay 10 --max-time 300 -o /tmp/bundle.tar.gz "$URL"
+          echo "ad6831caef56c95bd23475c445d83052d79ea4d38955979b38b883dea071ade0  /tmp/bundle.tar.gz" | sha256sum -c -
+
+      - name: Replace tree with bundle
+        run: |
+          set -euo pipefail
+          # remove everything except .git (the old tree and this bootstrap workflow)
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          # unpack the snapshot (174 files: full Next.js app + data + scripts)
+          tar xzf /tmp/bundle.tar.gz
+          # restore the ECI sample roll PDFs from the previous main tree
+          git checkout 6b36d2f98a881763e2f48af289c78699d040a16a -- demo-data/costituents
+
+      - name: Commit and push to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import ChunavSaathi revamp: India-first map, Karnataka rolls, assistant, auth pages, detailed README" || { echo "nothing to commit"; exit 0; }
+          git push origin main
+          git push origin --delete import-bootstrap || true
