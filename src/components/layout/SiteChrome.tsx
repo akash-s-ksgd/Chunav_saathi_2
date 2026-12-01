@@ -26,7 +26,6 @@ import {
   Globe,
   Users,
 } from 'lucide-react';
-import styles from './SiteChrome.module.css';
 
 const navigation = [
   { href: '/map', label: 'Map', icon: MapPin },
