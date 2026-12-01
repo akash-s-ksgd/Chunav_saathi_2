@@ -34,7 +34,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const totalElectors = Object.values(electors).reduce((sum, s) => sum + s.totalElectors, 0);
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} container stack`}>
       <Hero />
       <Marquee speed={35} className={styles.statesMarquee}>
         {states.map((s) => (
