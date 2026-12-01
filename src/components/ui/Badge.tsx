@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './Badge.module.css';
+const styles: Record<string, string> = {};
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;

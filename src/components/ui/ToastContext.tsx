@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
-import styles from './Toast.module.css';
+const styles: Record<string, string> = {};
 
 export type ToastType = 'success' | 'error' | 'info' | 'warning';
 

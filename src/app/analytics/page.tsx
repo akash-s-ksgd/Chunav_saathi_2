@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { AnalyticsDashboard, type AnalyticsFilters } from '@/components/analytics/AnalyticsDashboard';
 import { states } from '@/lib/data';
 import { parseVoterSegmentFilters } from '@/lib/voter-segments';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export const metadata: Metadata = {
   title: 'Analytics | ChunavSaathi',

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import styles from './not-found.module.css';
+const styles: Record<string, string> = {};
 
 export const metadata: Metadata = {
   title: 'Page not found | ChunavSaathi',

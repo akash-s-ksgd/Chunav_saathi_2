@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { ElectionList, type ElectionFilters } from '@/components/elections/ElectionList';
 import { elections, getElectionsWithStatus, states } from '@/lib/data';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export const metadata: Metadata = {
   title: 'Election calendar | ChunavSaathi',

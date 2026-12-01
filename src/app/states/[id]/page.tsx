@@ -7,7 +7,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { NewsFeed } from '@/components/news/NewsFeed';
 import { Badge } from '@/components/ui/Badge';
 import { getElectionsForState, getParty, getState, states } from '@/lib/data';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export function generateStaticParams() {
   return states.map((state) => ({ id: state.id }));

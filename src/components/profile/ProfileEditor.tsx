@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/Input';
 import { getReauthenticationErrorMessage, useAuth } from '@/lib/auth-context';
 import { isValidEpic, normalizeEpic } from '@/lib/epic-validation';
 import type { State, UserProfile } from '@/types';
-import styles from './ProfileEditor.module.css';
+const styles: Record<string, string> = {};
 
 const languages = [
   { value: 'en', label: 'English' },

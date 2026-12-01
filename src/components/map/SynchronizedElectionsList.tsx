@@ -17,7 +17,7 @@ import type { ElectionWithStatus } from '@/types';
 import { DEFAULT_PARTY_COLOR, ELECTION_STATUS_COLORS, getPartyColor } from './map-utils';
 import { Badge } from '@/components/ui/Badge';
 import { Search, Calendar, Clock, Vote, CheckCircle2 } from 'lucide-react';
-import styles from './SynchronizedElectionsList.module.css';
+const styles: Record<string, string> = {};
 
 interface SynchronizedElectionsListProps {
   selectedStateId: string | null;

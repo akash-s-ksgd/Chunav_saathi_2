@@ -24,7 +24,7 @@ import {
 } from '@/lib/voter-segments';
 import { states } from '@/lib/data';
 import { usePersistentState } from '@/lib/use-persistent-state';
-import styles from './MapSection.module.css';
+const styles: Record<string, string> = {};
 
 const VIEW_STORAGE_KEY = 'chunav_map_view_v1';
 const STATE_STORAGE_KEY = 'chunav_selected_state_v1';

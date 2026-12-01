@@ -39,7 +39,7 @@ import {
   SYNTHETIC_DATA_NOTICE,
   type VoterSegmentFilters,
 } from '@/lib/voter-segments';
-import styles from './StateDetailsPanel.module.css';
+const styles: Record<string, string> = {};
 
 interface StateDetailsPanelProps {
   stateId: string | null;

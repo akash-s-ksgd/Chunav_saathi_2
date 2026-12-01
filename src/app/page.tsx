@@ -7,7 +7,7 @@ import { HomeExplorer } from '@/components/home/HomeExplorer';
 import { Marquee } from '@/components/ui/Marquee';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { states, elections, electors } from '@/lib/data';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 const actionLinks = [
   { title: 'Search the electoral roll', description: 'Find your voter registration using ECI.', href: 'https://electoralsearch.eci.gov.in/' },

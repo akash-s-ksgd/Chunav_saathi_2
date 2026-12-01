@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import styles from './Breadcrumbs.module.css';
+const styles: Record<string, string> = {};
 
 export interface BreadcrumbItem {
   label: string;

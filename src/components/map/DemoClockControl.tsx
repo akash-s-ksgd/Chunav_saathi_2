@@ -8,7 +8,7 @@
 
 import React from 'react';
 import { Clock, RotateCcw } from 'lucide-react';
-import styles from './DemoClockControl.module.css';
+const styles: Record<string, string> = {};
 
 interface DemoClockControlProps {
   currentDate: Date;

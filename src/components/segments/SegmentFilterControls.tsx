@@ -9,7 +9,7 @@ import {
   type SegmentFilterAction,
   type VoterSegmentFilters,
 } from '@/lib/voter-segments';
-import styles from './SegmentFilterControls.module.css';
+const styles: Record<string, string> = {};
 
 const incomeLabels: Record<(typeof INCOME_BANDS)[number], string> = {
   low: 'Low',

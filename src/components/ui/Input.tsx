@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import styles from './Input.module.css';
+const styles: Record<string, string> = {};
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ExternalLink } from 'lucide-react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export const metadata: Metadata = {
   title: 'Voter guide | ChunavSaathi',

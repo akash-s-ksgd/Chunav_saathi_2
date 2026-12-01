@@ -1,5 +1,5 @@
 import { Skeleton } from '@/components/ui/Skeleton';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export default function MapLoading() {
   return (

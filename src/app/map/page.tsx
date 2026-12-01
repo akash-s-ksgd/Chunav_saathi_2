@@ -4,7 +4,7 @@ import MapSection from '@/components/map/MapSection';
 import type { MapViewMode } from '@/components/map/map-utils';
 import { states } from '@/lib/data';
 import { parseVoterSegmentFilters } from '@/lib/voter-segments';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export const metadata: Metadata = {
   title: 'India election map | ChunavSaathi',

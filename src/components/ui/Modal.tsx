@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
-import styles from './Modal.module.css';
+const styles: Record<string, string> = {};
 
 export interface ModalProps {
   isOpen: boolean;

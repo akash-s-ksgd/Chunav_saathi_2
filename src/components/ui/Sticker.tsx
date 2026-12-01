@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './Sticker.module.css';
+const styles: Record<string, string> = {};
 
 interface StickerProps {
   children: React.ReactNode;

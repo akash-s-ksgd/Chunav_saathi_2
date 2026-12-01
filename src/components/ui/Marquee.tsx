@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './Marquee.module.css';
+const styles: Record<string, string> = {};
 
 interface MarqueeProps {
   children: React.ReactNode;

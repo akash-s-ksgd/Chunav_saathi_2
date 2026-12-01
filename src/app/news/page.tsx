@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { NewsFeed } from '@/components/news/NewsFeed';
 import { states } from '@/lib/data';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export const metadata: Metadata = {
   title: 'Latest election headlines | ChunavSaathi',

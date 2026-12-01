@@ -25,7 +25,7 @@ import {
   ELECTION_STATUS_COLORS,
   TINY_UT_IDS,
 } from './map-utils';
-import styles from './IndiaMap.module.css';
+const styles: Record<string, string> = {};
 import { Shield, Layers, Vote, Info, Plus, Minus, Move, Users, ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import { SegmentFilterControls } from '@/components/segments/SegmentFilterControls';
 import {

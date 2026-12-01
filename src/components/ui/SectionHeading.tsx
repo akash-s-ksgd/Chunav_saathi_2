@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useAuth } from '@/lib/auth-context';
-import styles from './SectionHeading.module.css';
+const styles: Record<string, string> = {};
 
 interface SectionHeadingProps {
   title: string;

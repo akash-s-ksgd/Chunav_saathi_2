@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './EmptyState.module.css';
+const styles: Record<string, string> = {};
 
 export interface EmptyStateProps {
   icon?: React.ReactNode;

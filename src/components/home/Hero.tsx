@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './Hero.module.css';
+const styles: Record<string, string> = {};
 
 export function Hero() {
   return (

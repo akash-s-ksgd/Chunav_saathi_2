@@ -3,7 +3,7 @@ import { MessageSquareText } from 'lucide-react';
 import { ChatExperience } from '@/components/chat/ChatExperience';
 import { states } from '@/lib/data';
 import { parseVoterSegmentFilters } from '@/lib/voter-segments';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export const metadata: Metadata = {
   title: 'Ask AI | ChunavSaathi',

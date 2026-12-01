@@ -4,7 +4,7 @@ import { useReducer, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import type { Complaint, ComplaintCategory, State } from '@/types';
-import styles from './ComplaintForm.module.css';
+const styles: Record<string, string> = {};
 
 const categories: Array<{ value: ComplaintCategory; label: string }> = [
   { value: 'booth-issue', label: 'Polling place issue' },

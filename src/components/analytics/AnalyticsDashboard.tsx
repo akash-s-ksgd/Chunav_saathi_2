@@ -7,7 +7,7 @@ import { useAuth } from '@/lib/auth-context';
 import { VoterSegmentDashboard } from './VoterSegmentDashboard';
 import type { VoterSegmentFilters } from '@/lib/voter-segments';
 import type { ComplaintCategory, ComplaintStatus, State } from '@/types';
-import styles from './AnalyticsDashboard.module.css';
+const styles: Record<string, string> = {};
 
 export interface AnalyticsFilters {
   status: string;

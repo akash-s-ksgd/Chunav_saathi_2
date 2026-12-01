@@ -8,7 +8,7 @@ import type { ChatSource } from '@/lib/chat-knowledge';
 import { containsEpicLikeNumber } from '@/lib/epic-validation';
 import type { VoterSegmentFilters } from '@/lib/voter-segments';
 import type { State } from '@/types';
-import styles from './ChatExperience.module.css';
+const styles: Record<string, string> = {};
 
 interface Message {
   id: string;

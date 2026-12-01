@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import type { ComplaintCategory, ComplaintStatus, State } from '@/types';
-import styles from './ComplaintList.module.css';
+const styles: Record<string, string> = {};
 
 interface ComplaintListItem {
   id: string;

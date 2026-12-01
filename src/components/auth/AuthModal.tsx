@@ -21,7 +21,7 @@ import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
 import { useAuth, validateEmail, validatePassword } from '@/lib/auth-context';
 import { useToast } from '@/components/ui/ToastContext';
-import styles from './AuthModal.module.css';
+const styles: Record<string, string> = {};
 
 type AuthView = 'login' | 'register' | 'verify-email' | 'forgot-password' | 'phone-otp';
 

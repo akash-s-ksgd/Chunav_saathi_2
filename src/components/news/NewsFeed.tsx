@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, RotateCw } from 'lucide-react';
 import type { State } from '@/types';
 import type { NewsItem } from '@/lib/news-feed';
-import styles from './NewsFeed.module.css';
+const styles: Record<string, string> = {};
 
 interface NewsResponse {
   items: NewsItem[];

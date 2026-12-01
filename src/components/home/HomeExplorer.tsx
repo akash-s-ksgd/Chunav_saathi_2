@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { ArrowRight, MessageCircle, Newspaper } from 'lucide-react';
 import Link from 'next/link';
@@ -7,7 +7,6 @@ import { NewsFeed } from '@/components/news/NewsFeed';
 import { usePersistentState } from '@/lib/use-persistent-state';
 import type { State } from '@/types';
 import type { MapViewMode } from '@/components/map/map-utils';
-import styles from '@/app/page.module.css';
 
 const STATE_STORAGE_KEY = 'chunav_selected_state_v1';
 
@@ -25,10 +24,9 @@ export function HomeExplorer({
   states: State[];
   initialViewMode: MapViewMode;
   initialStateId: string | null;
-  preferInitialViewMode: boolean;
   preferInitialStateId: boolean;
+  preferInitialViewMode: boolean;
 }) {
-  // The home explorer owns selection so the map and state headlines stay in sync.
   const [selectedStateId, setSelectedStateId] = usePersistentState(
     STATE_STORAGE_KEY,
     initialStateId,
@@ -37,14 +35,16 @@ export function HomeExplorer({
   );
 
   return (
-    <div className={styles.exploreGrid}>
-      <section className={styles.mapSection} aria-labelledby="map-heading">
-        <div className={styles.sectionHeading}>
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 py-8">
+      <section className="lg:col-span-2 bg-[var(--color-surface)] border-2 border-[var(--color-ink)] rounded-2xl p-6 shadow-sm" aria-labelledby="map-heading">
+        <div className="flex items-end justify-between mb-4">
           <div>
-            <p className={styles.kicker}>Explore</p>
-            <h2 id="map-heading">India election map &amp; timeline</h2>
+            <p className="text-[var(--color-accent)] text-xs font-bold uppercase tracking-wider mb-1">Explore</p>
+            <h2 id="map-heading" className="font-display text-2xl font-bold text-[var(--color-ink)]">India election map &amp; timeline</h2>
           </div>
-          <Link href="/map">Map details <ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link href="/map" className="inline-flex items-center gap-1 text-[var(--color-accent)] font-semibold text-sm hover:opacity-80">
+            Map details <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
         <MapSection
           initialDate={new Date()}
@@ -57,21 +57,32 @@ export function HomeExplorer({
         />
       </section>
 
-      <aside className={styles.homeSidebar} aria-label="Headlines and election assistant">
-        <article className={styles.teaserCard}>
-          <div className={styles.teaserTitle}><MessageCircle size={19} aria-hidden="true" /><h2>Ask about elections</h2></div>
-          <p>Get help understanding the state and election reference data available in ChunavSaathi.</p>
-          <Link href="/chat">Open the assistant <ArrowRight size={15} aria-hidden="true" /></Link>
+      <aside className="flex flex-col gap-8" aria-label="Headlines and election assistant">
+        <article className="bg-[var(--color-paper)] border-2 border-[var(--color-ink)] rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <MessageCircle size={19} aria-hidden="true" className="text-[var(--color-accent)]" />
+            <h2 className="font-display text-lg font-semibold text-[var(--color-ink)]">Ask about elections</h2>
+          </div>
+          <p className="text-sm text-[var(--color-ink-2)]">Get help understanding the state and election reference data available in ChunavSaathi.</p>
+          <Link href="/chat" className="inline-flex items-center gap-1 text-[var(--color-accent)] font-semibold text-sm hover:opacity-80 mt-4">
+            Open the assistant <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </article>
-        <article className={styles.teaserCard}>
-          <div className={styles.teaserTitle}><Newspaper size={19} aria-hidden="true" /><h2>Headlines</h2></div>
+        <article className="bg-[var(--color-paper)] border-2 border-[var(--color-ink)] rounded-2xl p-6 shadow-sm flex flex-col flex-1">
+          <div className="flex items-center gap-2 mb-2">
+            <Newspaper size={19} aria-hidden="true" className="text-[var(--color-accent)]" />
+            <h2 className="font-display text-lg font-semibold text-[var(--color-ink)]">Headlines</h2>
+          </div>
           <NewsFeed
             states={states}
             compact
             selectedStateId={selectedStateId}
             onSelectedStateChange={setSelectedStateId}
+            className="flex-1"
           />
-          <Link href="/news">View all headlines <ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link href="/news" className="inline-flex items-center gap-1 text-[var(--color-accent)] font-semibold text-sm hover:opacity-80 mt-4">
+            View all headlines <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </article>
       </aside>
     </div>

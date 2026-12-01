@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { ComplaintForm } from '@/components/complaints/ComplaintForm';
 import type { Complaint, State } from '@/types';
-import styles from './ComplaintDetails.module.css';
+const styles: Record<string, string> = {};
 
 export function ComplaintDetails({ id, states }: { id: string; states: State[] }) {
   const router = useRouter();

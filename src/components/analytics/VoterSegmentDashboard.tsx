@@ -13,7 +13,7 @@ import {
   type VoterSegmentFilters,
 } from '@/lib/voter-segments';
 import type { State } from '@/types';
-import styles from './VoterSegmentDashboard.module.css';
+const styles: Record<string, string> = {};
 
 const chartDimensions: Array<{ dimension: SegmentDimension; title: string; order?: readonly string[] }> = [
   { dimension: 'ageBand', title: 'Age bands', order: AGE_BANDS },

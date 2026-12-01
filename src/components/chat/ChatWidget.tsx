@@ -5,7 +5,7 @@ import { MessageCircle, X } from 'lucide-react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { states } from '@/lib/data';
 import { parseVoterSegmentFilters } from '@/lib/voter-segments';
-import styles from './ChatWidget.module.css';
+const styles: Record<string, string> = {};
 
 const ChatExperience = lazy(async () => {
   const chatModule = await import('@/components/chat/ChatExperience');

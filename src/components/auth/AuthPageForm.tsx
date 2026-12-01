@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useToast } from '@/components/ui/ToastContext';
 import { useAuth, validateEmail, validatePassword } from '@/lib/auth-context';
-import styles from './AuthPageForm.module.css';
+const styles: Record<string, string> = {};
 
 type AuthMode = 'login' | 'register';
 type FormView = 'credentials' | 'verify-email' | 'forgot-password';

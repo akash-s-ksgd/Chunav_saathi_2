@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { ComplaintDetails } from '@/components/complaints/ComplaintDetails';
 import { requireVerifiedPage } from '@/lib/auth-page';
 import { states } from '@/lib/data';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export const metadata: Metadata = {
   title: 'Complaint details | ChunavSaathi',

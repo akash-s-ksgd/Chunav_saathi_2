@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export default function StateError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {

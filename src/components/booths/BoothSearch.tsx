@@ -5,7 +5,7 @@ import { Search } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import type { State } from '@/types';
-import styles from './BoothSearch.module.css';
+const styles: Record<string, string> = {};
 
 interface BoothRecord {
   id: string;

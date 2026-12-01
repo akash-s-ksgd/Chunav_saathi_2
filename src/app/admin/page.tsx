@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { AdminDashboard } from '@/components/admin/AdminDashboard';
 import { requireVerifiedPage } from '@/lib/auth-page';
 import { states } from '@/lib/data';
-import styles from './page.module.css';
+const styles: Record<string, string> = {};
 
 export const metadata: Metadata = {
   title: 'Admin dashboard | ChunavSaathi',

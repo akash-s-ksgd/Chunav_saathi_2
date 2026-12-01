@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import type { ComplaintCategory, ComplaintStatus, State } from '@/types';
-import styles from './AdminDashboard.module.css';
+const styles: Record<string, string> = {};
 
 const statuses: ComplaintStatus[] = ['pending', 'in-review', 'resolved', 'rejected'];
 const categories: ComplaintCategory[] = ['booth-issue', 'voter-id', 'intimidation', 'misinformation', 'accessibility', 'other'];

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { daysUntil } from '@/lib/data';
 import type { ElectionWithStatus, State } from '@/types';
-import styles from './ElectionList.module.css';
+const styles: Record<string, string> = {};
 
 export interface ElectionFilters {
   status: string;
