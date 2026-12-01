@@ -1,29 +1,31 @@
 import type { Metadata } from 'next';
-import { AuthPageForm } from '@/components/auth/AuthPageForm';
+import { Nav } from '@/components/revamp/Nav';
+import { Footer } from '@/components/revamp/Footer';
+import { AuthCard } from '@/components/revamp/AuthCard';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Sign in | ChunavSaathi',
-  description: 'Sign in to your independent ChunavSaathi voter-information account.',
+  title: 'Log in · ChunavSaathi',
+  description: 'Log in to ChunavSaathi with Google, email or phone.',
 };
 
-function safeReturnTo(value?: string | string[]): string {
-  const candidate = Array.isArray(value) ? value[0] : value;
-  if (!candidate || !candidate.startsWith('/') || candidate.startsWith('//') || candidate.startsWith('/\\')) {
-    return '/';
-  }
-  try {
-    const url = new URL(candidate, 'https://return.invalid');
-    return `${url.pathname}${url.search}${url.hash}`;
-  } catch {
-    return '/';
-  }
-}
-
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ returnTo?: string | string[] }>;
-}) {
-  const params = await searchParams;
-  return <main><AuthPageForm mode="login" returnTo={safeReturnTo(params.returnTo)} /></main>;
+export default function LoginPage() {
+  return (
+    <div className='min-h-screen flex flex-col bg-cream'>
+      <Nav />
+      <main className='flex-1 w-full px-4 py-10 sm:py-14'>
+        <div className='mb-6'>
+          <Link
+            href='/'
+            className='kicker text-rust inline-flex items-center gap-1 hover:underline decoration-2 underline-offset-4'
+          >
+            <ArrowLeft size={14} strokeWidth={2.5} /> Back to home
+          </Link>
+        </div>
+        <AuthCard mode='login' />
+      </main>
+      <Footer />
+    </div>
+  );
 }

@@ -1,0 +1,66 @@
+{
+  "S10-152": {
+    "assemblyConstituency": "S10-152",
+    "stateId": "KA",
+    "district": "Bangalore Urban",
+    "year": 2025,
+    "revision": "Revision1",
+    "language": "ENG",
+    "pdfFiles": [
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-1-WI.pdf",
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-2-WI.pdf",
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-3-WI.pdf",
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-4-WI.pdf",
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-5-WI.pdf",
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-6-WI.pdf",
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-7-WI.pdf",
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-8-WI.pdf",
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-9-WI.pdf",
+      "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-10-WI.pdf"
+    ],
+    "booths": [
+      {
+        "boothId": "S10-152-001",
+        "boothName": "Polling Station 1",
+        "stateId": "KA",
+        "year": 2025,
+        "voters": [],
+        "totalVoters": 0,
+        "maleVoters": 0,
+        "femaleVoters": 0,
+        "thirdGenderVoters": 0,
+        "sourcePdf": "2025-EROLLGEN-S10-152-FinalRoll-Revision1-ENG-1-WI.pdf",
+        "extractedAt": "2025-11-29T00:00:00Z"
+      }
+    ],
+    "notes": "Electoral roll data extracted from ECI PDF files. OCR processing in progress."
+  },
+  "S10-150": {
+    "assemblyConstituency": "S10-150",
+    "stateId": "KA",
+    "district": "Bangalore Urban",
+    "year": 2026,
+    "revision": "Revision1",
+    "language": "ENG",
+    "pdfFiles": [
+      "2026-EROLLGEN-S10-150-SIR-FinalRoll-Revision1-ENG-1-WI.pdf",
+      "2026-EROLLGEN-S10-150-SIR-FinalRoll-Revision1-ENG-3-WI.pdf"
+    ],
+    "booths": [
+      {
+        "boothId": "S10-150-001",
+        "boothName": "Polling Station 1",
+        "stateId": "KA",
+        "year": 2026,
+        "voters": [],
+        "totalVoters": 0,
+        "maleVoters": 0,
+        "femaleVoters": 0,
+        "thirdGenderVoters": 0,
+        "sourcePdf": "2026-EROLLGEN-S10-150-SIR-FinalRoll-Revision1-ENG-1-WI.pdf",
+        "extractedAt": "2025-11-29T00:00:00Z"
+      }
+    ],
+    "notes": "Electoral roll data extracted from ECI PDF files. OCR processing in progress."
+  }
+}
