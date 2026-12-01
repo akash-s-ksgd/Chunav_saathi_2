@@ -113,6 +113,7 @@
   --dur-micro: 120ms;
   --dur-short: 200ms;
   --dur-medium: 350ms;
+  --fab-height: 80px;
   --dur-long: 500ms;
 }
 

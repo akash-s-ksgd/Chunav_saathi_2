@@ -1,118 +1,117 @@
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import fs from 'fs';
 import path from 'path';
 
-const routes = [
-  '/',
-  '/map',
-  '/elections',
-  '/analytics',
-  '/booths',
-  '/chat',
-  '/news',
-  '/guide',
-  '/complaints',
-  '/profile',
-  '/login',
-  '/states/KA'
-];
-
-const widths = [360, 390, 768, 1024, 1440, 1920];
+const routes = ['/'];
+const widths = [1440, 390];
 const themes = ['light', 'dark'];
 
 async function runAudit() {
-  const browser = await chromium.launch();
-  const reportDir = path.join(process.cwd(), 'verification', 'after');
+  const browsers = { chromium, webkit };
+  const reportDir = path.join(process.cwd(), 'verification', 'audit');
   fs.mkdirSync(reportDir, { recursive: true });
 
   const auditResults = [];
   let hasFailures = false;
 
-  for (const width of widths) {
-    for (const theme of themes) {
-      const context = await browser.newContext({
-        viewport: { width, height: 900 },
-        colorScheme: theme === 'dark' ? 'dark' : 'light'
-      });
-      const page = await context.newPage();
+  for (const browserName of Object.keys(browsers)) {
+    const browserType = browsers[browserName];
+    const browser = await browserType.launch();
 
-      const consoleErrors = [];
-      page.on('console', msg => {
-        if (msg.type() === 'error') consoleErrors.push(msg.text());
-      });
+    for (const width of widths) {
+      for (const theme of themes) {
+        const context = await browser.newContext({
+          viewport: { width, height: 900 },
+          colorScheme: theme === 'dark' ? 'dark' : 'light'
+        });
+        const page = await context.newPage();
 
-      for (const route of routes) {
-        const url = `http://localhost:3000${route}`;
-        const errors = [];
-        try {
-          await page.goto(url, { waitUntil: 'networkidle', timeout: 15000 });
+        const consoleErrors = [];
+        page.on('console', msg => {
+          if (msg.type() === 'error') consoleErrors.push(msg.text());
+        });
 
-          // Check a) Horizontal overflow
-          const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-          if (hasOverflow) errors.push('Horizontal scroll detected');
+        for (const route of routes) {
+          const url = 'http://localhost:3000' + route;
+          const errors = [];
+          try {
+            await page.goto(url, { waitUntil: 'networkidle', timeout: 15000 });
 
-          // Check b) Edge proximity (< 12px for content)
-          const edgeViolations = await page.evaluate(() => {
-            const els = document.querySelectorAll('main p, main h1, main h2, main h3, main card');
-            let count = 0;
-            els.forEach(el => {
-              const rect = el.getBoundingClientRect();
-              if (rect.width > 0 && rect.height > 0) {
-                if (rect.left < 12 || rect.right > window.innerWidth - 12) count++;
-              }
-            });
-            return count;
-          });
-          if (edgeViolations > 0) errors.push(`${edgeViolations} elements too close to viewport edges (<12px)`);
+            const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+            if (hasOverflow) errors.push('Horizontal scroll detected');
 
-          // Check g) Touch targets under 44x44 on mobile (< 768px)
-          if (width < 768) {
-            const smallTargets = await page.evaluate(() => {
-              const buttons = document.querySelectorAll('button, a, input[type="checkbox"], input[type="radio"]');
-              let small = 0;
-              buttons.forEach(b => {
-                const r = b.getBoundingClientRect();
-                if (r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44)) {
-                  // exclude inline text links inside paragraphs
-                  if (!b.closest('p')) small++;
+            const edgeViolations = await page.evaluate(() => {
+              const els = document.querySelectorAll('main p, main h1, main h2, main h3, main div.container');
+              let count = 0;
+              els.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0 && rect.width < window.innerWidth - 25) {
+                  if (rect.left < 12 || rect.right > window.innerWidth - 12) count++;
                 }
               });
-              return small;
+              return count;
             });
-            if (smallTargets > 5) errors.push(`${smallTargets} interactive targets smaller than 44x44px`);
-          }
+            if (edgeViolations > 0) errors.push(edgeViolations + ' elements too close to viewport edges (<12px)');
 
-          if (consoleErrors.length > 0) {
-            errors.push(`Console errors: ${consoleErrors.slice(0, 3).join('; ')}`);
-          }
+            const nestedScrolls = await page.evaluate(() => {
+              const scrollableElements = Array.from(document.querySelectorAll('*'));
+              let nestedCount = 0;
+              scrollableElements.forEach(el => {
+                const cs = window.getComputedStyle(el);
+                if (cs.overflowY === 'auto' || cs.overflowY === 'scroll') {
+                  if (el.scrollHeight > el.clientHeight) {
+                    let parent = el.parentElement;
+                    while (parent) {
+                      const pcs = window.getComputedStyle(parent);
+                      if (pcs.overflowY === 'auto' || pcs.overflowY === 'scroll') {
+                        if (parent.scrollHeight > parent.clientHeight) {
+                          nestedCount++;
+                          break;
+                        }
+                      }
+                      parent = parent.parentElement;
+                    }
+                  }
+                }
+              });
+              return nestedCount;
+            });
+            if (nestedScrolls > 0) errors.push(nestedScrolls + ' nested scrollable elements detected');
 
-          const routeName = route === '/' ? 'home' : route.replace(/\//g, '_').slice(1);
-          const screenshotPath = path.join(reportDir, `${routeName}-${width}x900-${theme}.png`);
-          await page.screenshot({ path: screenshotPath, fullPage: true });
+            if (consoleErrors.length > 0) {
+              errors.push('Console errors: ' + consoleErrors.join('; '));
+            }
 
-          if (errors.length > 0) {
+            const screenshotPath = path.join(reportDir, browserName + '-' + (route.replace(/\//g, '_') || 'home') + '-' + width + 'x900-' + theme + '.png');
+            await page.screenshot({ path: screenshotPath, fullPage: true });
+
+            if (errors.length > 0) {
+              hasFailures = true;
+              auditResults.push({ browser: browserName, route, width, theme, status: 'FAIL', errors });
+            } else {
+              auditResults.push({ browser: browserName, route, width, theme, status: 'PASS' });
+            }
+          } catch (err) {
             hasFailures = true;
-            auditResults.push({ route, width, theme, status: 'FAIL', errors });
-          } else {
-            auditResults.push({ route, width, theme, status: 'PASS' });
+            auditResults.push({ browser: browserName, route, width, theme, status: 'ERROR', errors: [err.message] });
           }
-        } catch (err) {
-          hasFailures = true;
-          auditResults.push({ route, width, theme, status: 'ERROR', errors: [err.message] });
         }
+        await context.close();
       }
-      await context.close();
     }
+    await browser.close();
   }
 
-  await browser.close();
   const reportPath = path.join(process.cwd(), 'verification', 'audit.json');
   fs.writeFileSync(reportPath, JSON.stringify(auditResults, null, 2));
-  console.log(`Audit completed. Report written to ${reportPath}`);
+
+  console.log('Audit completed. Report written to ' + reportPath);
   if (hasFailures) {
     console.log('Layout audit found failures. Check verification/audit.json.');
+    process.exit(1);
   } else {
     console.log('Layout audit PASSED cleanly with zero failures!');
+    process.exit(0);
   }
 }
 

@@ -152,7 +152,7 @@ function SiteChromeContent({ children }: { children: React.ReactNode }) {
     <div className={styles.site}>
       <a className={styles.skipLink} href="#main-content">Skip to content</a>
       <header className={styles.header}>
-        <div className={${styles.headerInner} container}>
+        <div className={`${styles.headerInner} container`}>
           <Link className={styles.brand} href="/" aria-label="ChunavSaathi home">
             <motion.span
               className={styles.brandMark}
@@ -290,7 +290,7 @@ function SiteChromeContent({ children }: { children: React.ReactNode }) {
 
       <motion.main
         id="main-content"
-        className={${styles.content} container}
+        className={`${styles.content} container`}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -20 }}
@@ -307,7 +307,7 @@ function SiteChromeContent({ children }: { children: React.ReactNode }) {
       </Suspense>
 
       <footer className={styles.footer}>
-        <div className={${styles.footerGrid} container}>
+        <div className={`${styles.footerGrid} container`}>
           <div className={styles.footerBrand}>
             <strong>ChunavSaathi</strong>
             <p>Independent civic information for voters. Not affiliated with the Election Commission of India.</p>
