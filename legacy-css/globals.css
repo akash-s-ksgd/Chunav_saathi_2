@@ -1,0 +1,44 @@
+﻿@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-paper: oklch(97% 0.01 75);
+    --color-paper-2: oklch(94% 0.012 75);
+    --color-ink: #000000;
+    --color-accent: oklch(60% 0.18 35);
+    --color-marigold: oklch(75% 0.18 60);
+    --color-pink: oklch(65% 0.16 350);
+    
+    --font-display: 'Tiro Devanagari Hindi', serif;
+    --font-body: 'Gantari', sans-serif, 'Inter';
+
+    --fab-height: 80px;
+  }
+
+  [data-theme="dark"] {
+    --color-paper: oklch(15% 0.01 260);
+    --color-paper-2: oklch(18% 0.012 260);
+    --color-ink: oklch(95% 0.01 260);
+    --color-accent: oklch(65% 0.18 35);
+    --color-marigold: oklch(78% 0.18 60);
+    --color-pink: oklch(70% 0.16 350);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Layout Primitives as Utility Classes */
+@utility container-custom {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
