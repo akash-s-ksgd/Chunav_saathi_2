@@ -1,76 +1,72 @@
-import type { Metadata, Viewport } from 'next';
-import { Suspense } from 'react';
-import { Inter, Noto_Sans_Devanagari, Noto_Sans_Kannada, Tiro_Devanagari_Hindi } from 'next/font/google';
-import './globals.css';
-import { themeScript } from '@/lib/theme-script';
-import { AuthProvider } from '@/lib/auth-context';
-import { ToastProvider } from '@/components/ui/ToastContext';
+import type { Metadata, Viewport } from "next";
+import { Shrikhand, Poppins, Rozha_One, Noto_Sans_Devanagari } from "next/font/google";
+import "./globals.css";
+import { Toaster } from "@/components/ui/toaster";
+import { IntroSplash } from "@/components/revamp/IntroSplash";
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
+const shrikhand = Shrikhand({
+  variable: "--font-shrikhand",
+  weight: "400",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
-const tiroDevanagari = Tiro_Devanagari_Hindi({
-  subsets: ['devanagari'],
-  weight: ['400'],
-  display: 'swap',
-  variable: '--font-display',
+const rozhaOne = Rozha_One({
+  variable: "--font-rozha",
+  weight: "400",
+  subsets: ["devanagari", "latin"],
+  display: "swap",
+});
+
+const poppins = Poppins({
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ['devanagari'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
+  variable: "--font-noto-devanagari",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["devanagari"],
+  display: "swap",
   preload: false,
-  variable: '--font-devanagari',
-});
-
-const notoKannada = Noto_Sans_Kannada({
-  subsets: ['kannada'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-kannada',
 });
 
 export const metadata: Metadata = {
-  title: 'ChunavSaathi — Independent Student Voter Information Platform',
+  title: "ChunavSaathi — चुनाव साथी | Your Election Companion",
   description:
-    'An independent student voter-information web app for India. Not affiliated with the Election Commission of India.',
+    "An independent voter-information platform for India. States, election calendar, headlines, and voter services — all in one place. Not affiliated with the Election Commission of India.",
+  keywords: [
+    "ChunavSaathi",
+    "India elections",
+    "voter information",
+    "election calendar",
+    "electoral roll",
+    "voter guide",
+  ],
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  interactiveWidget: 'resizes-content', // Q3: Prevents keyboard covering inputs
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${tiroDevanagari.variable} ${notoDevanagari.variable} ${notoKannada.variable}`}
+      className={`${shrikhand.variable} ${rozhaOne.variable} ${poppins.variable} ${notoDevanagari.variable}`}
     >
-      <head>
-        {/* Q12: Apply theme before hydration to eliminate flash */}
-        <script
-          dangerouslySetInnerHTML={{ __html: themeScript }}
-          id="cs-theme-init"
-        />
-      </head>
-      <body>
-        <ToastProvider>
-          <AuthProvider>
-            <Suspense fallback={null}>{children}</Suspense>
-          </AuthProvider>
-        </ToastProvider>
+      <body className='antialiased bg-cream text-ink font-label'>
+        <IntroSplash />
+        {children}
+        <Toaster />
       </body>
     </html>
   );

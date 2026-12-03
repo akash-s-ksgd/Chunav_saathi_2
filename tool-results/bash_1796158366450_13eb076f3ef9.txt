@@ -1,0 +1,763 @@
+type: FeatureCollection features: 760
+keys of first feature props: {"district":"Aizawl","dt_code":"261","st_nm":"Mizoram","st_code":"15","year":"2011_c"}
+all props:
+{"district":"Aizawl","dt_code":"261","st_nm":"Mizoram","st_code":"15","year":"2011_c"}
+{"district":"Champhai","dt_code":"262","st_nm":"Mizoram","st_code":"15","year":"2011_c"}
+{"district":"Kolasib","dt_code":"263","st_nm":"Mizoram","st_code":"15","year":"2011_c"}
+{"district":"Lawngtlai","dt_code":"264","st_nm":"Mizoram","st_code":"15","year":"2011_c"}
+{"district":"Lunglei","dt_code":"265","st_nm":"Mizoram","st_code":"15","year":"2011_c"}
+{"district":"Mamit","dt_code":"266","st_nm":"Mizoram","st_code":"15","year":"2011_c"}
+{"district":"Saiha","dt_code":"267","st_nm":"Mizoram","st_code":"15","year":"2011_c"}
+{"district":"Serchhip","dt_code":"268","st_nm":"Mizoram","st_code":"15","year":"2011_c"}
+{"district":"Khawzawl","dt_code":"996","st_nm":"Mizoram","st_code":"15","year":"2019"}
+{"district":"Hnahthial","dt_code":"994","st_nm":"Mizoram","st_code":"15","year":"2019"}
+{"district":"Thiruvallur","dt_code":"602","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Chennai","dt_code":"603","st_nm":"Tamil Nadu","st_code":"33","year":"2018"}
+{"district":"Krishnagiri","dt_code":"631","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Tiruvannamalai","dt_code":"606","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Dharmapuri","dt_code":"630","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Salem","dt_code":"608","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Erode","dt_code":"610","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Nilgiris","dt_code":"611","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Namakkal","dt_code":"609","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Perambalur","dt_code":"615","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Coimbatore","dt_code":"632","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Tiruchirappalli","dt_code":"614","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Ariyalur","dt_code":"616","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Tiruppur","dt_code":"633","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Thanjavur","dt_code":"620","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Karur","dt_code":"613","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Thiruvarur","dt_code":"619","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Dindigul","dt_code":"612","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Madurai","dt_code":"623","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Theni","dt_code":"624","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Virudhunagar","dt_code":"625","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Thoothukkudi","dt_code":"627","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Kanyakumari","dt_code":"629","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Viluppuram","dt_code":"607","st_nm":"Tamil Nadu","st_code":"33","year":"2019"}
+{"district":"Cuddalore","dt_code":"617","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Pudukkottai","dt_code":"621","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Sivaganga","dt_code":"622","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Ramanathapuram","dt_code":"626","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Nagapattinam","dt_code":"618","st_nm":"Tamil Nadu","st_code":"33","year":"2011_c"}
+{"district":"Kallakurichi","dt_code":"729","st_nm":"Tamil Nadu","st_code":"33","year":"2019"}
+{"district":"Tenkasi","dt_code":"0","st_nm":"Tamil Nadu","st_code":"33","year":"2019"}
+{"district":"Tirunelveli","dt_code":"628","st_nm":"Tamil Nadu","st_code":"33","year":"2019"}
+{"district":"Vellore","dt_code":"605","st_nm":"Tamil Nadu","st_code":"33","year":"2019"}
+{"district":"Ranipet","dt_code":"0","st_nm":"Tamil Nadu","st_code":"33","year":"2019"}
+{"district":"Tirupathur","dt_code":"0","st_nm":"Tamil Nadu","st_code":"33","year":"2019"}
+{"district":"Kancheepuram","dt_code":"604","st_nm":"Tamil Nadu","st_code":"33","year":"2019"}
+{"district":"Chengalpattu","dt_code":"0","st_nm":"Tamil Nadu","st_code":"33","year":"2019"}
+{"district":"Burhanpur","dt_code":"467","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Gondia","dt_code":"507","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Bhandara","dt_code":"506","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Jalgaon","dt_code":"499","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Mahasamund","dt_code":"411","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Wardha","dt_code":"504","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Buldhana","dt_code":"500","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Valsad","dt_code":"491","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Akola","dt_code":"501","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Bhadrak","dt_code":"378","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Dhenkanal","dt_code":"383","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Jajpur","dt_code":"382","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Subarnapur","dt_code":"392","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Nuapada","dt_code":"394","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Balangir","dt_code":"393","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Nashik","dt_code":"516","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Boudh","dt_code":"391","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Gadchiroli","dt_code":"508","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Washim","dt_code":"502","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Cuttack","dt_code":"381","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Chandrapur","dt_code":"509","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Yavatmal","dt_code":"510","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Kandhamal","dt_code":"390","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Jalna","dt_code":"514","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Nayagarh","dt_code":"385","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Uttar Bastar Kanker","dt_code":"413","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Khordha","dt_code":"386","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Kalahandi","dt_code":"395","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Jagatsinghpur","dt_code":"380","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Puri","dt_code":"387","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Ahmednagar","dt_code":"522","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Nabarangapur","dt_code":"397","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Hingoli","dt_code":"512","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Rayagada","dt_code":"396","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Nanded","dt_code":"511","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Narayanpur","dt_code":"415","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Parbhani","dt_code":"513","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Pune","dt_code":"521","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Beed","dt_code":"523","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Mumbai","dt_code":"519","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Koraput","dt_code":"398","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Srikakulam","dt_code":"542","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Vizianagaram","dt_code":"543","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Latur","dt_code":"524","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Osmanabad","dt_code":"525","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Malkangiri","dt_code":"399","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Solapur","dt_code":"526","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Visakhapatnam","dt_code":"544","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Bidar","dt_code":"558","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Satara","dt_code":"527","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Ratnagiri","dt_code":"528","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Kalaburagi","dt_code":"579","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Sangli","dt_code":"531","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Kolhapur","dt_code":"530","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Krishna","dt_code":"547","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Belagavi","dt_code":"555","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Yadgir","dt_code":"580","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Bagalkote","dt_code":"556","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Sindhudurg","dt_code":"529","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Guntur","dt_code":"548","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"East Godavari","dt_code":"545","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Raichur","dt_code":"559","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Prakasam","dt_code":"549","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Kurnool","dt_code":"552","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Koppal","dt_code":"560","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Gadag","dt_code":"561","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"North Goa","dt_code":"585","st_nm":"Goa","st_code":"30","year":"2011_c"}
+{"district":"Ballari","dt_code":"565","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Dharwad","dt_code":"562","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Uttara Kannada","dt_code":"563","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"South Goa","dt_code":"586","st_nm":"Goa","st_code":"30","year":"2011_c"}
+{"district":"Haveri","dt_code":"564","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Anantapur","dt_code":"553","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"S.P.S. Nellore","dt_code":"550","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Chitradurga","dt_code":"566","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Davanagere","dt_code":"567","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Shivamogga","dt_code":"568","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Udupi","dt_code":"569","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Chikkamagaluru","dt_code":"570","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Chikkaballapura","dt_code":"582","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Hassan","dt_code":"574","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Kolar","dt_code":"581","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Bengaluru Rural","dt_code":"583","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Dakshina Kannada","dt_code":"575","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Bengaluru Urban","dt_code":"572","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Kasaragod","dt_code":"588","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Kodagu","dt_code":"576","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Chamarajanagara","dt_code":"578","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Wayanad","dt_code":"590","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Kozhikode","dt_code":"591","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Malappuram","dt_code":"592","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Palakkad","dt_code":"593","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Thrissur","dt_code":"594","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Idukki","dt_code":"596","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Ernakulam","dt_code":"595","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Alappuzha","dt_code":"598","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Kottayam","dt_code":"597","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Pathanamthitta","dt_code":"599","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Kollam","dt_code":"600","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Thiruvananthapuram","dt_code":"601","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"West Godavari","dt_code":"546","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Dakshin Bastar Dantewada","dt_code":"416","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Bastar","dt_code":"414","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Kondagaon","dt_code":"722","st_nm":"Chhattisgarh","st_code":"22","year":"update2014"}
+{"district":"Gariaband","dt_code":"720","st_nm":"Chhattisgarh","st_code":"22","year":"update2014"}
+{"district":"Raipur","dt_code":"410","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Durg","dt_code":"409","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Thane","dt_code":"517","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Adilabad","dt_code":"532","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Hyderabad","dt_code":"536","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Jagtial","dt_code":"737","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Jangaon","dt_code":"752","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Mulugu","dt_code":"780","st_nm":"Telangana","st_code":"36","year":"2019"}
+{"district":"Jogulamba Gadwal","dt_code":"744","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Kamareddy","dt_code":"736","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Karimnagar","dt_code":"534","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Khammam","dt_code":"541","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Komaram Bheem","dt_code":"733","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Mahabubabad","dt_code":"751","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Mahabubnagar","dt_code":"538","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Mancherial","dt_code":"735","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Medak","dt_code":"535","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Medchal Malkajgiri","dt_code":"742","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Nagarkurnool","dt_code":"746","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Nalgonda","dt_code":"539","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Nirmal","dt_code":"734","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Nizamabad","dt_code":"533","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Peddapalli","dt_code":"738","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Rajanna Sircilla","dt_code":"739","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Ranga Reddy","dt_code":"537","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Sangareddy","dt_code":"740","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Siddipet","dt_code":"741","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Suryapet","dt_code":"748","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Vikarabad","dt_code":"743","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Wanaparthy","dt_code":"745","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Warangal Rural","dt_code":"749","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Warangal Urban","dt_code":"540","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Yadadri Bhuvanagiri","dt_code":"747","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"South 24 Parganas","dt_code":"343","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Amreli","dt_code":"480","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Angul","dt_code":"384","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Dang","dt_code":"489","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Dhamtari","dt_code":"412","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Kendrapara","dt_code":"379","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Dadra and Nagar Haveli","dt_code":"496","st_nm":"Dadra and Nagar Haveli and Daman and Diu","st_code":"26","year":"2011_c"}
+{"district":"Palghar","dt_code":"732","st_nm":"Maharashtra","st_code":"27","year":"update2014"}
+{"district":"Ganjam","dt_code":"388","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Gajapati","dt_code":"389","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Y.S.R. Kadapa","dt_code":"551","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Tumakuru","dt_code":"571","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Chittoor","dt_code":"554","st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"district":"Ramanagara","dt_code":"584","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Mandya","dt_code":"573","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Mysuru","dt_code":"577","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Kannur","dt_code":"589","st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"district":"Puducherry","dt_code":"635","st_nm":"Puducherry","st_code":"34","year":"2011_c"}
+{"district":"Balod","dt_code":"719","st_nm":"Chhattisgarh","st_code":"22","year":"update2014"}
+{"district":"Bhadradri Kothagudem","dt_code":"753","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Vadodara","dt_code":"486","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Paschim Medinipur","dt_code":"344","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Seoni","dt_code":"456","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Alirajpur","dt_code":"465","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Chhindwara","dt_code":"455","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Harda","dt_code":"448","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Khargone","dt_code":"440","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Purba Medinipur","dt_code":"345","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Mayurbhanj","dt_code":"376","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Bharuch","dt_code":"488","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Sundargarh","dt_code":"374","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Kabeerdham","dt_code":"407","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Khandwa","dt_code":"466","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Porbandar","dt_code":"478","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Balaghat","dt_code":"457","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Narmada","dt_code":"487","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Barwani","dt_code":"441","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Janjgir Champa","dt_code":"405","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Nandurbar","dt_code":"497","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Kendujhar","dt_code":"375","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Balasore","dt_code":"377","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Jharsuguda","dt_code":"371","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Bametara","dt_code":"718","st_nm":"Chhattisgarh","st_code":"22","year":"update2014"}
+{"district":"Rajnandgaon","dt_code":"408","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Amravati","dt_code":"503","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Surat","dt_code":"492","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Dhule","dt_code":"498","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Tapi","dt_code":"493","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Bargarh","dt_code":"370","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Nagpur","dt_code":"505","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Baloda Bazar","dt_code":"721","st_nm":"Chhattisgarh","st_code":"22","year":"update2014"}
+{"district":"Mungeli","dt_code":"717","st_nm":"Chhattisgarh","st_code":"22","year":"update2014"}
+{"district":"Botad","dt_code":"726","st_nm":"Gujarat","st_code":"24","year":"update2014"}
+{"district":"Chhota Udaipur","dt_code":"731","st_nm":"Gujarat","st_code":"24","year":"update2014"}
+{"district":"Gir Somnath","dt_code":"729","st_nm":"Gujarat","st_code":"24","year":"update2014"}
+{"district":"Jhargram","dt_code":"776","st_nm":"West Bengal","st_code":"19","year":"2017_c"}
+{"district":"Rajkot","dt_code":"476","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Bhavnagar","dt_code":"481","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Betul","dt_code":"447","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Junagadh","dt_code":"479","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Deogarh","dt_code":"373","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Jamnagar","dt_code":"477","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Devbhumi Dwarka","dt_code":"728","st_nm":"Gujarat","st_code":"24","year":"update2014"}
+{"district":"Aurangabad","dt_code":"515","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Vijayapura","dt_code":"557","st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"district":"Bijapur","dt_code":"417","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Raigad","dt_code":"520","st_nm":"Maharashtra","st_code":"27","year":"2011_c"}
+{"district":"Raigarh","dt_code":"403","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Bilaspur","dt_code":"406","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Karaikal","dt_code":"637","st_nm":"Puducherry","st_code":"34","year":"2011_c"}
+{"district":"Mahe","dt_code":"636","st_nm":"Puducherry","st_code":"34","year":"2011_c"}
+{"district":"Yanam","dt_code":"634","st_nm":"Puducherry","st_code":"34","year":"2011_c"}
+{"district":"Sambalpur","dt_code":"372","st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"district":"Navsari","dt_code":"490","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Lakshadweep","dt_code":"587","st_nm":"Lakshadweep","st_code":"31","year":"2011_c"}
+{"district":"Daman","dt_code":"495","st_nm":"Dadra and Nagar Haveli and Daman and Diu","st_code":"26","year":"2011_c"}
+{"district":"Diu","dt_code":"494","st_nm":"Dadra and Nagar Haveli and Daman and Diu","st_code":"26","year":"2011_c"}
+{"district":"Jayashankar Bhupalapally","dt_code":"750","st_nm":"Telangana","st_code":"36","year":"2016_c"}
+{"district":"Narayanpet","dt_code":"781","st_nm":"Telangana","st_code":"36","year":"2019"}
+{"district":"Sukma","dt_code":"723","st_nm":"Chhattisgarh","st_code":"22","year":"update2014"}
+{"district":"Upper Subansiri","dt_code":"249","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Anjaw","dt_code":"260","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Tinsukia","dt_code":"309","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Dhemaji","dt_code":"308","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Changlang","dt_code":"253","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Dibrugarh","dt_code":"310","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Tawang","dt_code":"245","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Papum Pare","dt_code":"248","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Lakhimpur","dt_code":"307","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Tirap","dt_code":"254","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Sivasagar","dt_code":"311","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Jorhat","dt_code":"312","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Mon","dt_code":"261","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"Sonitpur","dt_code":"306","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Golaghat","dt_code":"313","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Longleng","dt_code":"268","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"Mokokchung","dt_code":"262","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"Udalguri","dt_code":"326","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Chirang","dt_code":"320","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Baksa","dt_code":"324","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Nagaon","dt_code":"305","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Kokrajhar","dt_code":"300","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Darrang","dt_code":"325","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Tuensang","dt_code":"267","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"Barpeta","dt_code":"303","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Nalbari","dt_code":"323","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Morigaon","dt_code":"304","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Kamrup","dt_code":"321","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Bongaigaon","dt_code":"319","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Dhubri","dt_code":"301","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Kamrup Metropolitan","dt_code":"322","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Kiphire","dt_code":"269","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"Goalpara","dt_code":"302","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Ribhoi","dt_code":"297","st_nm":"Meghalaya","st_code":"17","year":"2011_c"}
+{"district":"Dima Hasao","dt_code":"315","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Kamjong","dt_code":"770","st_nm":"Manipur","st_code":"14","year":"2016_c"}
+{"district":"West Khasi Hills","dt_code":"296","st_nm":"Meghalaya","st_code":"17","year":"2011_c"}
+{"district":"Peren","dt_code":"271","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"Senapati","dt_code":"272","st_nm":"Manipur","st_code":"14","year":"2011_c"}
+{"district":"East Jaintia Hills","dt_code":"714","st_nm":"Meghalaya","st_code":"17","year":"update2014"}
+{"district":"East Khasi Hills","dt_code":"298","st_nm":"Meghalaya","st_code":"17","year":"2011_c"}
+{"district":"Tamenglong","dt_code":"273","st_nm":"Manipur","st_code":"14","year":"2011_c"}
+{"district":"South Garo Hills","dt_code":"295","st_nm":"Meghalaya","st_code":"17","year":"2011_c"}
+{"district":"Cachar","dt_code":"316","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Imphal West","dt_code":"277","st_nm":"Manipur","st_code":"14","year":"2011_c"}
+{"district":"Karimganj","dt_code":"317","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Hailakandi","dt_code":"318","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"Kakching","dt_code":"768","st_nm":"Manipur","st_code":"14","year":"2016_c"}
+{"district":"Bishnupur","dt_code":"275","st_nm":"Manipur","st_code":"14","year":"2011_c"}
+{"district":"Chandel","dt_code":"280","st_nm":"Manipur","st_code":"14","year":"2011_c"}
+{"district":"Churachandpur","dt_code":"274","st_nm":"Manipur","st_code":"14","year":"2011_c"}
+{"district":"North Tripura","dt_code":"292","st_nm":"Tripura","st_code":"16","year":"2011_c"}
+{"district":"Dhalai","dt_code":"291","st_nm":"Tripura","st_code":"16","year":"2011_c"}
+{"district":"Sipahijala","dt_code":"707","st_nm":"Tripura","st_code":"16","year":"update2014"}
+{"district":"Gomati","dt_code":"709","st_nm":"Tripura","st_code":"16","year":"update2014"}
+{"district":"Wokha","dt_code":"264","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"Zunheboto","dt_code":"263","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"Phek","dt_code":"266","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"West Garo Hills","dt_code":"293","st_nm":"Meghalaya","st_code":"17","year":"2011_c"}
+{"district":"East Garo Hills","dt_code":"294","st_nm":"Meghalaya","st_code":"17","year":"2011_c"}
+{"district":"Kohima","dt_code":"270","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"Dimapur","dt_code":"265","st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"district":"East Siang","dt_code":"251","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Lohit","dt_code":"259","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Kurung Kumey","dt_code":"256","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Lower Subansiri","dt_code":"255","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"East Kameng","dt_code":"247","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"West Kameng","dt_code":"246","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"West Jaintia Hills","dt_code":"299","st_nm":"Meghalaya","st_code":"17","year":"2011_c"}
+{"district":"South West Khasi Hills","dt_code":"713","st_nm":"Meghalaya","st_code":"17","year":"update2014"}
+{"district":"North Garo Hills","dt_code":"712","st_nm":"Meghalaya","st_code":"17","year":"update2014"}
+{"district":"South West Garo Hills","dt_code":"711","st_nm":"Meghalaya","st_code":"17","year":"update2014"}
+{"district":"Khowai","dt_code":"708","st_nm":"Tripura","st_code":"16","year":"update2014"}
+{"district":"West Tripura","dt_code":"289","st_nm":"Tripura","st_code":"16","year":"2011_c"}
+{"district":"South Tripura","dt_code":"290","st_nm":"Tripura","st_code":"16","year":"2011_c"}
+{"district":"Unokoti","dt_code":"710","st_nm":"Tripura","st_code":"16","year":"update2014"}
+{"district":"Charaideo","dt_code":"755","st_nm":"Assam","st_code":"18","year":"2015_c"}
+{"district":"Majuli","dt_code":"760","st_nm":"Assam","st_code":"18","year":"2016_c"}
+{"district":"Biswanath","dt_code":"756","st_nm":"Assam","st_code":"18","year":"2015_c"}
+{"district":"Hojai","dt_code":"757","st_nm":"Assam","st_code":"18","year":"2015_c"}
+{"district":"South Salmara Mankachar","dt_code":"758","st_nm":"Assam","st_code":"18","year":"2015_c"}
+{"district":"Karbi Anglong","dt_code":"314","st_nm":"Assam","st_code":"18","year":"2011_c"}
+{"district":"West Karbi Anglong","dt_code":"759","st_nm":"Assam","st_code":"18","year":"2016_c"}
+{"district":"Kra Daadi","dt_code":"763","st_nm":"Arunachal Pradesh","st_code":"12","year":"2015_c"}
+{"district":"Namsai","dt_code":"762","st_nm":"Arunachal Pradesh","st_code":"12","year":"2014_c"}
+{"district":"Longding","dt_code":"761","st_nm":"Arunachal Pradesh","st_code":"12","year":"2012_c"}
+{"district":"Imphal East","dt_code":"278","st_nm":"Manipur","st_code":"14","year":"2011_c"}
+{"district":"Jiribam","dt_code":"766","st_nm":"Manipur","st_code":"14","year":"2016_c"}
+{"district":"Kangpokpi","dt_code":"767","st_nm":"Manipur","st_code":"14","year":"2016_c"}
+{"district":"Thoubal","dt_code":"276","st_nm":"Manipur","st_code":"14","year":"2011_c"}
+{"district":"Tengnoupal","dt_code":"769","st_nm":"Manipur","st_code":"14","year":"2016_c"}
+{"district":"Ukhrul","dt_code":"279","st_nm":"Manipur","st_code":"14","year":"2011_c"}
+{"district":"Noney","dt_code":"771","st_nm":"Manipur","st_code":"14","year":"2016_c"}
+{"district":"Pherzawl","dt_code":"772","st_nm":"Manipur","st_code":"14","year":"2016_c"}
+{"district":"Upper Siang","dt_code":"252","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Lower Siang","dt_code":"779","st_nm":"Arunachal Pradesh","st_code":"12","year":"2018"}
+{"district":"Upper Dibang Valley","dt_code":"257","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Lower Dibang Valley","dt_code":"258","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Siang","dt_code":"764","st_nm":"Arunachal Pradesh","st_code":"12","year":"2015_c"}
+{"district":"Shi Yomi","dt_code":"785","st_nm":"Arunachal Pradesh","st_code":"12","year":"2018"}
+{"district":"Pakke Kessang","dt_code":"783","st_nm":"Arunachal Pradesh","st_code":"12","year":"2018"}
+{"district":"West Siang","dt_code":"250","st_nm":"Arunachal Pradesh","st_code":"12","year":"2011_c"}
+{"district":"Lepa Rada","dt_code":"784","st_nm":"Arunachal Pradesh","st_code":"12","year":"2018"}
+{"district":"Kamle","dt_code":"778","st_nm":"Arunachal Pradesh","st_code":"12","year":"2018"}
+{"district":"North and Middle Andaman","dt_code":"639","st_nm":"Andaman and Nicobar Islands","st_code":"35","year":"2011_c"}
+{"district":"South Andaman","dt_code":"640","st_nm":"Andaman and Nicobar Islands","st_code":"35","year":"2011_c"}
+{"district":"Nicobars","dt_code":"638","st_nm":"Andaman and Nicobar Islands","st_code":"35","year":"2011_c"}
+{"district":"Amroha","dt_code":"137","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Churu","dt_code":"102","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Hapur","dt_code":"705","st_nm":"Uttar Pradesh","st_code":"09","year":"update2014"}
+{"district":"Delhi","st_nm":"Delhi","st_code":"07","year":"2011_c"}
+{"district":"Jhajjar","dt_code":"083","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Bareilly","dt_code":"150","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Pilibhit","dt_code":"151","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Bulandshahr","dt_code":"142","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Gautam Buddha Nagar","dt_code":"141","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Lakhimpur Kheri","dt_code":"153","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Jhunjhunu","dt_code":"103","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Gurugram","dt_code":"086","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Faridabad","dt_code":"088","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Mahendragarh","dt_code":"084","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Rewari","dt_code":"085","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Budaun","dt_code":"149","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Jaisalmer","dt_code":"114","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Bahraich","dt_code":"180","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Nuh","dt_code":"087","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Shahjahanpur","dt_code":"152","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Sikar","dt_code":"111","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Palwal","dt_code":"089","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Alwar","dt_code":"104","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"North Sikkim","dt_code":"241","st_nm":"Sikkim","st_code":"11","year":"2011_c"}
+{"district":"Aligarh","dt_code":"143","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Kasganj","dt_code":"202","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Mathura","dt_code":"145","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Jaipur","dt_code":"110","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Shrawasti","dt_code":"181","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Jodhpur","dt_code":"113","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Sitapur","dt_code":"154","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Bharatpur","dt_code":"105","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Hathras","dt_code":"144","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Nagaur","dt_code":"112","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Etah","dt_code":"201","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Hardoi","dt_code":"155","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Farrukhabad","dt_code":"159","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"West Sikkim","dt_code":"242","st_nm":"Sikkim","st_code":"11","year":"2011_c"}
+{"district":"South Sikkim","dt_code":"243","st_nm":"Sikkim","st_code":"11","year":"2011_c"}
+{"district":"East Sikkim","dt_code":"244","st_nm":"Sikkim","st_code":"11","year":"2011_c"}
+{"district":"Firozabad","dt_code":"147","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"West Champaran","dt_code":"203","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Siddharthnagar","dt_code":"184","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Mainpuri","dt_code":"148","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Maharajganj","dt_code":"187","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Agra","dt_code":"146","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Gonda","dt_code":"183","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Barabanki","dt_code":"176","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Darjeeling","dt_code":"327","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Dausa","dt_code":"109","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Kushinagar","dt_code":"189","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Kannauj","dt_code":"160","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Lucknow","dt_code":"157","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Jalpaiguri","dt_code":"328","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Basti","dt_code":"185","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Gorakhpur","dt_code":"188","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Sant Kabir Nagar","dt_code":"186","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Karauli","dt_code":"107","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"East Champaran","dt_code":"204","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Unnao","dt_code":"156","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Etawah","dt_code":"161","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Dholpur","dt_code":"106","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Kanpur Nagar","dt_code":"164","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Auraiya","dt_code":"162","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Morena","dt_code":"419","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Barmer","dt_code":"115","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Ayodhya","dt_code":"177","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Kanpur Dehat","dt_code":"163","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Bhind","dt_code":"420","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Sawai Madhopur","dt_code":"108","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Deoria","dt_code":"190","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Sitamarhi","dt_code":"206","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Tonk","dt_code":"120","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Sheohar","dt_code":"205","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Sultanpur","dt_code":"179","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Pali","dt_code":"118","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Gopalganj","dt_code":"217","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Ambedkar Nagar","dt_code":"178","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Rae Bareli","dt_code":"158","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Jalaun","dt_code":"165","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Azamgarh","dt_code":"191","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Gwalior","dt_code":"421","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Sheopur","dt_code":"418","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Mau","dt_code":"192","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Fatehpur","dt_code":"172","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Ballia","dt_code":"193","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Jaunpur","dt_code":"194","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Bhilwara","dt_code":"122","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Samastipur","dt_code":"221","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Jalore","dt_code":"116","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Bundi","dt_code":"121","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Katihar","dt_code":"212","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Jhansi","dt_code":"166","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Shivpuri","dt_code":"423","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Kota","dt_code":"127","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Banda","dt_code":"170","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Ghazipur","dt_code":"195","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Kaushambi","dt_code":"174","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Khagaria","dt_code":"223","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Bhojpur","dt_code":"231","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Prayagraj","dt_code":"175","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Buxar","dt_code":"232","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Dakshin Dinajpur","dt_code":"331","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Malda","dt_code":"332","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Tikamgarh","dt_code":"424","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Varanasi","dt_code":"197","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Darbhanga","dt_code":"215","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Saharsa","dt_code":"214","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Sirohi","dt_code":"117","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Chitrakoot","dt_code":"171","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Chandauli","dt_code":"196","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Bhadohi","dt_code":"198","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Baran","dt_code":"128","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Sahibganj","dt_code":"352","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Kaimur","dt_code":"233","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Rohtas","dt_code":"234","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Udaipur","dt_code":"130","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Godda","dt_code":"351","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Mirzapur","dt_code":"199","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Lalitpur","dt_code":"167","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Jamui","dt_code":"238","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Neemuch","dt_code":"432","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Banka","dt_code":"225","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Rewa","dt_code":"430","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Satna","dt_code":"429","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Guna","dt_code":"458","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Nawada","dt_code":"237","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Gaya","dt_code":"236","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Ashoknagar","dt_code":"459","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Jhalawar","dt_code":"129","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Murshidabad","dt_code":"333","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Sonbhadra","dt_code":"200","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Pakur","dt_code":"353","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Mandsaur","dt_code":"433","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Munger","dt_code":"226","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Giridih","dt_code":"349","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Dumka","dt_code":"362","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Singrauli","dt_code":"463","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Birbhum","dt_code":"334","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Deoghar","dt_code":"350","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Palamu","dt_code":"358","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Sidhi","dt_code":"462","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Chatra","dt_code":"347","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Garhwa","dt_code":"346","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Sagar","dt_code":"427","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Patan","dt_code":"470","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Damoh","dt_code":"428","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Shajapur","dt_code":"436","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Vidisha","dt_code":"443","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Mehsana","dt_code":"471","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Rajgarh","dt_code":"442","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Shahdol","dt_code":"460","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Nadia","dt_code":"336","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Jamtara","dt_code":"363","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Dungarpur","dt_code":"124","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Katni","dt_code":"450","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Dhanbad","dt_code":"354","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Banswara","dt_code":"125","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Umaria","dt_code":"431","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Latehar","dt_code":"359","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Ratlam","dt_code":"434","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Bokaro","dt_code":"355","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Ramgarh","dt_code":"361","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Bhopal","dt_code":"444","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Purba Bardhaman","dt_code":"335","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Koriya","dt_code":"400","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Ujjain","dt_code":"435","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Gandhinagar","dt_code":"473","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Ahmedabad","dt_code":"474","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Raisen","dt_code":"446","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Purulia","dt_code":"340","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Sehore","dt_code":"445","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Ranchi","dt_code":"364","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Bankura","dt_code":"339","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Lohardaga","dt_code":"356","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Panchmahal","dt_code":"484","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Jabalpur","dt_code":"451","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Gumla","dt_code":"366","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Dahod","dt_code":"485","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Dewas","dt_code":"437","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Anuppur","dt_code":"461","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Jhabua","dt_code":"464","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"North 24 Parganas","dt_code":"337","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Dindori","dt_code":"453","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Hooghly","dt_code":"338","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Khunti","dt_code":"365","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Narsinghpur","dt_code":"452","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Dhar","dt_code":"438","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Jashpur","dt_code":"402","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Indore","dt_code":"439","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Saraikela-Kharsawan","dt_code":"369","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Mandla","dt_code":"454","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"East Singhbhum","dt_code":"357","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Hoshangabad","dt_code":"449","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Korba","dt_code":"404","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"West Singhbhum","dt_code":"368","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Howrah","dt_code":"341","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Simdega","dt_code":"367","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Kolkata","dt_code":"342","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Koderma","dt_code":"348","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Hazaribagh","dt_code":"360","st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"district":"Vaishali","dt_code":"220","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Begusarai","dt_code":"222","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Bhagalpur","dt_code":"224","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Lakhisarai","dt_code":"227","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Sheikhpura","dt_code":"228","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Arwal","dt_code":"240","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Jehanabad","dt_code":"239","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Nalanda","dt_code":"229","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Patna","dt_code":"230","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Saran","dt_code":"219","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Siwan","dt_code":"218","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Muzaffarpur","dt_code":"216","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Madhepura","dt_code":"213","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Araria","dt_code":"209","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Supaul","dt_code":"208","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Madhubani","dt_code":"207","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Purnia","dt_code":"211","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Surajpur","dt_code":"715","st_nm":"Chhattisgarh","st_code":"22","year":"update2014"}
+{"district":"Surguja","dt_code":"401","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Aravalli","dt_code":"725","st_nm":"Gujarat","st_code":"24","year":"update2014"}
+{"district":"Mahisagar","dt_code":"730","st_nm":"Gujarat","st_code":"24","year":"update2014"}
+{"district":"Amethi","dt_code":"706","st_nm":"Uttar Pradesh","st_code":"09","year":"update2014"}
+{"district":"Ghaziabad","dt_code":"140","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Agar Malwa","dt_code":"724","st_nm":"Madhya Pradesh","st_code":"23","year":"update2014"}
+{"district":"Sambhal","dt_code":"754","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Charkhi Dadri","dt_code":"765","st_nm":"Haryana","st_code":"06","year":"2016_c"}
+{"district":"Alipurduar","dt_code":"774","st_nm":"West Bengal","st_code":"19","year":"2014_c"}
+{"district":"Paschim Bardhaman","dt_code":"777","st_nm":"West Bengal","st_code":"19","year":"2017_c"}
+{"district":"Kalimpong","dt_code":"775","st_nm":"West Bengal","st_code":"19","year":"2017_c"}
+{"district":"Ajmer","dt_code":"119","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Cooch Behar","dt_code":"329","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Uttar Dinajpur","dt_code":"330","st_nm":"West Bengal","st_code":"19","year":"2011_c"}
+{"district":"Datia","dt_code":"422","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Rajsamand","dt_code":"123","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Mahoba","dt_code":"169","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Chhatarpur","dt_code":"425","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Chittorgarh","dt_code":"126","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Panna","dt_code":"426","st_nm":"Madhya Pradesh","st_code":"23","year":"2011_c"}
+{"district":"Sabarkantha","dt_code":"472","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Kutch","dt_code":"468","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Surendranagar","dt_code":"475","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Kheda","dt_code":"483","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Anand","dt_code":"482","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"district":"Kishanganj","dt_code":"210","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Morbi","dt_code":"727","st_nm":"Gujarat","st_code":"24","year":"update2014"}
+{"district":"Leh","dt_code":"003","st_nm":"Ladakh","st_code":"38","year":"2011_c"}
+{"district":"Kargil","dt_code":"004","st_nm":"Ladakh","st_code":"38","year":"2011_c"}
+{"district":"Kupwara","dt_code":"001","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Bandipora","dt_code":"009","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Baramulla","dt_code":"008","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Ganderbal","dt_code":"011","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Anantnag","dt_code":"014","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Kishtwar","dt_code":"018","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Srinagar","dt_code":"010","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Budgam","dt_code":"002","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Pulwama","dt_code":"012","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Punch","dt_code":"005","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Shopiyan","dt_code":"013","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Kulgam","dt_code":"015","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Rajouri","dt_code":"006","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Ramban","dt_code":"017","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Reasi","dt_code":"020","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Doda","dt_code":"016","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Lahaul and Spiti","dt_code":"025","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Chamba","dt_code":"023","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Jammu","dt_code":"021","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Kathua","dt_code":"007","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Gurdaspur","dt_code":"035","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Kangra","dt_code":"024","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Kullu","dt_code":"026","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Hoshiarpur","dt_code":"038","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Amritsar","dt_code":"049","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Mandi","dt_code":"027","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Kinnaur","dt_code":"034","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Una","dt_code":"029","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Shimla","dt_code":"033","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Jalandhar","dt_code":"037","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Tarn Taran","dt_code":"050","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Rupnagar","dt_code":"051","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Uttarkashi","dt_code":"056","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Solan","dt_code":"031","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Shahid Bhagat Singh Nagar","dt_code":"039","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Fazilka","dt_code":"701","st_nm":"Punjab","st_code":"03","year":"update2014"}
+{"district":"Moga","dt_code":"042","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Ludhiana","dt_code":"041","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Chamoli","dt_code":"057","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Dehradun","dt_code":"060","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Sirmaur","dt_code":"032","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"S.A.S. Nagar","dt_code":"052","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Faridkot","dt_code":"045","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Fatehgarh Sahib","dt_code":"040","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Tehri Garhwal","dt_code":"059","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Chandigarh","dt_code":"055","st_nm":"Chandigarh","st_code":"04","year":"2011_c"}
+{"district":"Sri Muktsar Sahib","dt_code":"044","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Rudraprayag","dt_code":"058","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Pithoragarh","dt_code":"062","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Sangrur","dt_code":"053","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Barnala","dt_code":"054","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Bathinda","dt_code":"046","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Patiala","dt_code":"048","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Yamunanagar","dt_code":"071","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Saharanpur","dt_code":"132","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Ganganagar","dt_code":"099","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Mansa","dt_code":"047","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Kurukshetra","dt_code":"072","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Bageshwar","dt_code":"063","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Haridwar","dt_code":"068","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Pauri Garhwal","dt_code":"061","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Kaithal","dt_code":"073","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Sirsa","dt_code":"079","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Hanumangarh","dt_code":"100","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Karnal","dt_code":"074","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Almora","dt_code":"064","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Jind","dt_code":"077","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Fatehabad","dt_code":"078","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Bijnor","dt_code":"134","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Muzaffarnagar","dt_code":"133","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Hisar","dt_code":"080","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Nainital","dt_code":"066","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Panipat","dt_code":"075","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Champawat","dt_code":"065","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Udham Singh Nagar","dt_code":"067","st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Sonipat","dt_code":"076","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Baghpat","dt_code":"139","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Meerut","dt_code":"138","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Moradabad","dt_code":"135","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Bikaner","dt_code":"101","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Rampur","dt_code":"136","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Bhiwani","dt_code":"081","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Rohtak","dt_code":"082","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Shamli","dt_code":"704","st_nm":"Uttar Pradesh","st_code":"09","year":"update2014"}
+{"district":"Ferozepur","dt_code":"043","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Pathankot","dt_code":"773","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Udhampur","dt_code":"019","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Samba","dt_code":"022","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Kapurthala","dt_code":"036","st_nm":"Punjab","st_code":"03","year":"2011_c"}
+{"district":"Panchkula","dt_code":"069","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Ambala","dt_code":"070","st_nm":"Haryana","st_code":"06","year":"2011_c"}
+{"district":"Aurangabad","dt_code":"235","st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"district":"Balrampur","dt_code":"716","st_nm":"Chhattisgarh","st_code":"22","year":"2011_c"}
+{"district":"Balrampur","dt_code":"182","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Hamirpur","dt_code":"168","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Hamirpur","dt_code":"028","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Pratapgarh","dt_code":"131","st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"district":"Pratapgarh","dt_code":"173","st_nm":"Uttar Pradesh","st_code":"09","year":"2011_c"}
+{"district":"Bilaspur","dt_code":"030","st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"district":"Niwari","dt_code":"782","st_nm":"Madhya Pradesh","st_code":"23","year":"2018"}
+{"district":"Muzaffarabad","dt_code":"992","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"district":"Mirpur","dt_code":"991","st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"st_nm":"Mizoram","st_code":"15"}
+{"st_nm":"Tamil Nadu","st_code":"33"}
+{"st_nm":"Madhya Pradesh","st_code":"23"}
+{"st_nm":"Maharashtra","st_code":"27"}
+{"st_nm":"Chhattisgarh","st_code":"22"}
+{"st_nm":"Gujarat","st_code":"24"}
+{"st_nm":"Odisha","st_code":"21","year":"2011_c"}
+{"st_nm":"Andhra Pradesh","st_code":"37","year":"2011_c"}
+{"st_nm":"Karnataka","st_code":"29","year":"2011_c"}
+{"st_nm":"Goa","st_code":"30","year":"2011_c"}
+{"st_nm":"Kerala","st_code":"32","year":"2011_c"}
+{"st_nm":"Telangana","st_code":"36"}
+{"st_nm":"West Bengal","st_code":"19"}
+{"st_nm":"Dadra and Nagar Haveli and Daman and Diu","st_code":"26","year":"2011_c"}
+{"st_nm":"Puducherry","st_code":"34","year":"2011_c"}
+{"district":"Lakshadweep","dt_code":"587","st_nm":"Lakshadweep","st_code":"31","year":"2011_c"}
+{"st_nm":"Arunachal Pradesh","st_code":"12"}
+{"st_nm":"Assam","st_code":"18"}
+{"st_nm":"Nagaland","st_code":"13","year":"2011_c"}
+{"st_nm":"Meghalaya","st_code":"17"}
+{"st_nm":"Manipur","st_code":"14"}
+{"st_nm":"Tripura","st_code":"16"}
+{"st_nm":"Andaman and Nicobar Islands","st_code":"35","year":"2011_c"}
+{"st_nm":"Uttar Pradesh","st_code":"09"}
+{"st_nm":"Rajasthan","st_code":"08","year":"2011_c"}
+{"st_nm":"Delhi","st_code":"07"}
+{"st_nm":"Haryana","st_code":"06"}
+{"st_nm":"Sikkim","st_code":"11","year":"2011_c"}
+{"st_nm":"Bihar","st_code":"10","year":"2011_c"}
+{"st_nm":"Jharkhand","st_code":"20","year":"2011_c"}
+{"st_nm":"Ladakh","st_code":"38","year":"2011_c"}
+{"st_nm":"Jammu and Kashmir","st_code":"01","year":"2011_c"}
+{"st_nm":"Himachal Pradesh","st_code":"02","year":"2011_c"}
+{"st_nm":"Punjab","st_code":"03"}
+{"st_nm":"Uttarakhand","st_code":"05","year":"2011_c"}
+{"district":"Chandigarh","dt_code":"055","st_nm":"Chandigarh","st_code":"04","year":"2011_c"}
+{"dt_code":"469","district":"Banaskantha","st_nm":"Gujarat","st_code":"24","year":"2011_c"}
+{"dt_code":"746","district":"Vav-Tharad","st_nm":"Gujarat","st_code":"24","year":"update2025"}

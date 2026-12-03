@@ -1,140 +1,447 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --color-paper: oklch(98% 0.01 75);
-  --color-paper-2: oklch(95% 0.012 75);
-  --color-paper-3: oklch(91% 0.015 75);
-  --color-ink: oklch(18% 0.02 260);
-  --color-ink-muted: oklch(48% 0.015 260);
+@custom-variant dark (&:is(.dark *));
 
-  --color-saffron: oklch(58% 0.22 35);
-  --color-saffron-hover: oklch(52% 0.22 35);
-  --color-saffron-light: oklch(95% 0.04 35);
-
-  --color-indigo: oklch(28% 0.1 265);
-  --color-indigo-light: oklch(95% 0.02 265);
-
-  --color-marigold: oklch(76% 0.18 60);
-  --color-pink-accent: oklch(65% 0.18 350);
-
-  --color-success: oklch(62% 0.16 150);
-  --color-warning: oklch(76% 0.18 60);
-  --color-error: oklch(58% 0.22 25);
-
-  --font-display: 'Tiro Devanagari Hindi', serif;
-  --font-body: 'Gantari', 'Inter', sans-serif;
-
-  --container-max: 1280px;
-  --gutter: clamp(16px, 4vw, 48px);
-  --fab-height: 80px;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-pill: 9999px;
-
-  --shadow-card: 0 4px 16px -2px oklch(0% 0 0 / 0.08);
-  --shadow-floating: 0 12px 32px -4px oklch(0% 0 0 / 0.16);
-
-  --z-content: 1;
-  --z-sticky: 100;
-  --z-fab: 200;
-  --z-drawer: 300;
-  --z-modal: 400;
-  --z-toast: 500;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-[data-theme="dark"] {
-  --color-paper: oklch(16% 0.015 260);
-  --color-paper-2: oklch(20% 0.018 260);
-  --color-paper-3: oklch(25% 0.02 260);
-  --color-ink: oklch(95% 0.01 260);
-  --color-ink-muted: oklch(70% 0.012 260);
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
 
-  --color-saffron: oklch(64% 0.22 35);
-  --color-saffron-hover: oklch(70% 0.22 35);
-  --color-indigo: oklch(60% 0.12 265);
-  --color-marigold: oklch(78% 0.18 60);
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  * {
+    @apply border-border outline-ring/50;
   }
-
-  html, body {
-    overflow-x: clip;
-    scroll-behavior: smooth;
-  }
-
   body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-body);
-    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-  }
-
-  [lang="hi"], [lang="kn"], .indic-text {
-    line-height: 1.75;
-    letter-spacing: normal !important;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-saffron);
-    outline-offset: 2px;
+    @apply bg-background text-foreground;
   }
 }
 
-@layer utilities {
-  .container-custom {
-    width: 100%;
-    max-width: var(--container-max);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-  }
+/* ══════════════════════════════════════════════════════════════
+   CHUNAVSAATHI REVAMP — retro street-poster design language.
+   Rust/terracotta primary on cream paper, gold + pink accents,
+   chakra navy bands; flag green kept only as a tiny accent.
+   ══════════════════════════════════════════════════════════════ */
 
-  .section-padding {
-    padding-block: clamp(2.5rem, 5vw, 5rem);
-  }
+@theme {
+  /* Rust / terracotta — the primary brand colour */
+  --color-rust: #d1502b;
+  --color-rust-deep: #b23f1d;
+  /* Ashoka-chakra navy — the secondary accent */
+  --color-chakra: #16268c;
+  --color-chakra-deep: #0b1354;
+  /* Paper base */
+  --color-cream: #f3f0e7;
+  --color-paper: #fbf9f3;
+  /* Saffron / gold — used sparingly as a highlight, never dominant */
+  --color-saffron: #ff9933;
+  --color-saffron-soft: #ffc46b;
+  /* Poster brights */
+  --color-gold: #f2a81d;
+  --color-yellow: #f7e733;
+  --color-pink: #f2529b;
+  --color-pinksoft: #f4bfd8;
+  /* Supporting tints */
+  --color-mist: #f6ead2;
+  /* Flag green — accent only (hairline bar, one card) */
+  --color-tiranga: #0f7b18;
+  --color-sage: #7a8b5e;
+  --color-ink: #1a1a1a;
 
-  .stack-y {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(1rem, 2vw, 2rem);
-  }
+  --font-display: var(--font-shrikhand), cursive;
+  --font-label: var(--font-poppins), sans-serif;
+}
 
-  .cluster-x {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: clamp(0.75rem, 1.5vw, 1.5rem);
-  }
+.font-label {
+  font-family: var(--font-label);
+}
 
-  .grid-auto {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: clamp(1rem, 2vw, 2rem);
-  }
+/* Devanagari display face (Rozha One) — bold poster headlines in Hindi */
+.font-display-hi {
+  font-family: var(--font-rozha), serif;
+}
 
-  .inline-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    white-space: nowrap;
+/* Kicker labels: tiny geometric caps, wide tracking */
+.kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+}
+
+/* Hard-offset neo-brutalist press button */
+.btn-poster {
+  font-family: var(--font-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+.btn-poster:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+.btn-poster:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+/* Zigzag (marching) ribbon — black & saffron chevron trim */
+.zigzag-band {
+  height: 14px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--color-saffron) 0 10px,
+      var(--color-ink) 10px 20px
+    );
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+}
+.zigzag-thin {
+  height: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-cream) 0 8px,
+    transparent 8px 16px
+  );
+  background-color: var(--color-ink);
+}
+
+/* Scalloped seam between full-bleed sections */
+.scallop-up {
+  height: 26px;
+  display: block;
+  width: 100%;
+  background: radial-gradient(
+    circle at 50% 100%,
+    var(--scallop-color, var(--color-cream)) 13px,
+    transparent 13.5px
+  );
+  background-size: 34px 26px;
+  background-position: 0 0;
+  background-repeat: repeat-x;
+}
+.scallop-down {
+  height: 26px;
+  display: block;
+  width: 100%;
+  background: radial-gradient(
+    circle at 50% 0%,
+    var(--scallop-color, var(--color-cream)) 13px,
+    transparent 13.5px
+  );
+  background-size: 34px 26px;
+  background-position: 0 0;
+  background-repeat: repeat-x;
+}
+
+/* Marquee ticker */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll var(--ticker-speed, 38s) linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Per-letter carnival bounce for the display wordmark */
+@keyframes letter-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--tilt, 0deg));
+  }
+}
+.wordmark-letter {
+  display: inline-block;
+  animation: letter-bob 2.6s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  text-shadow: 5px 5px 0 var(--color-ink);
+}
+
+/* Indic text: never apply negative tracking; use Noto Devanagari for body text */
+[lang='hi'],
+.indic {
+  letter-spacing: normal !important;
+  line-height: 1.7;
+}
+[lang='hi'] {
+  font-family: var(--font-noto-devanagari), var(--font-label), sans-serif;
+}
+
+/* Custom scrollbar for long lists */
+.scrollbox {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rust) var(--color-cream);
+}
+.scrollbox::-webkit-scrollbar {
+  width: 10px;
+}
+.scrollbox::-webkit-scrollbar-track {
+  background: var(--color-cream);
+  border-left: 2px solid var(--color-ink);
+}
+.scrollbox::-webkit-scrollbar-thumb {
+  background: var(--color-rust);
+  border: 2px solid var(--color-ink);
+}
+
+/* Dashed "ticket" edge for cards */
+.ticket-edge {
+  border: 2px dashed var(--color-ink);
+}
+
+/* ── Smooth scrolling ─────────────────────────────────────────
+   Anchor clicks (scroll cue, nav links) glide instead of jumping.
+   scroll-padding keeps targets clear of the sticky header. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+/* Tricolour hairline — saffron / white / green, like the flag band */
+.tiranga-bar {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    var(--color-saffron) 0 33.34%,
+    #ffffff 33.34% 66.67%,
+    var(--color-tiranga) 66.67% 100%
+  );
+  border-bottom: 2px solid var(--color-ink);
+}
+
+/* Ashoka-chakra spinner (24 spokes) for loaders */
+@keyframes chakra-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.chakra-spin {
+  animation: chakra-spin 2.4s linear infinite;
+  transform-origin: center;
+}
+
+/* Intro reveal — letters of the wordmark bounce in */
+@keyframes intro-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) rotate(var(--tilt, 0deg));
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) rotate(var(--tilt, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+}
+.intro-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: intro-rise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.4) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Tricolour sweep under the intro wordmark */
+@keyframes tiranga-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.tiranga-sweep {
+  transform-origin: left center;
+  animation: tiranga-sweep 0.9s 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Thinking dots for the assistant */
+@keyframes dot-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+.dot-bounce {
+  animation: dot-bounce 1.2s infinite ease-in-out;
+}
+.dot-bounce:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dot-bounce:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Map explorer — state/district shapes */
+.geo-shape {
+  cursor: pointer;
+  transition: fill 0.15s ease, stroke-width 0.15s ease;
+}
+.geo-shape:hover {
+  fill: var(--color-saffron);
+}
+.map-zoom {
+  transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes booth-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.booth-dot {
+  animation: booth-pulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .wordmark-letter,
+  .chakra-spin,
+  .intro-letter,
+  .booth-dot {
+    animation: none !important;
+  }
+  .intro-letter {
+    opacity: 1;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .map-zoom {
+    transition: none;
+  }
+}
+
